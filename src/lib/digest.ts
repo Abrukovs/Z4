@@ -351,7 +351,13 @@ function esc(s: string): string {
 
 /** Короткая запись выбора: «П2 — победа гостей» → «П2», «ТБ 5.5 — …» → «ТБ 5.5» */
 function shortSelection(selection: string): string {
-  return selection.split('—')[0].trim()
+  const short = selection.split('—')[0].trim()
+  // Сет-рынки тенниса (Task 61): короткая форма «ТБ 2.5»/«Ф1 -1.5» без
+  // контекста вводит в заблуждение (можно принять за голы/геймы) — уточняем
+  if (/сет/i.test(selection) && !/сет/i.test(short)) {
+    return /^ф/i.test(short) ? `${short} по сетам` : `${short} сетов`
+  }
+  return short
 }
 
 /** «+9.75 юн.» — выплата зашедшей ставки в юнитах */

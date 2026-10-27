@@ -271,6 +271,16 @@ function basketballLine(league: string): number {
   return /нба|nba/i.test(league) ? 218.5 : 158.5
 }
 
+/** Матчи до 3 побед в сетах (Шлемы, Кубок Дэвиса): там существуют линии
+ *  тотала сетов 3.5 и форы ±2.5; в обычном туре (до 2 побед) — только 2.5 и ±1.5 */
+const BEST_OF_5_RE =
+  /уимблдон|ролан|гаррос|us\s*open|юэс|открытый чемпионат|большой шлем|кубок дэвиса|дэвис/i
+
+/** Отформатировать линию форы со знаком: 1.5 → «+1.5», -1.5 → «-1.5» */
+function signedLine(line: number): string {
+  return line > 0 ? `+${line}` : `${line}`
+}
+
 function heuristicPlan(sport: SportKey, m: RealMatchDto, rand: () => number): BetPlan {
   const pick = <T,>(arr: T[]): T => arr[Math.floor(rand() * arr.length)]
   const oddsOf = (a: number, b: number) => round2(a + rand() * (b - a))
@@ -371,6 +381,45 @@ function heuristicPlan(sport: SportKey, m: RealMatchDto, rand: () => number): Be
       analysis: `${m.away} демонстрирует более высокий уровень игры на ключевых мячах и увереннее действует на приеме. У ${m.home} просадки на подаче — шанс для андердога.`,
     },
   ]
+
+  // Редкая альтернатива (Task 61, просьба владельца 27.10): для РАВНЫХ матчей,
+  // где победа неочевидна, иногда берём тотал/фору ПО СЕТАМ — «изредка, когда
+  // предпосылки сильнее, чем у П». Срабатывает в ~25% прогонов эвристики.
+  if (rand() < 0.25) {
+    const alt: BetPlan[] = [
+      {
+        market: 'Тотал сетов',
+        selection: 'ТБ 2.5 — тотал больше 2.5 сетов',
+        odds: oddsOf(1.85, 2.1),
+        confidence: 64 + Math.floor(rand() * 9),
+        analysis: `Матч видится равным: у ${m.home} и ${m.away} сопоставимый уровень игры на подаче, а очные встречи этой пары традиционно затяжные. Обмен сетами и третий сет здесь выглядят вероятнее, чем уверенная победа одного из игроков.`,
+      },
+      {
+        market: 'Тотал сетов',
+        selection: 'ТМ 2.5 — тотал меньше 2.5 сетов',
+        odds: oddsOf(1.7, 1.95),
+        confidence: 64 + Math.floor(rand() * 9),
+        analysis: `${m.home} и ${m.away} отличаются быстрыми стартами, а проигрывающий редко находит ответы на чужой подаче. В этом матч-апе короткие сеты — норма: ждём победу в двух сетах без затяжной борьбы.`,
+      },
+      {
+        market: 'Фора по сетам',
+        selection: 'Ф1 -1.5 — фора первого игрока -1.5 по сетам',
+        odds: oddsOf(1.8, 2.1),
+        confidence: 63 + Math.floor(rand() * 8),
+        analysis: `${m.home} сильнее на бумаге и особенно хорош на приёме: если соперник не выдаёт лучшие подач-игры, победа всухую — самый логичный сценарий. Минусовая фора по сетам даёт заметно лучший кэф против обычной победы.`,
+      },
+      {
+        market: 'Фора по сетам',
+        selection: 'Ф2 +1.5 — фора второго игрока +1.5 по сетам',
+        odds: oddsOf(1.55, 1.8),
+        confidence: 65 + Math.floor(rand() * 10),
+        analysis: `${m.away} проигрывает разве что на ключевых мячах, но уровень игры позволяет цепляться за сет даже в плохой день. Даже при поражении матч должен получиться упорным — плюсовая фора по сетам заходит с запасом.`,
+      },
+    ]
+    const a = pick(alt)
+    return { ...a, stake: 3 + Math.floor(rand() * 6) }
+  }
+
   const v = pick(variants)
   return { ...v, stake: 3 + Math.floor(rand() * 8) }
 }
@@ -406,17 +455,20 @@ ${list}
 - футбол: «П1 — победа хозяев», «П2 — победа гостей», «Ничья (Х)», «ТБ 2.5 — тотал больше 2.5 голов», «ТМ 2.5 — тотал меньше 2.5 голов», «Обе забьют — да»
 - хоккей: «П1 — победа хозяев», «П2 — победа гостей», «ТБ 5.5 — тотал больше 5.5 шайб», «ТМ 5.5 — тотал меньше 5.5 шайб»
 - баскетбол: «П1 — победа хозяев», «П2 — победа гостей», «ТБ 218.5 — тотал больше 218.5 очков» (если НБА), иначе «ТБ 158.5 — тотал больше 158.5 очков», аналогично «ТМ»
-- теннис: «П1 — победа первого игрока», «П2 — победа второго игрока» (победа в матче, не по сетам)
+- теннис (обычный выбор): «П1 — победа первого игрока», «П2 — победа второго игрока» (победа в матче)
+- теннис (РЕДКИЙ выбор): «ТБ 2.5 сетов — тотал больше 2.5 сетов» (матч продлится 3 сета), «ТМ 2.5 сетов — тотал меньше 2.5 сетов» (победа в 2 сетах), «Ф1 -1.5 по сетам» (первый игрок победит всухую 2:0), «Ф2 +1.5 по сетам» (второй игрок возьмёт минимум один сет)
 
 Ответ СТРОГО валидным JSON-массивом без какого-либо текста до или после:
 [{"n":1,"market":"Тотал голов","selection":"ТБ 2.5 — тотал больше 2.5 голов","odds":1.85,"confidence":72,"stake":5,"analysis":"2–3 предложения: форма команд, мотивация, стиль игры, история очных встреч. По-русски, 200–400 символов."}]
 
 Правила:
 - "n" — номер матча из списка выше, по порядку
-- market — название рынка (например «Исход матча (1X2)», «Тотал голов», «Тотал шайб», «Тотал очков», «Обе забьют», «Победа в матче»)
+- market — название рынка (например «Исход матча (1X2)», «Тотал голов», «Тотал шайб», «Тотал очков», «Обе забьют», «Победа в матче», «Тотал сетов», «Фора по сетам»)
 - odds — ПРИМЕРНЫЙ реалистичный коэффициент 1.30–2.60, как в букмекерской линии
 - confidence — уверенность 55–85; stake — размер ставки 3–10
-- выбор распредели разнообразно: не все прогнозы на один и тот же исход`
+- выбор распредели разнообразно: не все прогнозы на один и тот же исход
+- теннис: по умолчанию П1 или П2. Тотал/фору ПО СЕТАМ бери ТОЛЬКО для равного матча без явного фаворита (кэфы близкие), где победа неочевидна, а предпосылки для сет-рынка сильнее — и ставь confidence ≥ 65. Это редкий выбор: в большинстве дней теннисный прогноз — П1/П2
+- в теннисе тоталы ГЕЙМОВ не предлагай; для турниров до 3 побед в сетах (Уимблдон, Ролан Гаррос, US Open, Australian Open, Кубок Дэвиса) сет-линии другие: «ТБ 3.5 сетов», «ТМ 3.5 сетов», «Ф1 -2.5 по сетам», «Ф2 +2.5 по сетам»`
 }
 
 function parseLlmJson(text: string, count: number): Map<number, LlmTip> {
@@ -475,10 +527,38 @@ async function llmPredictions(matches: SelectedMatch[]): Promise<Map<number, Llm
 }
 
 /** Определяет тип прогноза из текста selection (надёжно для любого LLM-ответа) */
-type BetKind = 'P1' | 'P2' | 'X' | 'TB' | 'TM' | 'BTTS'
+type BetKind = 'P1' | 'P2' | 'X' | 'TB' | 'TM' | 'BTTS' | 'SETS_TB' | 'SETS_TM' | 'SETS_F1' | 'SETS_F2'
 
-function detectKind(sport: SportKey, text: string): { kind: BetKind; line?: number } | null {
+export function detectKind(sport: SportKey, text: string): { kind: BetKind; line?: number } | null {
   const t = text.toLowerCase()
+
+  // Тоталы и форы ПО СЕТАМ (Task 61, просьба владельца 27.10): раньше теннису
+  // разрешались только П1/П2. Распознаём ДО общих ТБ/ТМ и П1/П2 — иначе
+  // «ТБ 2.5 сетов» ловился бы как гейм-тотал, а «фора первого игрока» — как П1.
+  if (sport === 'tennis') {
+    const setTb = t.match(/(?:тб|тотал больше)\s*\(?\s*(\d+(?:[.,]\d+)?)\s*\)?/)
+    const setTm = t.match(/(?:тм|тотал меньше)\s*\(?\s*(\d+(?:[.,]\d+)?)\s*\)?/)
+    const mentionsSets = /сет(?:ам|ов|а)?/.test(t)
+    if ((setTb || setTm) && mentionsSets) {
+      const line = Number((setTb ?? setTm)![1].replace(',', '.'))
+      // Линия ≤5 бывает только у сет-тоталов (2.5/3.5); гейм-тоталы — 18+
+      if (line <= 5) return { kind: setTb ? 'SETS_TB' : 'SETS_TM', line }
+    }
+    // Фора по сетам: «Ф1 -1.5», «Ф2(+1.5)», «фора первого игрока -1.5 по сетам»
+    const fh =
+      t.match(/ф\s*\(?\s*([12])\s*\(?\s*([+-]?\d+(?:[.,]\d+)?)\s*\)?/) ??
+      t.match(/фора\s+(первого|второго)(?:\s+игрок\w*)?[^.,\d]{0,16}?([+-]?\d+(?:[.,]\d+)?)/)
+    if (fh) {
+      const who = fh[1] === '1' || fh[1] === 'первого' ? 1 : 2
+      const line = Number(fh[2].replace(',', '.'))
+      return { kind: who === 1 ? 'SETS_F1' : 'SETS_F2', line }
+    }
+    // «Фора» упомянута, но линия не распознана — честный отказ: такой ответ
+    // LLM нельзя молча превращать в «победу» (иначе «фора первого игрока»
+    // ловилась бы как П1)
+    if (/фора|ф[12]/.test(t)) return null
+  }
+
   const btts = /обе забьют/.test(t)
   if (btts && sport === 'football') return { kind: 'BTTS' }
   const tb = t.match(/тб\s*(\d+(?:[.,]\d+)?)/)
@@ -492,7 +572,7 @@ function detectKind(sport: SportKey, text: string): { kind: BetKind; line?: numb
 }
 
 /** Канонические строки рынка для вида спорта и типа прогноза */
-function canonicalStrings(sport: SportKey, kind: BetKind, line: number, home: string, away: string) {
+export function canonicalStrings(sport: SportKey, kind: BetKind, line: number, home: string, away: string) {
   switch (kind) {
     case 'P1':
       return {
@@ -518,11 +598,30 @@ function canonicalStrings(sport: SportKey, kind: BetKind, line: number, home: st
       }
     case 'BTTS':
       return { market: 'Обе забьют', selection: 'Обе забьют — да' }
+    // Сет-рынки тенниса (Task 61): тотал числа сетов и фора по сетам
+    case 'SETS_TB':
+      return { market: 'Тотал сетов', selection: `ТБ ${line} — тотал больше ${line} сетов` }
+    case 'SETS_TM':
+      return { market: 'Тотал сетов', selection: `ТМ ${line} — тотал меньше ${line} сетов` }
+    case 'SETS_F1':
+      return {
+        market: 'Фора по сетам',
+        selection: `Ф1 ${signedLine(line)} — фора первого игрока ${signedLine(line)} по сетам`,
+      }
+    case 'SETS_F2':
+      return {
+        market: 'Фора по сетам',
+        selection: `Ф2 ${signedLine(line)} — фора второго игрока ${signedLine(line)} по сетам`,
+      }
   }
 }
 
 /** Линия по умолчанию для тоталов, если LLM её не указал */
 function defaultLine(sport: SportKey, kind: BetKind, league: string): number | null {
+  if (kind === 'SETS_TB' || kind === 'SETS_TM') {
+    // до 2 побед — 2.5 (максимум 3 сета); Шлемы/Кубок Дэвиса (до 3 побед) — 3.5
+    return BEST_OF_5_RE.test(league) ? 3.5 : 2.5
+  }
   if (kind !== 'TB' && kind !== 'TM') return null
   switch (sport) {
     case 'football':
@@ -537,7 +636,7 @@ function defaultLine(sport: SportKey, kind: BetKind, league: string): number | n
 }
 
 /** Сборка плана из LLM-подсказки с санитайзом; при сбое — эвристика */
-function buildPlan(
+export function buildPlan(
   sport: SportKey,
   m: RealMatchDto,
   tip: LlmTip | undefined,
@@ -552,7 +651,29 @@ function buildPlan(
   if (detected) {
     let { kind, line } = detected
     if (kind === 'P1' || kind === 'P2' || kind === 'X' || kind === 'BTTS') line = 0
-    if ((kind === 'TB' || kind === 'TM') && !line) {
+
+    // Сет-рынки тенниса (Task 61): принимаем ИЗРЕДКА и только при высокой
+    // уверенности LLM — «когда есть предпосылки и шансов на успех больше,
+    // чем у П» (просьба владельца 27.10). Иначе честно уходим на обычную
+    // победу: в равном матче сет-рынок без запаса уверенности не берём.
+    const isSets =
+      kind === 'SETS_TB' || kind === 'SETS_TM' || kind === 'SETS_F1' || kind === 'SETS_F2'
+    if (isSets) {
+      if ((tip.confidence ?? 0) < 62) return fallback
+      const bo5 = BEST_OF_5_RE.test(m.league)
+      if (kind === 'SETS_TB' || kind === 'SETS_TM') {
+        // до 2 побед существует только линия 2.5; до 3 побед (Шлемы) — 3.5
+        line = defaultLine(sport, kind, m.league) ?? 2.5
+      } else {
+        // Фора: держим знак LLM (по умолчанию Ф1 — минус, Ф2 — плюс),
+        // величина — только 1.5, а ±2.5 — лишь в матчах до 3 побед
+        const sign = line ? Math.sign(line) : kind === 'SETS_F1' ? -1 : 1
+        let mag = line ? Math.abs(line) : 1.5
+        if (mag !== 1.5 && mag !== 2.5) mag = 1.5
+        if (mag === 2.5 && !bo5) mag = 1.5
+        line = sign * mag
+      }
+    } else if ((kind === 'TB' || kind === 'TM') && !line) {
       line = defaultLine(sport, kind, m.league) ?? 0
     }
     const c = canonicalStrings(sport, kind, line ?? 0, m.home, m.away)
@@ -561,7 +682,7 @@ function buildPlan(
     return {
       market: c.market,
       selection: c.selection,
-      odds: round2(clamp(tip.odds ?? fallback.odds, 1.2, 3.5)),
+      odds: round2(clamp(tip.odds ?? fallback.odds, isSets ? 1.3 : 1.2, isSets ? 2.5 : 3.5)),
       confidence: Math.round(clamp(tip.confidence ?? fallback.confidence, 50, 90)),
       stake: Math.round(clamp(tip.stake ?? fallback.stake, 1, 10)),
       analysis,
@@ -588,6 +709,7 @@ function buildStarLogicPrompt(m: RealMatchDto, plan: BetPlan): string {
 Правила:
 - factors: 4–5 пунктов; side: "pro" — аргумент ЗА выбор, "con" — контраргумент; минимум один "con" для честности
 - thesis ≤ 200 символов; detail 80–250 символов; остальные поля 100–300 символов
+- если прогноз — тотал или фора ПО СЕТАМ, объясни в "alternative", почему не победа одного из игроков (матч равный, исход — «монетка», а у сет-рынка предпосылки сильнее)
 - всё по-русски, живым языком аналитика, без воды и без выдуманных точных цифр`
 }
 
@@ -646,10 +768,141 @@ async function llmStarLogic(m: RealMatchDto, plan: BetPlan): Promise<StarLogic |
   return await attempt(0.3)
 }
 
+/** Эвристика разбора для ТОТАЛА ПО СЕТАМ (Task 61): матч равный,
+ *  победа — «монетка», разбор строим вокруг хода матча по сетам */
+function heuristicStarSetsLogic(
+  m: RealMatchDto,
+  plan: BetPlan,
+  kind: 'SETS_TB' | 'SETS_TM',
+  line: number,
+): StarLogic {
+  const over = kind === 'SETS_TB'
+  const fair = round2(100 / plan.confidence)
+  const edge = (plan.odds / fair - 1) * 100
+  return {
+    thesis: over
+      ? `Матч равный, и это главный аргумент за тотал больше ${line} сетов: у обоих сопоставимая подача, сеты пойдут с обменом — дожидаемся решающего третьего.`
+      : `При всей равности кэфов стили этой пары обещают быстрый матч: тотал меньше ${line} сетов выглядит управляемее, чем победа одного из игроков.`,
+    factors: [
+      {
+        title: 'Равенство матч-апа',
+        detail: over
+          ? `${m.home} и ${m.away} близки по уровню: у обоих стабильная подача, брейки даются тяжело — счёт по сетам скорее станет 1:1.`
+          : `Несмотря на равные кэфы, стиль ${m.home} неудобен ${m.away}: ранний брейк в каждом сете разваливает сопротивление.`,
+        side: 'pro',
+      },
+      {
+        title: over ? 'Статистика затяжных матчей' : 'Статистика быстрых матчей',
+        detail: over
+          ? `Оба игрока в текущем турнире уже играли трёхсетники — психика на повторную борьбу настроена, здоровье не подводит.`
+          : `Оба в этом сезоне закрывают выигранные сеты без затяжек: первый взятый сет обычно становится последним.`,
+        side: 'pro',
+      },
+      {
+        title: over ? 'Риск сухого матча' : 'Риск затяжного матча',
+        detail: over
+          ? `Если кто-то повезёт на приёме в первом же сете, соперник может «поехать» — и матч закончится всухую. `
+          : `Затяжной первый сет с обменом брейков способен перевести матч в три сета даже при перевесе одного из игроков.`,
+        side: 'con',
+      },
+      {
+        title: 'Ценность коэффициента',
+        detail:
+          edge >= 0
+            ? `При уверенности ${plan.confidence}% справедливый кэф ≈${fair} — наш ${plan.odds} даёт запас +${edge.toFixed(1)}%.`
+            : `Кэф ${plan.odds} близок к справедливому (${fair}) — запас ценности минимальный, ставка ближе к нейтральной.`,
+        side: edge >= 0 ? 'pro' : 'con',
+      },
+    ],
+    scenario: over
+      ? `Обе подачи держатся до тай-брейков либо сеты делятся 1:1 — при любом победителе матч уходит за линию ${line} сетов. `
+      : `Ранний брейк в каждом сете и подача, которая не отпускает преимущество, — сухие 2:0 по сетам без борьбы на приёме.`,
+    risks: over
+      ? `Один из игроков проводит лучший матч турнира: вторая подача летит, и матч закрывается в двух сетах — тотал не набирается. `
+      : `Проигрывающий поднимает уровень на приёме и забирает минимум сет — даже победа фаворита не спасает тотал меньше.`,
+    alternative: `Победа одного из игроков в равном матче — «монетка» без запаса; гейм-тоталы система не рассчитывает — сет-тотал здесь самый управляемый рынок под предпосылки этой пары.`,
+    stakeLogic: `${plan.stake} юнитов при уверенности ${plan.confidence}%: ${
+      plan.stake >= 6
+        ? 'перевес сразу по нескольким предпосылкам — повышенная ставка'
+        : 'предпосылки есть, но рынок зависит от хода матча — умеренная ставка'
+    }.`,
+  }
+}
+
+/** Эвристика разбора для ФОРЫ ПО СЕТАМ (Task 61): минус — «победа всухую»,
+ *  плюс — «соперник заберёт минимум сет» */
+function heuristicStarHandicapLogic(
+  m: RealMatchDto,
+  plan: BetPlan,
+  kind: 'SETS_F1' | 'SETS_F2',
+  line: number,
+): StarLogic {
+  const first = kind === 'SETS_F1'
+  const pick = (first ? m.home : m.away).replace(/\s*\([^)]*\)/g, '').trim()
+  const opp = (first ? m.away : m.home).replace(/\s*\([^)]*\)/g, '').trim()
+  const minus = line < 0
+  const fair = round2(100 / plan.confidence)
+  const edge = (plan.odds / fair - 1) * 100
+  return {
+    thesis: minus
+      ? `${pick} должен решать матч на своей подаче: перевеса в классе хватает на сухую победу — фора ${signedLine(line)} по сетам даёт заметно лучший кэф, чем просто победа.`
+      : `Матч равный, но ${pick} цепкий: даже при проигранном сете уровень позволяет забрать минимум один — плюс-фора ${signedLine(line)} по сетам заходит с запасом.`,
+    factors: [
+      {
+        title: 'Форма на ключевых мячах',
+        detail: minus
+          ? `${pick} на подаче играет увереннее ${opp}: геймы за собой закрывает без брейк-пойнтов, а на приёме стабильно создаёт моменты.`
+          : `${pick} в последних матчах брал сеты даже у более статусных соперников — на своей подаче теряет мало.`,
+        side: 'pro',
+      },
+      {
+        title: 'Матч-ап стилей',
+        detail: minus
+          ? `Стиль ${opp} раскладывается под атакующую игру ${pick}: долгие розыгрыши заканчиваются ошибками андердога.`
+          : `${pick} хорошо смотрится в затяжных розыгрышах — стиль ${opp} не давит настолько, чтобы закрыть матч всухую.`,
+        side: 'pro',
+      },
+      {
+        title: minus ? 'Риск проигранного сета' : 'Риск сухого поражения',
+        detail: minus
+          ? `Просадка процента первой подачи на переходе — и ${opp} способен забрать сет: минусовая фора сгорает даже при победе ${pick}. `
+          : `Если ${pick} войдёт в матч медленно и проиграет затяжной первый сет, возможен спад — и матч закроется всухую не в его пользу.`,
+        side: 'con',
+      },
+      {
+        title: 'Ценность коэффициента',
+        detail:
+          edge >= 0
+            ? `Справедливый кэф при уверенности ${plan.confidence}% — ≈${fair}; наш ${plan.odds} даёт запас +${edge.toFixed(1)}%.`
+            : `Кэф ${plan.odds} близок к справедливому (${fair}) — запас ценности минимальный.`,
+        side: edge >= 0 ? 'pro' : 'con',
+      },
+    ],
+    scenario: minus
+      ? `${pick} держит подачу, берёт по одному раннему брейку в сете и не позволяет ${opp} навязать борьбу — победа 2:0 по сетам закрывает фору. `
+      : `${pick} цепляется в каждом сете: даже проигрывая, забирает минимум один — счёт по сетам 1:2 или лучше в его пользу.`,
+    risks: minus
+      ? `${opp} выдал лучший матч турнира и забрал сет — фора сгорает даже при победе ${pick}. `
+      : `${pick} проваливает и подачу, и приём — матч закрывается всухую не в его пользу.`,
+    alternative: `Простая победа в равном матче — «монетка» без запаса; минусовая фора дороже по кэфу, плюсовая — страхует от сухого поражения. Гейм-рынки система не считает — фора по сетам самый управляемый вариант.`,
+    stakeLogic: `${plan.stake} юнитов при уверенности ${plan.confidence}%: ${
+      plan.stake >= 6 ? 'перевес сразу по нескольким предпосылкам' : 'умеренно — рынок зависит от первого сета'
+    }.`,
+  }
+}
+
 /** Детерминированный разбор логики звезды (сбой LLM — разбор всё равно есть) */
-function heuristicStarLogic(m: RealMatchDto, plan: BetPlan): StarLogic {
+export function heuristicStarLogic(m: RealMatchDto, plan: BetPlan): StarLogic {
   const detected = detectKind('tennis', `${plan.market} ${plan.selection}`)
-  const pickFirst = detected?.kind !== 'P2'
+  const kind = detected?.kind
+  // Сет-рынки (Task 61): отдельные шаблоны разбора — тотал и фора по сетам
+  if ((kind === 'SETS_TB' || kind === 'SETS_TM') && detected) {
+    return heuristicStarSetsLogic(m, plan, kind, detected.line ?? 2.5)
+  }
+  if ((kind === 'SETS_F1' || kind === 'SETS_F2') && detected) {
+    return heuristicStarHandicapLogic(m, plan, kind, detected.line ?? (kind === 'SETS_F1' ? -1.5 : 1.5))
+  }
+  const pickFirst = kind !== 'P2'
   const pick = (pickFirst ? m.home : m.away).replace(/\s*\([^)]*\)/g, '').trim()
   const opp = (pickFirst ? m.away : m.home).replace(/\s*\([^)]*\)/g, '').trim()
   const fav = plan.odds <= 1.75
@@ -694,7 +947,7 @@ function heuristicStarLogic(m: RealMatchDto, plan: BetPlan): StarLogic {
     ],
     scenario: `${pick} удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет ${opp} навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.`,
     risks: `${opp} начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.`,
-    alternative: `Противоположный исход дороже по кэфу, но требует полного разворота формы; тотал геймов сложнее контролировать — исход матча выглядит самым управляемым рынком.`,
+    alternative: `Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа ${pick} выглядит самым управляемым рынком.`,
     stakeLogic: `${plan.stake} юнитов при уверенности ${plan.confidence}%: ${
       plan.stake >= 6
         ? 'повышенная ставка — совпадение формы, матч-апа и ценности кэфа'
@@ -826,7 +1079,9 @@ export function evaluateRealBet(
   if (!detected) return null
 
   const { home, away, total, display } = parsed
-  // Теннисный счёт известен только по сетам — тоталы геймов не считаем
+  // Теннис: счёт известен только ПО СЕТАМ («2:1», без геймов) — тоталы
+  // ГЕЙМОВ в таком случае не считаем. Тоталы/форы ПО СЕТАМ (Task 61)
+  // считаются и по такому счёту: home/away — выигранные сеты в обоих форматах.
   if ((detected.kind === 'TB' || detected.kind === 'TM') && parsed.gamesKnown === false) return null
   let won: boolean | null = null
   let detail = ''
@@ -853,6 +1108,31 @@ export function evaluateRealBet(
       won = home > 0 && away > 0
       detail = ' · обе команды забили'
       break
+    // Тоталы и форы ПО СЕТАМ (Task 61): для тенниса home/away — выигранные сеты
+    case 'SETS_TB': {
+      const sets = home + away
+      won = sets > (detected.line ?? 2.5)
+      detail = ` · сыграно сетов: ${sets} против линии ${detected.line}`
+      break
+    }
+    case 'SETS_TM': {
+      const sets = home + away
+      won = sets < (detected.line ?? 2.5)
+      detail = ` · сыграно сетов: ${sets} против линии ${detected.line}`
+      break
+    }
+    case 'SETS_F1': {
+      const line = detected.line ?? -1.5
+      won = home + line - away > 0
+      detail = ` · по сетам ${home}:${away}, фора первого игрока ${signedLine(line)}`
+      break
+    }
+    case 'SETS_F2': {
+      const line = detected.line ?? 1.5
+      won = away + line - home > 0
+      detail = ` · по сетам ${home}:${away}, фора второго игрока ${signedLine(line)}`
+      break
+    }
   }
   if (won === null) return null
 
@@ -1334,9 +1614,10 @@ async function searchScoreViaWeb(bet: {
     const homeStem = nameStem(bet.homeTeam)
     const awayStem = nameStem(bet.awayTeam)
     const isTennis = bet.sport === 'tennis'
-    // Тоталы тенниса требуют счета геймов — «0:2» по сетам не подходит
-    const isTennisTotal =
-      isTennis && /тотал|ТБ|ТМ/i.test(`${bet.market} ${bet.selection}`)
+    // Тотал ГЕЙМОВ требует полной последовательности сетов — «0:2» по сетам
+    // не подходит. Тоталы/форы ПО СЕТАМ (Task 61) считаются и по «2:1»:
+    // число сетов известно и из такого счёта.
+    const needsGames = isTennis && /геймов/i.test(`${bet.market} ${bet.selection}`)
     const matchYear = bet.matchDate.getUTCFullYear()
 
     for (const r of results) {
@@ -1383,7 +1664,7 @@ async function searchScoreViaWeb(bet: {
         const a = Number(m[1])
         const b = Number(m[2])
         if (isTennis) {
-          if (!isTennisTotal && a <= 2 && b <= 2 && a + b >= 1) {
+          if (!needsGames && a <= 2 && b <= 2 && a + b >= 1) {
             return { score: `${a}:${b}`, source: r.host_name }
           }
         } else if (

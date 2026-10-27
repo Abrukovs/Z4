@@ -1,7 +1,33 @@
 {
  "version": 1,
- "updatedAt": "2026-10-27T10:15:51.016Z",
+ "updatedAt": "2026-10-27T14:03:40.491Z",
  "bets": [
+  {
+   "id": "cmvqr7mdo000eshtmuims2epf",
+   "sport": "tennis",
+   "league": "ATP. (Базель, Швейцария)",
+   "homeTeam": "Новак Джокович (Сербия, 4, WC)",
+   "awayTeam": "Уго Умбер (Франция)",
+   "matchDate": "2026-10-28T09:00:00.000Z",
+   "market": "Победа в матче",
+   "selection": "П1 — победа Новак Джокович (Сербия, 4, WC)",
+   "odds": 1.28,
+   "stake": 8,
+   "confidence": 80,
+   "analysis": "Джокович — абсолютный фаворит, даже на харде после травмы. Умбер — талантливый, но нестабильный юниор. Ноле будет мотивирован, а уровень игры в ключевых моментах — несопоставим.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": "{\"thesis\":\"Джокович на домашнем корте и в хорошей форме — фаворит против молодого, но нестабильного Умбера.\",\"factors\":[{\"title\":\"Корты Базеля\",\"detail\":\"Турнир проходит в зале на медленном покрытии, что идеально подходит для Джоковича, чья игра с задней линии здесь особенно эффективна.\",\"side\":\"pro\"},{\"title\":\"Форма Джоковича\",\"detail\":\"Новак показал отличную физическую и игровую форму на недавнем турнире в Париже, где он дошел до финала, демонстрируя высокий уровень.\",\"side\":\"pro\"},{\"title\":\"Опыт и давление\",\"detail\":\"Джокович — 24-кратный победитель турниров Большого шлема, он умеет играть на крупных турнирах и справляться с давлением, в отличие от Умбера.\",\"side\":\"pro\"},{\"title\":\"Неустойчивость Умбера\",\"detail\":\"Умбер — талантливый игрок, но его игра может сильно колебаться от матча к матчу, особенно в сложных ситуациях на ключевых очках.\",\"side\":\"con\"}],\"scenario\":\"Джокович начнёт агрессивно, используя свой опыт, чтобы контролировать ритм матча. Умбер будет пытаться играть агрессивно с форхенда, но Джокович будет использовать свои оборонительные навыции, чтобы переводить игру в длинные розыгрыши, где его опыт и физическая подготовка дадут преимущество.\",\"risks\":\"Главный риск — если Умбер начнёт очень сильно и агрессивно с первых геймов, он может вывести Джоковича из равновесия и не позволить ему найти свою игру. Также рискуют травмы или сильная усталость Джоковича после напряженного сезона.\",\"alternative\":\"Не стоит ставить на победу Умбер (П2), несмотря на его потенциал, потому что его игра слишком нестабильна для того, чтобы обыграть такого мастера, как Джокович, на его любимом турнире. Другие рынки, например тотал геймов, менее предсказуемы, так как игра может пойти по любому сценарию.\",\"stakeLogic\":\"Ставка в 8 юнитов — это уверенная, но рискованная сумма. Коэффициент 1.28 низкий, поэтому размер ставки должен быть существенным, чтобы оправдать риск. 8 юнитов — это хороший баланс между потенциальной прибылью и контролем банка.\"}",
+   "marketOdds": 1.4,
+   "marketSource": "www.optibet.lv",
+   "marketNote": "Наш кэф 1.28 ниже линии рынка (1.40 по данным www.optibet.lv) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-10-27T14:02:47.437Z",
+   "tipsterName": "Мария Волкова",
+   "createdAt": "2026-10-27T14:01:28.332Z",
+   "updatedAt": "2026-10-27T14:02:47.438Z"
+  },
   {
    "id": "cmvqi1qck0008q3tlpdcd1fpd",
    "sport": "football",
@@ -23,10 +49,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-10-27T14:01:10.864Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:44:56.997Z",
-   "updatedAt": "2026-10-27T09:44:56.997Z"
+   "updatedAt": "2026-10-27T14:01:10.866Z"
   },
   {
    "id": "cmvqi1qcj0006q3tl3iyctyj8",
@@ -46,13 +72,39 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
+   "marketOdds": 1.92,
+   "marketSource": "ua.tribuna.com",
+   "marketNote": "Наш кэф 1.65 ниже линии рынка (1.92 по данным ua.tribuna.com) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-10-27T14:01:13.679Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-10-27T09:44:56.995Z",
+   "updatedAt": "2026-10-27T14:01:13.680Z"
+  },
+  {
+   "id": "cmvqr7dhc000cshtmw9ortzvj",
+   "sport": "basketball",
+   "league": "Лига чемпионов ФИБА",
+   "homeTeam": "Мурсия",
+   "awayTeam": "Перистери",
+   "matchDate": "2026-10-27T19:30:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.75,
+   "stake": 5,
+   "confidence": 70,
+   "analysis": "Мурсия играет на своей площадке, что в баскетболе является ключевым фактором. Перистери не демонстрирует стабильную игру на выезде, и Мурсия, при поддержке трибун, имеет хорошие шансы на победу.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
-   "tipsterName": "Алексей Соколов",
-   "createdAt": "2026-10-27T09:44:56.995Z",
-   "updatedAt": "2026-10-27T09:44:56.995Z"
+   "marketCheckedAt": "2026-10-27T14:02:44.383Z",
+   "tipsterName": "Дмитрий Орлов",
+   "createdAt": "2026-10-27T14:01:16.801Z",
+   "updatedAt": "2026-10-27T14:02:44.385Z"
   },
   {
    "id": "cmvqi1vd2000kq3tlgdf14gkm",
@@ -75,10 +127,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-10-27T14:01:10.684Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:45:03.494Z",
-   "updatedAt": "2026-10-27T09:45:03.494Z"
+   "updatedAt": "2026-10-27T14:01:10.685Z"
   },
   {
    "id": "cmvqi1qcm000aq3tl7rkrkz6l",
@@ -101,10 +153,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-10-27T14:01:10.597Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-27T09:44:56.999Z",
-   "updatedAt": "2026-10-27T09:44:56.999Z"
+   "updatedAt": "2026-10-27T14:01:10.600Z"
   },
   {
    "id": "cmvqi1vd0000iq3tlwth1nxvq",
@@ -127,10 +179,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-10-27T14:01:19.605Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:45:03.492Z",
-   "updatedAt": "2026-10-27T09:45:03.492Z"
+   "updatedAt": "2026-10-27T14:01:19.606Z"
   },
   {
    "id": "cmvqi1qch0004q3tlikvivi99",
@@ -153,10 +205,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-10-27T14:01:16.418Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:44:56.994Z",
-   "updatedAt": "2026-10-27T09:44:56.994Z"
+   "updatedAt": "2026-10-27T14:01:16.419Z"
   },
   {
    "id": "cmvqi1qcf0002q3tlxyukdv3j",
@@ -176,13 +228,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 2.8,
+   "marketSource": "pari.ru",
+   "marketNote": "Наш кэф 1.75 ниже линии рынка (2.80 по данным pari.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-10-27T13:57:14.527Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:44:56.991Z",
-   "updatedAt": "2026-10-27T09:44:56.991Z"
+   "updatedAt": "2026-10-27T13:57:14.528Z"
   },
   {
    "id": "cmvqi1qco000cq3tltu8a4l53",
@@ -205,10 +257,36 @@
    "marketOdds": 1.66,
    "marketSource": "bookmaker-ratings.ru",
    "marketNote": "Наш кэф 1.60 ниже линии рынка (1.66 по данным bookmaker-ratings.ru) — кэф у книг теснее нашего.",
-   "marketCheckedAt": "2026-10-27T10:15:48.474Z",
+   "marketCheckedAt": "2026-10-27T13:44:36.539Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-27T09:44:57.000Z",
-   "updatedAt": "2026-10-27T10:15:48.475Z"
+   "updatedAt": "2026-10-27T14:01:35.824Z"
+  },
+  {
+   "id": "cmvqqm2990005shtmmrg23i9i",
+   "sport": "tennis",
+   "league": "ATP. (Базель, Швейцария)",
+   "homeTeam": "Алекс Микельсен (США)",
+   "awayTeam": "Ботик ван де Зандсхюлп (Нидерланды)",
+   "matchDate": "2026-10-27T14:00:00.000Z",
+   "market": "Победа в матче",
+   "selection": "П2 — победа Ботик ван де Зандсхюлп (Нидерланды)",
+   "odds": 1.95,
+   "stake": 7,
+   "confidence": 78,
+   "analysis": "Ван де Зандсхюлп — опытный игрок с мощной подачей и игрой на задней линии. Микельсен — талантливый, но нестабильный юниор. В сухом, быстром зале Базеля голландец имеет явное преимущество в стабильности и силе ударов.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": "{\"thesis\":\"Ценность: рынок недооценивает Ботик ван де Зандсхюлп — кэф 1.95 выше справедливого при текущей форме игрока.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Ботик ван де Зандсхюлп подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Алекс Микельсен.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Ботик ван де Зандсхюлп: контроль розыгрышей с задней линии против менее стабильных длинных мячей Алекс Микельсен.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"В личных противостояниях перевес на стороне Ботик ван де Зандсхюлп — психологическое преимущество в ключевых геймах.\",\"side\":\"pro\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Ботик ван де Зандсхюлп возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 78% справедливый кэф ≈1.28 — наш 1.95 даёт запас +52.3%.\",\"side\":\"pro\"}],\"scenario\":\"Ботик ван де Зандсхюлп удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Алекс Микельсен навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Алекс Микельсен начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; тотал геймов сложнее контролировать — исход матча выглядит самым управляемым рынком.\",\"stakeLogic\":\"7 юнитов при уверенности 78%: повышенная ставка — совпадение формы, матч-апа и ценности кэфа.\"}",
+   "marketOdds": 2.6,
+   "marketSource": "betteam.pro",
+   "marketNote": "Наш кэф 1.95 ниже линии рынка (2.60 по данным betteam.pro) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-10-27T13:57:11.886Z",
+   "tipsterName": "Мария Волкова",
+   "createdAt": "2026-10-27T13:44:42.477Z",
+   "updatedAt": "2026-10-27T13:57:11.888Z"
   },
   {
    "id": "cmvqi1qcp000eq3tlojarsfo4",
@@ -223,8 +301,8 @@
    "stake": 8,
    "confidence": 85,
    "analysis": "Хуркач — топ-10 мирового тенниса с мощной подачей и игрой на корте. Бергс — крепкий игрок, но он не на уровне Польши. Разница в классе и рейтинге слишком велика.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 3-6 6-3 6-4 (2:1 по сетам) — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": "{\"thesis\":\"Хуркач — явный фаворит по классу и опыту, особенно на быстрых кортах.\",\"factors\":[{\"title\":\"Класс и рейтинг\",\"detail\":\"Хуркач — топ-10 теннисиста, победитель крупных турниров, тогда как Бергс только входит в элиту.\",\"side\":\"pro\"},{\"title\":\"Стиль игры\",\"detail\":\"Мощная подача и агрессивная игра Хуркача идеально подходят для быстрых покрытий, где у бельгийца меньше преимуществ.\",\"side\":\"pro\"},{\"title\":\"Давление опыта\",\"detail\":\"Для Бергса это матч с топ-10, и он может не справиться с психологическим давлением и ответственностью.\",\"side\":\"pro\"},{\"title\":\"Неустойчивость фаворита\",\"detail\":\"Хуркач может терять концентрацию в матчах против менее известных соперников, что открывает шансы для Бергса.\",\"side\":\"con\"}],\"scenario\":\"Хуркач должен быстро захватить инициативу, используя подачу, и не позволять бельгийцу войти в игру. Победа в двух сетах — идеальный сценарий.\",\"risks\":\"Если Хуркач начнёт допускать много невынужденных ошибок, а Бергс уверенно будет принимать, ставка может не сыграть.\",\"alternative\":\"Победа Бергса — маловероятна, так как для этого ему нужно играть идеально, а Хуркач — очень плохо. Другие рынки не так очевидны.\",\"stakeLogic\":\"Высокая уверенность (85%) и низкий коэффициент позволяют рисковать крупной суммой, так как вероятность выигрыша высока.\"}",
@@ -234,7 +312,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-27T09:44:57.002Z",
-   "updatedAt": "2026-10-27T09:45:03.488Z"
+   "updatedAt": "2026-10-27T13:44:40.389Z"
   },
   {
    "id": "cmvqi1vcy000gq3tldzwem417",
@@ -249,8 +327,8 @@
    "stake": 6,
    "confidence": 75,
    "analysis": "Маяк Сарни — команда низшего дивизиона, а Харьков — клуб из ФНЛ. Разница в уровне и качестве футбола огромна, гости должны без проблем пройти дальше в Кубке.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "void",
+   "resultNote": "Матч отменён — возврат",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -260,7 +338,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:45:03.490Z",
-   "updatedAt": "2026-10-27T09:45:03.490Z"
+   "updatedAt": "2026-10-27T13:44:40.391Z"
   },
   {
    "id": "cmvnuj8ub000lswvcpmoofkpt",
@@ -286,7 +364,7 @@
    "marketCheckedAt": "2026-10-25T13:49:36.812Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-25T13:11:10.979Z",
-   "updatedAt": "2026-10-27T09:45:07.428Z"
+   "updatedAt": "2026-10-27T13:44:30.126Z"
   },
   {
    "id": "cmvnuj3zk000hswvcnat5rctt",
@@ -312,7 +390,7 @@
    "marketCheckedAt": "2026-10-25T13:48:45.243Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-25T13:11:04.688Z",
-   "updatedAt": "2026-10-27T09:45:07.430Z"
+   "updatedAt": "2026-10-27T13:44:30.127Z"
   },
   {
    "id": "cmvnuj3zi000fswvc1yhzioew",
@@ -338,7 +416,7 @@
    "marketCheckedAt": "2026-10-25T13:48:42.564Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-25T13:11:04.686Z",
-   "updatedAt": "2026-10-27T10:11:25.532Z"
+   "updatedAt": "2026-10-27T13:44:30.129Z"
   },
   {
    "id": "cmvnuj3zl000jswvc826bbe0e",
@@ -364,7 +442,7 @@
    "marketCheckedAt": "2026-10-25T13:28:41.744Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-25T13:11:04.690Z",
-   "updatedAt": "2026-10-27T10:15:41.654Z"
+   "updatedAt": "2026-10-27T13:44:30.130Z"
   },
   {
    "id": "cmvnuj8uf000pswvc6spo8nhw",
@@ -390,7 +468,7 @@
    "marketCheckedAt": "2026-10-25T13:48:38.056Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:10.983Z",
-   "updatedAt": "2026-10-27T09:45:07.437Z"
+   "updatedAt": "2026-10-27T13:44:30.132Z"
   },
   {
    "id": "cmvnuj8ud000nswvcmy97pfy3",
@@ -416,7 +494,7 @@
    "marketCheckedAt": "2026-10-25T13:48:34.956Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:10.981Z",
-   "updatedAt": "2026-10-27T09:45:07.440Z"
+   "updatedAt": "2026-10-27T13:44:30.133Z"
   },
   {
    "id": "cmvnuj3zg000dswvc6zr379j0",
@@ -442,7 +520,7 @@
    "marketCheckedAt": "2026-10-25T13:47:49.202Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.684Z",
-   "updatedAt": "2026-10-27T10:11:27.630Z"
+   "updatedAt": "2026-10-27T13:44:30.134Z"
   },
   {
    "id": "cmvnuj3zd000bswvcgo8o1s4t",
@@ -468,7 +546,7 @@
    "marketCheckedAt": "2026-10-25T13:47:42.437Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.682Z",
-   "updatedAt": "2026-10-27T09:45:07.444Z"
+   "updatedAt": "2026-10-27T13:44:30.136Z"
   },
   {
    "id": "cmvnuj3zb0009swvcnhsyf1wr",
@@ -494,7 +572,7 @@
    "marketCheckedAt": "2026-10-25T13:45:52.053Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.680Z",
-   "updatedAt": "2026-10-27T09:45:07.446Z"
+   "updatedAt": "2026-10-27T13:44:30.137Z"
   },
   {
    "id": "cmvnuj3z90007swvcqgpwm2nc",
@@ -520,7 +598,7 @@
    "marketCheckedAt": "2026-10-25T13:45:47.511Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.678Z",
-   "updatedAt": "2026-10-27T09:45:07.449Z"
+   "updatedAt": "2026-10-27T13:44:30.138Z"
   },
   {
    "id": "cmvm0imob000ipzu0g3qs9ekv",
@@ -546,7 +624,7 @@
    "marketCheckedAt": "2026-10-24T07:16:53.027Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.595Z",
-   "updatedAt": "2026-10-27T09:44:37.136Z"
+   "updatedAt": "2026-10-27T13:44:30.139Z"
   },
   {
    "id": "cmvm0imod000kpzu07hto7kf9",
@@ -572,7 +650,7 @@
    "marketCheckedAt": "2026-10-24T07:16:29.535Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.597Z",
-   "updatedAt": "2026-10-27T09:44:37.137Z"
+   "updatedAt": "2026-10-27T13:44:30.156Z"
   },
   {
    "id": "cmvm0imo9000gpzu026va586s",
@@ -598,7 +676,7 @@
    "marketCheckedAt": "2026-10-24T07:16:36.975Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.594Z",
-   "updatedAt": "2026-10-27T09:44:37.138Z"
+   "updatedAt": "2026-10-27T13:44:30.157Z"
   },
   {
    "id": "cmvlgkocq000knttlv9g7a24p",
@@ -624,7 +702,7 @@
    "marketCheckedAt": "2026-10-24T08:52:57.013Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.762Z",
-   "updatedAt": "2026-10-27T09:44:37.139Z"
+   "updatedAt": "2026-10-27T13:44:30.158Z"
   },
   {
    "id": "cmvm0imo7000epzu0d80j6agd",
@@ -650,7 +728,7 @@
    "marketCheckedAt": "2026-10-24T08:53:00.475Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.592Z",
-   "updatedAt": "2026-10-27T09:44:37.141Z"
+   "updatedAt": "2026-10-27T13:44:30.159Z"
   },
   {
    "id": "cmvlgkoco000inttl8lqkred8",
@@ -676,7 +754,7 @@
    "marketCheckedAt": "2026-10-24T08:38:54.745Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.760Z",
-   "updatedAt": "2026-10-27T09:44:37.142Z"
+   "updatedAt": "2026-10-27T13:44:30.160Z"
   },
   {
    "id": "cmvlgkocu000onttlpqyvlhek",
@@ -702,7 +780,7 @@
    "marketCheckedAt": "2026-10-24T10:40:32.889Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-23T21:04:50.766Z",
-   "updatedAt": "2026-10-27T09:44:37.143Z"
+   "updatedAt": "2026-10-27T13:44:30.161Z"
   },
   {
    "id": "cmvlgkocm000gnttl8oaque8k",
@@ -728,7 +806,7 @@
    "marketCheckedAt": "2026-10-24T08:38:54.685Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.759Z",
-   "updatedAt": "2026-10-27T09:44:37.144Z"
+   "updatedAt": "2026-10-27T13:44:30.162Z"
   },
   {
    "id": "cmvlgkocv000qnttl9zmenio5",
@@ -754,7 +832,7 @@
    "marketCheckedAt": "2026-10-24T10:40:28.883Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-23T21:04:50.768Z",
-   "updatedAt": "2026-10-27T09:44:37.145Z"
+   "updatedAt": "2026-10-27T13:44:30.162Z"
   },
   {
    "id": "cmvlgkock000enttldcobjit0",
@@ -780,7 +858,7 @@
    "marketCheckedAt": "2026-10-24T10:40:28.853Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.756Z",
-   "updatedAt": "2026-10-27T09:44:37.146Z"
+   "updatedAt": "2026-10-27T13:44:30.163Z"
   },
   {
    "id": "cmvlgkocs000mnttlkt9vo5lq",
@@ -806,7 +884,7 @@
    "marketCheckedAt": "2026-10-23T21:22:55.079Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T21:04:50.764Z",
-   "updatedAt": "2026-10-27T09:44:37.147Z"
+   "updatedAt": "2026-10-27T13:44:30.164Z"
   },
   {
    "id": "cmvld75w5000bnttlylft2a9q",
@@ -832,7 +910,7 @@
    "marketCheckedAt": "2026-10-23T21:04:38.721Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T19:30:21.461Z",
-   "updatedAt": "2026-10-27T09:44:37.148Z"
+   "updatedAt": "2026-10-27T13:44:30.165Z"
   },
   {
    "id": "cmvld71nf0005nttlk16ykmhd",
@@ -858,7 +936,7 @@
    "marketCheckedAt": "2026-10-23T21:22:52.621Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T19:30:15.964Z",
-   "updatedAt": "2026-10-27T09:44:37.149Z"
+   "updatedAt": "2026-10-27T13:44:30.166Z"
   },
   {
    "id": "cmvld71ni0007nttlzprqfw5z",
@@ -884,7 +962,7 @@
    "marketCheckedAt": "2026-10-23T21:16:17.036Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-23T19:30:15.966Z",
-   "updatedAt": "2026-10-27T09:44:37.150Z"
+   "updatedAt": "2026-10-27T13:44:30.167Z"
   },
   {
    "id": "cmvld75w30009nttlcieb9m0k",
@@ -910,7 +988,7 @@
    "marketCheckedAt": "2026-10-23T21:16:14.551Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T19:30:21.459Z",
-   "updatedAt": "2026-10-27T09:44:37.151Z"
+   "updatedAt": "2026-10-27T13:44:30.169Z"
   },
   {
    "id": "cmvgpufbq000qq5vbaws866np",
@@ -936,7 +1014,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-20T13:25:31.286Z",
-   "updatedAt": "2026-10-27T09:44:37.152Z"
+   "updatedAt": "2026-10-27T13:44:30.170Z"
   },
   {
    "id": "cmvgmu91d000bq5vb2dk1furb",
@@ -962,7 +1040,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.289Z",
-   "updatedAt": "2026-10-27T09:44:37.153Z"
+   "updatedAt": "2026-10-27T13:44:30.171Z"
   },
   {
    "id": "cmvgmu91f000dq5vb1683ng3u",
@@ -988,7 +1066,7 @@
    "marketCheckedAt": "2026-10-20T13:25:13.604Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.291Z",
-   "updatedAt": "2026-10-27T09:44:37.154Z"
+   "updatedAt": "2026-10-27T13:44:30.172Z"
   },
   {
    "id": "cmvgmu91h000fq5vbmvdn9pm6",
@@ -1014,7 +1092,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-20T12:01:24.293Z",
-   "updatedAt": "2026-10-27T09:44:37.155Z"
+   "updatedAt": "2026-10-27T13:44:30.173Z"
   },
   {
    "id": "cmvgmu91j000hq5vb5q80nglu",
@@ -1040,7 +1118,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-20T12:01:24.296Z",
-   "updatedAt": "2026-10-27T10:11:39.931Z"
+   "updatedAt": "2026-10-27T13:44:30.174Z"
   },
   {
    "id": "cmvgmuh8a000nq5vb525gqzv1",
@@ -1066,7 +1144,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:34.907Z",
-   "updatedAt": "2026-10-27T09:44:37.158Z"
+   "updatedAt": "2026-10-27T13:44:30.174Z"
   },
   {
    "id": "cmvgmu9180007q5vbuvetpbup",
@@ -1092,7 +1170,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.284Z",
-   "updatedAt": "2026-10-27T09:44:37.159Z"
+   "updatedAt": "2026-10-27T13:44:30.175Z"
   },
   {
    "id": "cmvgmu91a0009q5vbd27xedzu",
@@ -1118,7 +1196,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.287Z",
-   "updatedAt": "2026-10-27T09:44:37.159Z"
+   "updatedAt": "2026-10-27T13:44:30.176Z"
   },
   {
    "id": "cmvgmu9140005q5vb6iplvlgy",
@@ -1144,7 +1222,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:24.281Z",
-   "updatedAt": "2026-10-27T09:44:37.161Z"
+   "updatedAt": "2026-10-27T13:44:30.177Z"
   },
   {
    "id": "cmvgmuh88000lq5vbs1c5kjld",
@@ -1170,7 +1248,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:34.905Z",
-   "updatedAt": "2026-10-27T09:44:37.162Z"
+   "updatedAt": "2026-10-27T13:44:30.178Z"
   },
   {
    "id": "cmvgmu91l000jq5vb2vkdunpe",
@@ -1196,7 +1274,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-20T12:01:24.297Z",
-   "updatedAt": "2026-10-27T09:44:37.163Z"
+   "updatedAt": "2026-10-27T13:44:30.179Z"
   },
   {
    "id": "cmv6rvxwc000mswuw78c9zo30",
@@ -1222,7 +1300,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-13T14:24:59.484Z",
-   "updatedAt": "2026-10-27T09:44:57.149Z"
+   "updatedAt": "2026-10-27T13:44:50.862Z"
   },
   {
    "id": "cmv6rvmad000cswuwgjj6ehmr",
@@ -1248,7 +1326,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.438Z",
-   "updatedAt": "2026-10-27T09:44:46.856Z"
+   "updatedAt": "2026-10-27T13:44:40.395Z"
   },
   {
    "id": "cmv6rvmaf000eswuwmk36wp5t",
@@ -1274,7 +1352,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.439Z",
-   "updatedAt": "2026-10-27T09:44:46.857Z"
+   "updatedAt": "2026-10-27T13:44:40.398Z"
   },
   {
    "id": "cmv6rvmac000aswuw1q8qyw7b",
@@ -1300,7 +1378,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-13T14:24:44.436Z",
-   "updatedAt": "2026-10-27T09:44:46.855Z"
+   "updatedAt": "2026-10-27T13:44:40.389Z"
   },
   {
    "id": "cmv6rvmaj000kswuwg3y6z3zu",
@@ -1326,7 +1404,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.444Z",
-   "updatedAt": "2026-10-27T09:44:46.868Z"
+   "updatedAt": "2026-10-27T13:44:40.400Z"
   },
   {
    "id": "cmv6rvma90006swuwu1p6dn74",
@@ -1352,7 +1430,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.433Z",
-   "updatedAt": "2026-10-27T09:44:46.850Z"
+   "updatedAt": "2026-10-27T13:44:40.375Z"
   },
   {
    "id": "cmv6rvmaa0008swuw00kp6wxl",
@@ -1378,7 +1456,7 @@
    "marketCheckedAt": "2026-10-13T14:37:17.034Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.435Z",
-   "updatedAt": "2026-10-27T10:12:03.098Z"
+   "updatedAt": "2026-10-27T13:44:40.377Z"
   },
   {
    "id": "cmv6rvma60004swuwfkuj5xc5",
@@ -1404,7 +1482,7 @@
    "marketCheckedAt": "2026-10-13T14:54:13.314Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.431Z",
-   "updatedAt": "2026-10-27T09:44:46.847Z"
+   "updatedAt": "2026-10-27T13:44:40.373Z"
   },
   {
    "id": "cmv6rvmag000gswuwbcpfydt6",
@@ -1430,7 +1508,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.441Z",
-   "updatedAt": "2026-10-27T09:44:46.865Z"
+   "updatedAt": "2026-10-27T13:44:40.399Z"
   },
   {
    "id": "cmv6rvmai000iswuw1ivz5yd6",
@@ -1456,7 +1534,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.442Z",
-   "updatedAt": "2026-10-27T09:44:46.866Z"
+   "updatedAt": "2026-10-27T13:44:40.401Z"
   },
   {
    "id": "cmv6rvma40002swuwqueg1sfm",
@@ -1482,7 +1560,7 @@
    "marketCheckedAt": "2026-10-13T14:54:11.218Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.428Z",
-   "updatedAt": "2026-10-27T09:44:46.844Z"
+   "updatedAt": "2026-10-27T13:44:40.370Z"
   },
   {
    "id": "cmv3nj4gw000spvu6tlh2lsub",
