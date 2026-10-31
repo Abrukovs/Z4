@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { ChunkErrorRecovery } from "@/components/chunk-error-recovery";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -63,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="ru" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased bg-zinc-50 text-zinc-900`}>
+        <ChunkErrorRecovery />
         {children}
         <Toaster theme="light" position="bottom-right" richColors closeButton />
       </body>
