@@ -41,6 +41,36 @@ import type {
 /** Интервал автообновления данных (результаты появляются «вживую») */
 const POLL_INTERVAL_MS = 60_000
 
+/** Задержки авто-повтора при сетевых сбоях (сервер мог перезапуститься, антивирус — резать запрос) */
+const RETRY_DELAYS_MS = [600, 1800]
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** Сетевой сбой (обрыв соединения), а не HTTP-ошибка — только такие имеет смысл повторять */
+const isNetworkError = (e: unknown): boolean =>
+  e instanceof TypeError /* «Failed to fetch» / «Load failed» */
+
+/**
+ * fetch + JSON с авто-повтором при обрывах сети.
+ * HTTP-ошибки (4xx/5xx) не повторяем — их повтор не изменит исход,
+ * а вот обрыв соединения (перезапуск dev-сервера, VPN, антивирус)
+ * чаще всего проходной и лечится повторным запросом.
+ */
+async function fetchJson<T>(url: string, attempt = 0): Promise<T> {
+  try {
+    const res = await fetch(url, { cache: 'no-store' })
+    if (!res.ok) {
+      const body = (await res.json().catch(() => null)) as { error?: string } | null
+      throw new Error(body?.error ?? `Ошибка ${res.status}`)
+    }
+    return (await res.json()) as T
+  } catch (e) {
+    if (attempt >= RETRY_DELAYS_MS.length || !isNetworkError(e)) throw e
+    await sleep(RETRY_DELAYS_MS[attempt])
+    return fetchJson<T>(url, attempt + 1)
+  }
+}
+
 export default function Page() {
   const [betOfDay, setBetOfDay] = useState<BetDto | null>(null)
   const [bodLoading, setBodLoading] = useState(true)
@@ -89,17 +119,25 @@ export default function Page() {
   const [tab, setTab] = useState<string>('today')
   const [refreshing, setRefreshing] = useState(false)
 
+  /** Точечная загрузка «Ставки дня» (mount / тихий опрос / ручной повтор) */
+  const loadBetOfDay = useCallback(async (silent = false) => {
+    if (!silent) {
+      setBodLoading(true)
+      setBodError(null)
+    }
+    try {
+      const data = await fetchJson<BetOfDayResponse>('/api/bet-of-day')
+      setBetOfDay(data.bet)
+      setBodError(null) // самоисцеление: сбой был разовым — убираем ошибку
+    } catch (e) {
+      setBodError((e as Error).message)
+    } finally {
+      setBodLoading(false)
+    }
+  }, [])
+
   const loadAll = useCallback(async (silent = false) => {
     setDataTick((t) => t + 1)
-
-    const safeJson = async <T,>(url: string): Promise<T> => {
-      const res = await fetch(url, { cache: 'no-store' })
-      if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null
-        throw new Error(body?.error ?? `Ошибка ${res.status}`)
-      }
-      return (await res.json()) as T
-    }
 
     if (!silent) {
       setBodLoading(true)
@@ -112,32 +150,36 @@ export default function Page() {
       setTipstersError(null)
     }
 
-    void safeJson<BetOfDayResponse>('/api/bet-of-day')
-      .then((data) => setBetOfDay(data.bet))
-      .catch((e: Error) => setBodError(e.message))
-      .finally(() => setBodLoading(false))
+    void loadBetOfDay(silent)
 
-    void safeJson<StatsResponse>('/api/stats')
-      .then((data) => setStats(data))
+    void fetchJson<StatsResponse>('/api/stats')
+      .then((data) => {
+        setStats(data)
+        setStatsError(null)
+      })
       .catch((e: Error) => setStatsError(e.message))
       .finally(() => setStatsLoading(false))
 
-    void safeJson<BetsResponse>('/api/bets?tab=today')
+    void fetchJson<BetsResponse>('/api/bets?tab=today')
       .then((data) => {
         setTodayBets(data.bets)
         setRealMode(!!data.realMode)
+        setTodayError(null)
       })
       .catch((e: Error) => setTodayError(e.message))
       .finally(() => setTodayLoading(false))
 
-    void safeJson<TipstersResponse>('/api/tipsters')
-      .then((data) => setTipsters(data.tipsters))
+    void fetchJson<TipstersResponse>('/api/tipsters')
+      .then((data) => {
+        setTipsters(data.tipsters)
+        setTipstersError(null)
+      })
       .catch((e: Error) => setTipstersError(e.message))
       .finally(() => setTipstersLoading(false))
 
     // Экспресс дня пересобирается на лету + прошедшие дни с исходами ног —
     // ошибки не прерываем (карточка опциональна)
-    void safeJson<ExpressResponse>('/api/express')
+    void fetchJson<ExpressResponse>('/api/express')
       .then((data) => {
         setExpress(data.express)
         setExpressHistory(data.history ?? [])
@@ -149,14 +191,14 @@ export default function Page() {
       .finally(() => setExpressLoading(false))
 
     // Разборы: генерируются на лету из real-прогнозов — ошибки не критичны
-    void safeJson<ArticlesResponse>('/api/articles')
+    void fetchJson<ArticlesResponse>('/api/articles')
       .then((data) => {
         setArticles(data.articles)
         setArticlesTotal(data.total ?? data.articles.length)
       })
       .catch(() => setArticles([]))
       .finally(() => setArticlesLoading(false))
-  }, [])
+  }, [loadBetOfDay])
 
   useEffect(() => {
     void loadAll()
@@ -320,6 +362,7 @@ export default function Page() {
           error={bodError}
           relatedArticle={bodArticle}
           onReadAnalysis={bodArticle ? handleReadAnalysis : undefined}
+          onRetry={() => void loadBetOfDay()}
         />
 
         {/* Топ-эксперт сайта с его активным прогнозом — сразу под «Ставкой дня» */}

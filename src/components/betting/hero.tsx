@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Flame, Clock, Copy, CalendarClock, Wallet, Users, Quote, BookOpen, BadgeCheck } from 'lucide-react'
+import { Flame, Clock, Copy, CalendarClock, Wallet, Users, Quote, BookOpen, BadgeCheck, RotateCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -129,9 +129,11 @@ interface HeroProps {
   relatedArticle?: { title: string; readMinutes: number } | null
   /** Открыть разбор: прокручивает к ленте материалов и разворачивает статью */
   onReadAnalysis?: () => void
+  /** Повторная загрузка ставки дня (после сетевого сбоя) */
+  onRetry?: () => void
 }
 
-export function Hero({ bet, loading, error, relatedArticle, onReadAnalysis }: HeroProps) {
+export function Hero({ bet, loading, error, relatedArticle, onReadAnalysis, onRetry }: HeroProps) {
   const [detailsOpen, setDetailsOpen] = useState(false)
   const handleCopy = async (b: BetDto) => {
     const shortSelection = b.selection.split(' — ')[0]
@@ -196,9 +198,30 @@ export function Hero({ bet, loading, error, relatedArticle, onReadAnalysis }: He
           ) : error ? (
             <div
               role="alert"
-              className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-sm text-rose-300"
+              className="flex flex-col items-center gap-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-sm text-rose-600 md:p-8"
             >
-              Не удалось загрузить ставку дня: {error}
+              <p className="max-w-xl leading-relaxed">
+                Не удалось загрузить ставку дня.{' '}
+                {/failed to fetch|networkerror|load failed/i.test(error) ? (
+                  <>
+                    Сбой сети — соединение прервано (возможно, перезапуск сервера, VPN или
+                    защита антивируса режет запрос). Обычно лечится повтором через пару секунд.
+                  </>
+                ) : (
+                  <>{error}</>
+                )}
+              </p>
+              {onRetry && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onRetry}
+                  className="h-11 gap-2 rounded-xl border-rose-500/40 bg-white/80 text-rose-600 hover:bg-white hover:text-rose-700"
+                >
+                  <RotateCw className="size-4" aria-hidden />
+                  Попробовать снова
+                </Button>
+              )}
             </div>
           ) : !bet ? (
             <div className="rounded-2xl border border-zinc-200 bg-white/70 p-8 text-center text-zinc-500">
