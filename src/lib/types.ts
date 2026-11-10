@@ -42,6 +42,8 @@ export interface BetDto {
   marketNote?: string | null
   marketCheckedAt?: string | null
   isBetOfDay: boolean
+  /** Нога «Экспресса дня» своего дня (заморозка или формула) — пометка роли пика (10.11) */
+  isExpressLeg?: boolean
   tipsterId?: string | null
   tipster?: TipsterDto | null
   /** Подробный разбор логики «звезды» — сырой JSON из БД (Task 37);
@@ -190,6 +192,9 @@ export interface ExpressLegDto {
   confidence: number
   /** Нога началась раньше, чем экспресс пересобрался */
   liveInfo?: LiveInfoDto | null
+  /** Рассчитанная нога замороженного экспресса (10.11): итог + счёт в resultNote */
+  status?: BetStatus
+  resultNote?: string | null
 }
 
 export interface ExpressDto {
@@ -202,6 +207,8 @@ export interface ExpressDto {
   stakeUnits: number
   /** Иллюстративная выплата (юниты) */
   payoutUnits: number
+  /** Состав зафиксирован утром и дальше не пересобирается (10.11) */
+  frozen?: boolean
 }
 
 export interface ExpressResponse {

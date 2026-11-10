@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
-import { computeExpressDays } from '@/lib/express-history'
+import { computeExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
 import { SPORT_KEYS, type SportKey } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -72,7 +72,9 @@ export async function GET(req: NextRequest) {
 
     // Ноги «Экспресса дня» ретроспективно (формула едина с /api/express):
     // нужно до фильтрации — категория «Экспресс дня» = прогнозы-ноги.
-    const { days: expressDays, totals: exTotals } = computeExpressDays(bets)
+    // Замороженные с 10.11 дни берутся из записей, старые — по формуле.
+    const frozenMap = await loadFrozenExpressDays()
+    const { days: expressDays, totals: exTotals } = computeExpressDays(bets, frozenMap)
     const expressLegIds = new Set(expressDays.flatMap((d) => d.legs.map((l) => l.id)))
 
     // Выборка под фильтры пользователя (03.10): вид спорта, исход,

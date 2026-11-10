@@ -1,7 +1,7 @@
 import { db } from '@/lib/db'
 import { logErrorBg } from '@/lib/error-log'
 import { betOutcome, scoreOf } from '@/lib/format'
-import { EXPRESS_STAKE } from '@/lib/express-history'
+import { EXPRESS_STAKE, parseFrozenLegIds } from '@/lib/express-history'
 import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -204,19 +204,30 @@ async function getStarTipster() {
 }
 
 /**
- * «Экспресс дня» за разобранный день — ровно по формуле живой карточки
+ * «Экспресс дня» за разобранный день — по формуле живой карточки
  * /api/express и ретроспективы /api/stats (computeExpressDays):
  * топ-3 прогноза дня по уверенности БЕЗ «Ставки дня», 10 юн. на комбинацию.
+ * С 10.11 приоритет — ЗАМОРОЖЕННЫЙ состав (фиксируется утром дня матчей):
+ * в разборе фигурируют те же ноги, что показывались в карточке и рассылке.
  * Зашёл — ни одна нога не проиграла (возврат выбрасывает ногу из кэфа);
  * не зашёл — есть проигравшая нога; все возвраты — возврат дня.
  */
 function buildExpressOfDay(
   dayBets: (Bet & { tipster: { name: string } | null })[],
+  frozenIds: string[] | null = null,
 ): DigestExpress | null {
-  const legs = dayBets
+  const formulaLegs = dayBets
     .filter((b) => !b.isBetOfDay)
     .sort((a, b) => b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime())
     .slice(0, 3)
+  const frozenLegs = frozenIds
+    ? frozenIds
+        .map((id) => dayBets.find((b) => b.id === id))
+        .filter((b): b is Bet & { tipster: { name: string } | null } => !!b)
+    : []
+  // Заморозка священна (даже если нога позже стала «Ставкой дня»);
+  // битая запись (меньше двух ног) — считаем день по формуле
+  const legs = frozenLegs.length >= 2 ? frozenLegs : formulaLegs
   if (legs.length < 2) return null // экспресс собирается минимум из 2 ног
 
   const picks = legs.map(toPick)
@@ -279,8 +290,13 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
 
   const star = await getStarTipster()
 
+  // Замороженный состав экспресса (10.11): в разборе — те же ноги, что были
+  // в карточке и утренней рассылке; старые дни — по формуле
+  const frozenRow = await db.expressDay.findUnique({ where: { dateKey } })
+  const frozenIds = frozenRow ? parseFrozenLegIds(frozenRow.legIds) : null
+
   const betOfDay = dayBets.filter((b) => b.isBetOfDay).map(toPick)
-  const express = buildExpressOfDay(dayBets)
+  const express = buildExpressOfDay(dayBets, frozenIds)
   // Дедупликация: прогноз «звезды», ставший «Ставкой дня», уже показан в
   // блоке BOD — не дублируем его в секции топ-эксперта.
   const bodIds = new Set(betOfDay.map((p) => p.id))

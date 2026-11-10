@@ -38,9 +38,14 @@ function isTomorrowLeg(leg: ExpressLegDto, now: number): boolean {
   return new Date(leg.matchDate).toDateString() !== new Date(now).toDateString()
 }
 
-/** Одна нога текущего экспресса: матч, чемпионат, выбор, время и примерный кэф */
+/** Одна нога текущего экспресса: матч, чемпионат, выбор, время и примерный кэф.
+ *  Замороженный экспресс (10.11): рассчитанная нога ОСТАЁТСЯ в карточке —
+ *  видно итог (зашла / не зашла) со счётом, пока остальные ноги ещё в игре. */
 function ExpressLeg({ leg, index }: { leg: ExpressLegDto; index: number }) {
   const now = useNow(60_000)
+  const settled =
+    leg.status && leg.status !== 'pending' ? (leg.status as BetStatus) : null
+  const score = settled ? scoreOf(leg.resultNote ?? '') : null
   const tomorrow = now !== null && isTomorrowLeg(leg, now)
   const starting = now !== null && new Date(leg.matchDate).getTime() - now < 30 * 60_000
   // Вид спорта и чемпионат: видно «откуда матч» (запрос пользователя)
@@ -48,15 +53,39 @@ function ExpressLeg({ leg, index }: { leg: ExpressLegDto; index: number }) {
   const SportIcon = SPORTS[leg.sport]?.icon ?? Dumbbell
   const sportName = SPORTS[leg.sport]?.label ?? 'Спорт'
 
+  // Рассчитанная нога: мягкая тонировка по исходу + цвет номера
+  const settledRowCls =
+    settled === 'won'
+      ? 'border-emerald-500/30 bg-emerald-50/70 hover:border-emerald-500/50'
+      : settled === 'lost'
+        ? 'border-rose-500/25 bg-rose-50/60 hover:border-rose-500/45'
+        : settled === 'void'
+          ? 'border-zinc-300/70 bg-zinc-100 hover:border-zinc-400/60'
+          : ''
+  const settledNumCls =
+    settled === 'won'
+      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700'
+      : settled === 'lost'
+        ? 'border-rose-500/35 bg-rose-500/10 text-rose-600'
+        : 'border-zinc-400/40 bg-zinc-400/10 text-zinc-500'
+  const settledLabel =
+    settled === 'won' ? 'зашла' : settled === 'lost' ? 'не зашла' : 'возврат'
+
   return (
     <li
-      className="flex items-center gap-3 rounded-xl border border-amber-500/15 bg-zinc-100 p-3 transition-colors duration-200 hover:border-amber-500/30 hover:bg-zinc-100 md:gap-4 md:p-3.5"
-      aria-label={`Нога ${index + 1}: ${sportName}, ${leg.league}, ${leg.homeTeam} — ${leg.awayTeam}, ${leg.selection}, коэффициент ≈${fmtOdds(leg.odds)}`}
+      className={cn(
+        'flex items-center gap-3 rounded-xl border border-amber-500/15 bg-zinc-100 p-3 transition-colors duration-200 hover:border-amber-500/30 hover:bg-zinc-100 md:gap-4 md:p-3.5',
+        settled && settledRowCls,
+      )}
+      aria-label={`Нога ${index + 1}: ${sportName}, ${leg.league}, ${leg.homeTeam} — ${leg.awayTeam}, ${leg.selection}, коэффициент ≈${fmtOdds(leg.odds)}${settled ? `, ${settledLabel}` : ''}`}
     >
       {/* Номер ноги */}
       <span
         aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs font-bold text-amber-600 tabular-nums"
+        className={cn(
+          'grid size-7 shrink-0 place-items-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs font-bold text-amber-600 tabular-nums',
+          settled && settledNumCls,
+        )}
       >
         {index + 1}
       </span>
@@ -97,20 +126,39 @@ function ExpressLeg({ leg, index }: { leg: ExpressLegDto; index: number }) {
         ) : null}
       </div>
 
-      {/* Время и кэф */}
+      {/* Время/итог и кэф */}
       <div className="flex shrink-0 flex-col items-end gap-1">
-        <span
-          className={
-            tomorrow
-              ? 'inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600'
-              : 'text-[11px] font-semibold text-zinc-600'
-          }
-        >
-          {tomorrow && <CalendarDays className="size-3" aria-hidden />}
-          {tomorrow ? 'завтра, ' : ''}
-          {fmtTime(leg.matchDate)}
-          {!tomorrow && starting ? ' · скоро' : ''}
-        </span>
+        {settled ? (
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 text-[11px] font-bold',
+              settled === 'won'
+                ? 'text-emerald-600'
+                : settled === 'lost'
+                  ? 'text-rose-600'
+                  : 'text-zinc-500',
+            )}
+          >
+            {settled === 'won' && <CheckCircle2 className="size-3.5" aria-hidden />}
+            {settled === 'lost' && <XCircle className="size-3.5" aria-hidden />}
+            {settled === 'void' && <Undo2 className="size-3.5" aria-hidden />}
+            {settledLabel}
+            {score ? <span className="font-mono tabular-nums">· {score}</span> : null}
+          </span>
+        ) : (
+          <span
+            className={
+              tomorrow
+                ? 'inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600'
+                : 'text-[11px] font-semibold text-zinc-600'
+            }
+          >
+            {tomorrow && <CalendarDays className="size-3" aria-hidden />}
+            {tomorrow ? 'завтра, ' : ''}
+            {fmtTime(leg.matchDate)}
+            {!tomorrow && starting ? ' · скоро' : ''}
+          </span>
+        )}
         <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-sm font-bold text-amber-600 tabular-nums">
           ≈{fmtOdds(leg.odds)}
         </span>
@@ -509,6 +557,12 @@ export function ExpressCard({
                     {express.legs.length}{' '}
                     {plural(express.legs.length, ['событие', 'события', 'событий'])} · лучшие
                     выборы аналитиков
+                    {express.frozen ? (
+                      <span className="font-semibold text-amber-700/90">
+                        {' '}
+                        · состав зафиксирован
+                      </span>
+                    ) : null}
                   </>
                 ) : (
                   'новая комбинация собирается к ближайшим матчам'

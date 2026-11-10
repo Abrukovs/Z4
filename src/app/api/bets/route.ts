@@ -4,6 +4,7 @@ import { logErrorBg } from '@/lib/error-log'
 import { mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
 import { collectLiveInfo } from '@/lib/real-bets'
+import { computeExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
 import { isSportKey } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -30,6 +31,20 @@ export async function GET(request: NextRequest) {
     const sport = params.get('sport')
     const status = params.get('status')
 
+    // Ноги «Экспресса дня» (замороженные с 10.11 дни + формула для старых):
+    // пометка на карточках ленты «Сегодня» и «История» — видно роль
+    // каждого пика дня (10.11, просьба владельца «помечайте СД, эксперт
+    // и экспресс» при разборе вчерашних пиков).
+    const allRealBets = await db.bet.findMany({
+      where: { isRealMatch: true },
+      include: { tipster: true },
+      orderBy: [{ matchDate: 'desc' }, { createdAt: 'desc' }],
+    })
+    const frozenMap = await loadFrozenExpressDays()
+    const expressLegIds = new Set(
+      computeExpressDays(allRealBets, frozenMap).days.flatMap((d) => d.legs.map((l) => l.id)),
+    )
+
     // Источник прогнозов один — РЕАЛЬНЫЕ матчи из живого расписания.
     // Демо/виртуальные пики полностью удалены из системы (Task 21).
     const where: Record<string, unknown> = { isRealMatch: true }
@@ -49,7 +64,11 @@ export async function GET(request: NextRequest) {
       // Начавшиеся матчи: живая фаза + текущий счёт из расписания
       const liveMap = collectLiveInfo(bets)
       return NextResponse.json({
-        bets: bets.map((b) => ({ ...b, liveInfo: liveMap[b.id] ?? null })),
+        bets: bets.map((b) => ({
+          ...b,
+          liveInfo: liveMap[b.id] ?? null,
+          isExpressLeg: expressLegIds.has(b.id),
+        })),
         realMode: true,
       })
     }
@@ -77,7 +96,13 @@ export async function GET(request: NextRequest) {
       skip: (page - 1) * pageSize,
       take: pageSize,
     })
-    return NextResponse.json({ bets, total, page, pageSize, totalPages })
+    return NextResponse.json({
+      bets: bets.map((b) => ({ ...b, isExpressLeg: expressLegIds.has(b.id) })),
+      total,
+      page,
+      pageSize,
+      totalPages,
+    })
   } catch (error) {
     console.error('GET /api/bets error:', error)
     logErrorBg('api', 'Не удалось загрузить ленту прогнозов', error)

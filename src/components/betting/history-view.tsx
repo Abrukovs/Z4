@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Inbox, Maximize2, SearchX, BadgeCheck } from 'lucide-react'
+import { Inbox, Maximize2, SearchX, BadgeCheck, Star, Layers, Sparkles } from 'lucide-react'
 import { StatusBadge } from '@/components/betting/status-badge'
 import { BetDetailsDialog } from '@/components/betting/bet-details-dialog'
 import { FilterChip } from '@/components/betting/today-list'
@@ -37,6 +37,42 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
 ]
 
 const PAGE_SIZE = 12
+
+/** Пометки роли пика своего дня (10.11, просьба владельца «помечайте СД,
+ *  Эксперт и экспресс»): ставка дня / нога экспресса / разбор звезды. */
+function RoleBadges({ bet }: { bet: BetDto }) {
+  return (
+    <>
+      {bet.isBetOfDay && (
+        <span
+          title="Ставка дня — главная ставка суток"
+          className="inline-flex items-center gap-1 rounded-full border border-emerald-600/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold leading-none text-emerald-700"
+        >
+          <Star className="size-3" aria-hidden />
+          СД
+        </span>
+      )}
+      {bet.isExpressLeg && (
+        <span
+          title="Нога «Экспресса дня» — была в комбинации дня"
+          className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold leading-none text-amber-700"
+        >
+          <Layers className="size-3" aria-hidden />
+          Экспресс
+        </span>
+      )}
+      {bet.starLogic && (
+        <span
+          title="Разбор топ-эксперта — «звезда» с детальной логикой выбора"
+          className="inline-flex items-center gap-1 rounded-full border border-zinc-600/50 bg-zinc-800 px-2 py-0.5 text-[10px] font-bold leading-none text-zinc-100"
+        >
+          <Sparkles className="size-3" aria-hidden />
+          Звезда
+        </span>
+      )}
+    </>
+  )
+}
 
 export function HistoryView({
   reloadToken,
@@ -227,6 +263,25 @@ export function HistoryView({
         </div>
       </div>
 
+      {/* Легенда пометок: роли пик внутри своего дня */}
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-none text-zinc-500">
+        <span className="font-semibold text-zinc-600">Пометки дня:</span>
+        <span className="inline-flex items-center gap-1">
+          <Star className="size-3 text-emerald-600" aria-hidden />
+          СД — ставка дня
+        </span>
+        <span aria-hidden className="text-zinc-300">·</span>
+        <span className="inline-flex items-center gap-1">
+          <Layers className="size-3 text-amber-600" aria-hidden />
+          Экспресс — нога экспресса
+        </span>
+        <span aria-hidden className="text-zinc-300">·</span>
+        <span className="inline-flex items-center gap-1">
+          <Sparkles className="size-3 text-zinc-700" aria-hidden />
+          Звезда — разбор топ-эксперта
+        </span>
+      </p>
+
       {loading ? (
         <div className="flex flex-col gap-2" aria-label="Загрузка истории" aria-busy="true">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -305,6 +360,11 @@ export function HistoryView({
                           />
                         </span>
                         <span className="block text-xs text-zinc-600">{bet.league}</span>
+                        {(bet.isBetOfDay || bet.isExpressLeg || bet.starLogic) && (
+                          <span className="mt-1 flex flex-wrap gap-1">
+                            <RoleBadges bet={bet} />
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell className="max-w-[220px]">
                         <span className="block truncate text-sm text-zinc-800">
@@ -370,6 +430,11 @@ export function HistoryView({
                   <p className="text-sm font-bold text-zinc-900">
                     {bet.homeTeam} — {bet.awayTeam}
                   </p>
+                  {(bet.isBetOfDay || bet.isExpressLeg || bet.starLogic) && (
+                    <span className="flex flex-wrap gap-1">
+                      <RoleBadges bet={bet} />
+                    </span>
+                  )}
                   <p className="text-sm text-zinc-700">
                     <span className="text-zinc-600">{bet.market}:</span> {bet.selection}
                   </p>

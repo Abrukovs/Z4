@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CalendarDays, Clock, Maximize2, Wallet } from 'lucide-react'
+import { CalendarDays, Clock, Layers, Maximize2, Sparkles, Wallet } from 'lucide-react'
 import { RemindToggle } from '@/components/betting/remind-toggle'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -82,6 +82,26 @@ export function BetCard({
                 {bet.league}
               </span>
               <RealBadge isReal={!!bet.isRealMatch} size="xs" />
+              {/* Пометки роли пика (10.11): нога экспресса / разбор звезды —
+                  соответствуют пометкам в утренней рассылке чата */}
+              {bet.isExpressLeg && (
+                <span
+                  title="Нога «Экспресса дня» — входит в комбинацию дня"
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-700"
+                >
+                  <Layers className="size-3" aria-hidden />
+                  Экспресс
+                </span>
+              )}
+              {bet.starLogic && (
+                <span
+                  title="Разбор топ-эксперта — «звезда» с детальной логикой выбора"
+                  className="inline-flex items-center gap-1 rounded-full border border-zinc-600/50 bg-zinc-800 px-2 py-0.5 text-[11px] font-bold text-zinc-100"
+                >
+                  <Sparkles className="size-3" aria-hidden />
+                  Звезда
+                </span>
+              )}
               {isTomorrow && (
                 <span
                   title="Прогноз на матч завтрашнего расписания"

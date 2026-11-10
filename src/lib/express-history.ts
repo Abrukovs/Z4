@@ -1,3 +1,4 @@
+import { db } from '@/lib/db'
 import { mskDayKey } from '@/lib/format'
 import type { Bet, Tipster } from '@prisma/client'
 import type { BetStatus } from '@/lib/types'
@@ -53,10 +54,18 @@ const dayKey = (d: Date) => mskDayKey(d)
  *  не зашёл — есть проигравшая нога; все ноги возвраты — возврат дня.
  * Дни с ещё не рассчитанными ногами считаются «в игре» и в итог не идут.
  *
+ * frozen — замороженные составы (с 10.11): если у дня есть запись, его ноги
+ * берутся из неё (в порядке фиксации), а не пересчитываются по формуле.
+ * Устраняет расхождение «утренний состав ≠ итоговый» при равных
+ * уверенности/времени ног (08.11: Трактор против Нефтехимика).
+ *
  * Единая логика для /api/stats (полная история) и /api/express (последние
  * дни в карточке на главной) — вердикты всегда совпадают.
  */
-export function computeExpressDays(bets: BetWithTipster[]): ExpressDaysResult {
+export function computeExpressDays(
+  bets: BetWithTipster[],
+  frozen?: Map<string, string[]>,
+): ExpressDaysResult {
   const byDay = new Map<string, BetWithTipster[]>()
   for (const b of bets) {
     if (b.isBetOfDay) continue
@@ -67,20 +76,34 @@ export function computeExpressDays(bets: BetWithTipster[]): ExpressDaysResult {
   }
   const dayEntries = [...byDay.entries()].sort((a, b) => b[0].localeCompare(a[0]))
 
+  // Для замороженных дней: id → ставка по ПОЛНОМУ списку. Нога могла позже
+  // стать «Ставкой дня» (вечерняя ротация) — из byDay она бы выпала и состав
+  // «разморозился» бы сам. Заморозка священна: берём как зафиксировано утром.
+  const byIdAll = frozen && frozen.size > 0 ? new Map(bets.map((b) => [b.id, b])) : null
+
   const days: ExpressDay[] = []
   const totals: ExpressDaysTotals = { won: 0, lost: 0, void: 0, pending: 0, profit: 0 }
 
   for (const [key, dayBets] of dayEntries) {
-    // Тай-брейк при равной уверенности — БОЛЕЕ РАННИЙ матч (как в живом
-    // /api/express и в buildExpressOfDay дайджеста): вердикты и составы
-    // ног везде совпадают (баг 25.10: карточка брала одни «75-е» ноги,
-    // дайджест — другие, экспресс «выглядел» по-разному в разных местах).
-    const legs = [...dayBets]
-      .sort(
-        (a, b) =>
-          b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime(),
-      )
-      .slice(0, 3)
+    // Замороженный состав: ноги дня в порядке фиксации. Ид ноги обязаны
+    // принадлежать этому же дню (страховка от битых записей);
+    // меньше двух разрешённых — считаем день по формуле.
+    const frozenIds = frozen?.get(key)
+    const frozenLegs =
+      frozenIds && byIdAll
+        ? frozenIds
+            .map((id) => byIdAll.get(id))
+            .filter((b): b is BetWithTipster => !!b && dayKey(b.matchDate) === key)
+        : []
+    const legs =
+      frozenLegs.length >= 2
+        ? frozenLegs
+        : [...dayBets]
+            .sort(
+              (a, b) =>
+                b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime(),
+            )
+            .slice(0, 3)
     if (legs.length < 2) continue // экспресс собирается минимум из 2 ног
     const totalOdds = round2(legs.reduce((p, l) => p * l.odds, 1))
     if (legs.some((l) => l.status === 'pending')) {
@@ -114,4 +137,36 @@ export function computeExpressDays(bets: BetWithTipster[]): ExpressDaysResult {
 /** Прошедшие (рассчитанные) дни экспресса — для карточки на главной */
 export function finishedExpressDays(days: ExpressDay[], limit: number): ExpressDay[] {
   return days.filter((d) => d.status !== 'pending').slice(0, limit)
+}
+
+/** Замороженные составы экспрессов: dateKey → id ног в порядке показа.
+ *  С 10.11 состав дня фиксируется утром и не пересобирается; дни без
+ *  записи (включая всю историю до 10.11) считаются по формуле выше. */
+export async function loadFrozenExpressDays(): Promise<Map<string, string[]>> {
+  const rows = await db.expressDay.findMany()
+  const map = new Map<string, string[]>()
+  for (const row of rows) {
+    try {
+      const ids = JSON.parse(row.legIds) as unknown
+      if (Array.isArray(ids) && ids.length >= 2 && ids.every((v) => typeof v === 'string')) {
+        map.set(row.dateKey, ids as string[])
+      }
+    } catch {
+      // Битая запись — пропускаем, день посчитается по формуле
+    }
+  }
+  return map
+}
+
+/** Разбор JSON-массива id ног из ExpressDay.legIds (null — запись битая) */
+export function parseFrozenLegIds(legIds: string): string[] | null {
+  try {
+    const ids = JSON.parse(legIds) as unknown
+    if (Array.isArray(ids) && ids.length >= 2 && ids.every((v) => typeof v === 'string')) {
+      return ids as string[]
+    }
+  } catch {
+    // Битая запись
+  }
+  return null
 }

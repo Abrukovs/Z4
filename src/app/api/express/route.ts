@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { logErrorBg } from '@/lib/error-log'
-import { mskStartOfDay } from '@/lib/format'
+import { mskDayKey, mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
 import { collectLiveInfo } from '@/lib/real-bets'
-import { computeExpressDays, finishedExpressDays } from '@/lib/express-history'
+import { computeExpressDays, finishedExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,18 +16,26 @@ function startOfDay(d: Date): Date {
   return mskStartOfDay(d)
 }
 
+/** Час по МСК (UTC+3, без перехода) — заморозка состава не раньше 8 утра */
+function mskHour(d: Date): number {
+  return (d.getUTCHours() + 3) % 24
+}
+
 /**
  * «Экспресс дня» — виртуальная комбинация топ-пиков ленты.
  *
- * Вычисляется на лету из ЕЩЁ НЕ начавшихся real-прогнозов ленты «Сегодня»:
- *  - приоритет сегодняшним матчам (по убыванию уверенности), довыполнение из завтрашних;
- *  - общий коэффициент = произведение примерных кэфов (≈ честная пометка);
- *  - по мере расчёта матчей ноги выбывают — экспресс пересобирается сам.
- * В БД ничего не пишется: это иллюстрация комбинации, а не отслеживаемая ставка.
+ * С 10.11 состав ЗАМОРАЖИВАЕТСЯ утром (не раньше 08:00 МСК, когда день уже
+ * собран из 3 сегодняшних ног) и дальше не пересобирается: что показали
+ * утром в карточке и рассылке — то и считается в истории. До заморозки
+ * (ночь/раннее утро) живёт прежняя динамика: топ-3 по уверенности из ещё
+ * не начавшихся real-прогнозов, сегодня в приоритете, довыполнение из завтра.
+ *
+ * Рассчитанные ноги замороженного экспресса ОСТАЮТСЯ в карточке — видно,
+ * как комбинация «живёт» (2 зашло · 1 в игре), итог дня не меняется.
  *
  * Дополнительно возвращает history — прошедшие (рассчитанные) дни экспресса
- * с ногами и их исходами: видно, какие события зашли / не зашли в каждом
- * проигравшем экспрессе (единая логика с /api/stats).
+ * с ногами и их исходами: составы замороженных дней берутся из записей,
+ * старые дни (до 10.11) считаются по формуле (единая логика с /api/stats).
  */
 export async function GET() {
   try {
@@ -38,42 +46,66 @@ export async function GET() {
     const start = startOfDay(now)
     const endOfToday = new Date(start.getTime() + 24 * 60 * 60 * 1000)
     const end = new Date(start.getTime() + 48 * 60 * 60 * 1000)
+    const todayKey = mskDayKey(now)
 
-    // Кандидаты: pending real-прогнозы ленты (без ставки дня — она и так в hero)
-    const candidates = await db.bet.findMany({
-      where: {
-        isRealMatch: true,
-        status: 'pending',
-        isBetOfDay: false,
-        matchDate: { gte: start, lt: end },
-      },
-      include: { tipster: true },
-      // Тай-брейк при равной уверенности — более ранний матч (единый
-      // порядок ног с ретроспективой computeExpressDays и дайджестом)
-      orderBy: [{ confidence: 'desc' }, { matchDate: 'asc' }],
-    })
+    const frozenMap = await loadFrozenExpressDays()
+    const frozenToday = frozenMap.get(todayKey) ?? null
 
-    // Ноги — pending real-прогнозы окна 48ч:
-    // начавшиеся матчи ОСТАЮТСЯ в экспрессе (на ноге показывается live-фаза),
-    // рассчитанные выбывают сами — их status уже не pending.
-    // Раньше фильтр «старт позже, чем через 5 минут» прятал всю карточку,
-    // как только матчи начинались (экспресс исчезал на время игр).
-    const today = candidates.filter((b) => b.matchDate < endOfToday)
-    const tomorrow = candidates.filter((b) => b.matchDate >= endOfToday)
+    let legs: Awaited<ReturnType<typeof loadLegs>> = []
+    let isFrozen = false
 
-    // Сначала лучшие по уверенности из «сегодня», затем довыбор из «завтра»
-    const legs = [...today, ...tomorrow].slice(0, 3)
+    if (frozenToday) {
+      // Замороженный утром состав: показываем как есть, включая рассчитанные
+      // ноги (у них в DTO появятся status и resultNote со счётом)
+      legs = await loadLegs(frozenToday)
+      isFrozen = legs.length >= 2
+    }
+
+    if (!isFrozen) {
+      // Кандидаты: pending real-прогнозы ленты (без ставки дня — она в hero)
+      const candidates = await db.bet.findMany({
+        where: {
+          isRealMatch: true,
+          status: 'pending',
+          isBetOfDay: false,
+          matchDate: { gte: start, lt: end },
+        },
+        include: { tipster: true },
+        // Тай-брейк при равной уверенности — более ранний матч (единый
+        // порядок ног с ретроспективой computeExpressDays и дайджестом)
+        orderBy: [{ confidence: 'desc' }, { matchDate: 'asc' }],
+      })
+
+      const today = candidates.filter((b) => b.matchDate < endOfToday)
+      const tomorrow = candidates.filter((b) => b.matchDate >= endOfToday)
+
+      // Сначала лучшие по уверенности из «сегодня», затем довыбор из «завтра»
+      legs = [...today, ...tomorrow].slice(0, 3)
+
+      // Заморозка: утро дня (≥ 08:00 МСК — генерация суток уже разогнана
+      // утренним дайджестом/посетителями) и полный состав из 3 сегодняшних
+      // ног. Запись создаём один раз; гонку параллельных запросов терпим —
+      // уникальный dateKey отклонит дубль, состав у гонщиков одинаков.
+      if (!frozenToday && legs.length >= 3 && mskHour(now) >= 8 && today.length >= 3) {
+        const legIds = JSON.stringify(
+          legs.filter((b) => b.matchDate < endOfToday).map((b) => b.id),
+        )
+        try {
+          await db.expressDay.create({ data: { dateKey: todayKey, legIds } })
+        } catch {
+          // Параллельный запрос уже зафиксировал состав — работаем дальше
+        }
+      }
+    }
 
     // Прошедшие дни экспресса (без «в игре») — новее сверху, последние 6 дней.
-    // Важно: считаются по той же формуле, что и живая карточка (топ-3 пика дня
-    // по уверенности без ставки дня) — ретроспектива совпадает с тем, что
-    // показывалось в эти дни.
+    // Замороженные дни — из записей, исторические (до 10.11) — по формуле.
     const allBets = await db.bet.findMany({
       where: { isRealMatch: true },
       include: { tipster: true },
       orderBy: [{ matchDate: 'desc' }, { createdAt: 'desc' }],
     })
-    const history = finishedExpressDays(computeExpressDays(allBets).days, 6)
+    const history = finishedExpressDays(computeExpressDays(allBets, frozenMap).days, 6)
 
     if (legs.length < 2) {
       // Текущей комбинации нет (например, ночью) — но прошедшие экспрессы
@@ -102,11 +134,16 @@ export async function GET() {
           odds: b.odds,
           confidence: b.confidence,
           liveInfo: liveMap[b.id] ?? null,
+          // Рассчитанная нога замороженного экспресса: итог и счёт матча
+          status: isFrozen ? b.status : undefined,
+          resultNote: isFrozen ? b.resultNote : undefined,
         })),
         totalOdds,
         avgConfidence,
         stakeUnits,
         payoutUnits,
+        // Состав зафиксирован утром (10.11): рассчитанные ноги остаются в карточке
+        frozen: isFrozen,
       },
       history,
     })
@@ -115,4 +152,11 @@ export async function GET() {
     logErrorBg('api', 'Не удалось собрать «Экспресс дня»', error)
     return NextResponse.json({ error: 'Не удалось собрать экспресс дня' }, { status: 500 })
   }
+}
+
+/** Ноги по id — в порядке замороженного состава (могли уже рассчитаться) */
+async function loadLegs(ids: string[]) {
+  const found = await db.bet.findMany({ where: { id: { in: ids } }, include: { tipster: true } })
+  const byId = new Map(found.map((b) => [b.id, b]))
+  return ids.map((id) => byId.get(id)).filter((b): b is (typeof found)[number] => !!b)
 }
