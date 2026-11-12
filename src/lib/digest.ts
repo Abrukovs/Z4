@@ -70,6 +70,11 @@ export interface DigestPick {
   analysis: string | null
   /** Тезис «звезды» из starLogic — «почему Мария так решила» */
   thesis: string | null
+  /** Метка типа пика: «СД» | «экспресс» (null — обычный пик ленты).
+   *  Просьба владельца 12.11: «когда будем разбирать вчерашние пики,
+   *  помечайте СД, Эксперт и экспресс» — теперь и в блоке «Мимо и возвраты»
+   *  каждая строка несёт свою метку. */
+  typeTag: 'СД' | 'экспресс' | null
 }
 
 /** «Экспресс дня» вчерашнего дня (топ-3 по уверенности, без ставки дня) */
@@ -193,6 +198,7 @@ function toPick(b: Bet & { tipster: { name: string } | null }): DigestPick {
     confidence: b.confidence,
     analysis: b.analysis?.trim() || null,
     thesis: parseStarLogic(b.starLogic)?.thesis ?? null,
+    typeTag: null,
   }
 }
 
@@ -323,10 +329,15 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
     .map(toPick)
 
   // Рассчитанные, но не зашедшие (мимо + возвраты) — краткий блок
-  // честной картины дня («разбор поподробнее вчерашних»)
+  // честной картины дня («разбор поподробнее вчерашних»). Каждой строке —
+  // метку типа: [СД] / [экспресс] (просьба 12.11), имя эксперта уже в строке
   const misses = dayBets
     .filter((b) => b.status === 'lost' || b.status === 'void')
-    .map(toPick)
+    .map((b) => {
+      const p = toPick(b)
+      p.typeTag = b.isBetOfDay ? 'СД' : legIds.has(b.id) ? 'экспресс' : null
+      return p
+    })
 
   const settled = dayBets.filter((b) => b.status !== 'pending')
   const summary: DigestSummary = {
@@ -440,6 +451,13 @@ export function buildTelegramHtml(d: DigestData, sendHour = 9): string {
       parts.push(
         `<b>🧩 Экспресс дня · зашло ${wonLegs.length} из ${d.express.legs.length}${pendingNote}</b>`,
       )
+    } else if (d.express.status === 'lost' || d.express.status === 'void') {
+      // Экспресс не зашёл целиком (или возврат) — строка итога, чтобы блок
+      // «экспресс» не пропадал из разбора; ноги — ниже в «Мимо и возвраты»
+      // с меткой [экспресс] (просьба 12.11 «помечайте СД, Эксперт и экспресс»)
+      const tag = d.express.status === 'void' ? 'возврат' : 'не зашёл ❌'
+      parts.push(`<b>🧩 Экспресс дня — ${tag}</b> · ${fmtProfit(d.express.profit ?? 0)}`)
+      parts.push('')
     }
     wonLegs.forEach((l, i) => {
       const score = l.score ? ` · ${esc(l.score)}` : ''
@@ -486,7 +504,10 @@ export function buildTelegramHtml(d: DigestData, sendHour = 9): string {
       const score = p.score ? ` · ${esc(p.score)}` : ''
       const tag = p.status === 'lost' ? 'мимо' : 'возврат'
       const who = p.tipsterName ? `${esc(p.tipsterName)}: ` : ''
-      return `• ${who}${esc(p.homeTeam)} — ${esc(p.awayTeam)} · ${esc(shortSelection(p.selection))} @${p.odds.toFixed(2)} — ${tag}${score}`
+      // Метка типа пика: [СД] / [экспресс] (просьба 12.11) — у эксперта
+      // меткой служит имя, у обычных пиков ленты метки нет
+      const typeTag = p.typeTag ? `[${esc(p.typeTag)}] ` : ''
+      return `• ${typeTag}${who}${esc(p.homeTeam)} — ${esc(p.awayTeam)} · ${esc(shortSelection(p.selection))} @${p.odds.toFixed(2)} — ${tag}${score}`
     })
     parts.push(`<b>📉 Мимо и возвраты (${d.misses.length}):</b>`)
     parts.push(lines.join('\n'))
