@@ -5,6 +5,7 @@ import type ZAI from 'z-ai-web-dev-sdk'
 import {
   getRealMatches,
   getRealMatchesCached,
+  getRealMatchesStale,
   getZai,
   hasUpcomingToday,
   mskDateStr,
@@ -1221,14 +1222,35 @@ async function applyStarPolicy(
 }
 
 async function generateRealBets(day: GenDay = 'today'): Promise<number> {
-  const data = await withTimeout(getRealMatches(false, genDateStr(day)), 30_000)
+  const dateStr = genDateStr(day)
+  let data = await withTimeout(getRealMatches(false, dateStr), 30_000)
+  if (!data) {
+    // Источник недоступен, а повторная загрузка не уложилась в лимит — лучше
+    // сгенерировать прогнозы по последнему снимку расписания, чем оставить
+    // ленту пустой (13.11: рефетч > 30 c → withTimeout → null → 0 пиков)
+    data = getRealMatchesStale(dateStr)
+    if (data) {
+      logWarnBg('real-matches', `Генерация на ${dateStr} идёт по последнему снимку расписания — живая загрузка не уложилась в лимит`, {
+        day,
+        dateStr,
+      })
+    }
+  }
   if (!data) return 0
 
   const now = Date.now()
-  const start = startOfLocalDay()
 
+  // Квота и дедуп — по МСК-суткам ГЕНЕРИРУЕМОГО дня (13.11: из-за утреннего
+  // сбоя сети ленту заполнили «завтрашние» матчи, и генерация «сегодня»
+  // получила пустой слот — хотя вечернее расписание было полно). Матч из
+  // завтрашней сетки не должен занимать квоту сегодняшнего дня.
+  const dayStartMs = mskDateTimeToUtc(data.date, '00:00').getTime()
+  const dayEndMs = dayStartMs + 24 * 60 * 60 * 1000
   const existing = await db.bet.findMany({
-    where: { isRealMatch: true, matchDate: { gte: start } },
+    where: {
+      isRealMatch: true,
+      matchDate: { gte: new Date(dayStartMs), lt: new Date(dayEndMs) },
+    },
     select: { homeTeam: true, awayTeam: true, status: true },
   })
   const used = new Set(existing.map((b) => `${b.homeTeam}|${b.awayTeam}`))
@@ -1717,7 +1739,7 @@ export async function resolveRealBets(): Promise<void> {
     const dateStr = mskDateOf(bet.matchDate.getTime())
     let data = dateCache.get(dateStr) ?? null
     if (!data) {
-      data = (await withTimeout(getRealMatches(false, dateStr), 25_000)) ?? null
+      data = (await withTimeout(getRealMatches(false, dateStr), 25_000)) ?? getRealMatchesStale(dateStr) ?? null
       if (!data) continue
       dateCache.set(dateStr, data)
     }

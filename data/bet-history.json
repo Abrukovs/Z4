@@ -1,7 +1,501 @@
 {
  "version": 1,
- "updatedAt": "2026-11-12T13:36:20.106Z",
+ "updatedAt": "2026-11-13T21:28:31.234Z",
  "bets": [
+  {
+   "id": "cmwetwyx0000qsrve6jfn46l3",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Северная Ирландия",
+   "awayTeam": "Украина",
+   "matchDate": "2026-11-14T19:45:00.000Z",
+   "market": "Тотал голов",
+   "selection": "ТБ 2.5 — тотал больше 2.5 голов",
+   "odds": 1.89,
+   "stake": 10,
+   "confidence": 66,
+   "analysis": "Обе команды играют в открытый футбол: Северная Ирландия забивает дома почти в каждом матче, Украина не садится в оборону на выезде. Очные встречи этих клубов традиционно верховые — ждём минимум три гола.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.436Z",
+   "updatedAt": "2026-11-13T21:25:43.317Z"
+  },
+  {
+   "id": "cmwetwywy000osrveurgl8d3k",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Австрия",
+   "awayTeam": "Ирландия",
+   "matchDate": "2026-11-14T19:45:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П2 — победа гостей",
+   "odds": 1.63,
+   "stake": 6,
+   "confidence": 78,
+   "analysis": "Ирландия приезжает в хорошей форме и по составу выглядит сильнее, а Австрия в последних домашних матчах терял очки. Гости обязаны реализовать перевес в классе.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T11:49:31.601Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.434Z",
+   "updatedAt": "2026-11-13T21:25:43.316Z"
+  },
+  {
+   "id": "cmwetwytz000esrvesaj9z6a5",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига A",
+   "homeTeam": "Португалия",
+   "awayTeam": "Дания",
+   "matchDate": "2026-11-14T19:45:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П2 — победа гостей",
+   "odds": 1.97,
+   "stake": 5,
+   "confidence": 64,
+   "analysis": "Дания приезжает в хорошей форме и по составу выглядит сильнее, а Португалия в последних домашних матчах терял очки. Гости обязаны реализовать перевес в классе.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T11:49:28.851Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.327Z",
+   "updatedAt": "2026-11-13T21:25:43.315Z"
+  },
+  {
+   "id": "cmwetwytp000csrveibxr8rna",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Грузия",
+   "awayTeam": "Венгрия",
+   "matchDate": "2026-11-14T17:00:00.000Z",
+   "market": "Обе забьют",
+   "selection": "Обе забьют — да",
+   "odds": 1.75,
+   "stake": 3,
+   "confidence": 70,
+   "analysis": "Грузия стабильно отличается дома, а оборона Венгрия в последних матчах пропускала регулярно. С другой стороны, гости тоже создавали моменты в каждом выездном матче — размен голами выглядит закономерным.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": 1.8,
+   "marketSource": "sport.rambler.ru",
+   "marketNote": "Наш кэф 1.75 ниже линии рынка (1.80 по данным sport.rambler.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-13T11:20:35.810Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.317Z",
+   "updatedAt": "2026-11-13T21:25:43.320Z"
+  },
+  {
+   "id": "cmwetwytn000asrved9ctzolh",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига A",
+   "homeTeam": "Норвегия",
+   "awayTeam": "Уэльс",
+   "matchDate": "2026-11-14T17:00:00.000Z",
+   "market": "Тотал голов",
+   "selection": "ТБ 2.5 — тотал больше 2.5 голов",
+   "odds": 1.9,
+   "stake": 5,
+   "confidence": 79,
+   "analysis": "Обе команды играют в открытый футбол: Норвегия забивает дома почти в каждом матче, Уэльс не садится в оборону на выезде. Очные встречи этих клубов традиционно верховые — ждём минимум три гола.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": true,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T21:25:44.182Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.315Z",
+   "updatedAt": "2026-11-13T21:25:44.183Z"
+  },
+  {
+   "id": "cmwetwytl0008srvewl2ag2hv",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Косово",
+   "awayTeam": "Израиль",
+   "matchDate": "2026-11-14T14:00:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.85,
+   "stake": 7,
+   "confidence": 78,
+   "analysis": "Косово дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как Израиль на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": 1.85,
+   "marketSource": "online-bookmakers.com",
+   "marketNote": "Наш кэф 1.85 практически совпадает с линией рынка (1.85 по данным online-bookmakers.com).",
+   "marketCheckedAt": "2026-11-13T11:20:33.273Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T10:23:38.313Z",
+   "updatedAt": "2026-11-13T21:25:43.321Z"
+  },
+  {
+   "id": "cmwetwyu3000isrve21qtzzd1",
+   "sport": "hockey",
+   "league": "FONBET Чемпионат КХЛ",
+   "homeTeam": "Автомобилист",
+   "awayTeam": "Ак Барс",
+   "matchDate": "2026-11-14T11:30:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 2.18,
+   "stake": 6,
+   "confidence": 61,
+   "analysis": "Автомобилист на домашнем льду добавляет в атаке и чаще контролирует игру, Ак Барс в гостях выглядит скованнее. При равных составах домашнее преимущество может стать решающим фактором.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": 2.32,
+   "marketSource": "stavka.tv",
+   "marketNote": "Наш кэф 2.18 ниже линии рынка (2.32 по данным stavka.tv) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-13T11:09:29.697Z",
+   "tipsterName": "Игорь Морозов",
+   "createdAt": "2026-11-13T10:23:38.331Z",
+   "updatedAt": "2026-11-13T21:25:43.322Z"
+  },
+  {
+   "id": "cmwetwyu1000gsrveo5ty9vds",
+   "sport": "hockey",
+   "league": "FONBET Чемпионат КХЛ",
+   "homeTeam": "Нефтехимик",
+   "awayTeam": "Авангард",
+   "matchDate": "2026-11-14T11:00:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.91,
+   "stake": 3,
+   "confidence": 75,
+   "analysis": "Нефтехимик на домашнем льду добавляет в атаке и чаще контролирует игру, Авангард в гостях выглядит скованнее. При равных составах домашнее преимущество может стать решающим фактором.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": 2.51,
+   "marketSource": "www.championat.com",
+   "marketNote": "Наш кэф 1.91 ниже линии рынка (2.51 по данным www.championat.com) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-13T11:09:26.995Z",
+   "tipsterName": "Игорь Морозов",
+   "createdAt": "2026-11-13T10:23:38.329Z",
+   "updatedAt": "2026-11-13T21:25:43.323Z"
+  },
+  {
+   "id": "cmwetwyu7000ksrveq470weft",
+   "sport": "basketball",
+   "league": "НБА. Регулярный чемпионат",
+   "homeTeam": "Индиана Пэйсерс",
+   "awayTeam": "Нью-Йорк Никс",
+   "matchDate": "2026-11-14T00:00:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.83,
+   "stake": 9,
+   "confidence": 77,
+   "analysis": "Индиана Пэйсерс дома показывает лучший процент реализации и глубже ротация, Нью-Йорк Никс дальше летает и хуже выглядит во второй половине. Домашняя поддержка — весомый козырь.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T10:48:24.227Z",
+   "tipsterName": "Дмитрий Орлов",
+   "createdAt": "2026-11-13T10:23:38.336Z",
+   "updatedAt": "2026-11-13T21:25:43.324Z"
+  },
+  {
+   "id": "cmwetwyu9000msrve8razopjp",
+   "sport": "tennis",
+   "league": "WTA. Finals (Индиан-Уэллс, США)",
+   "homeTeam": "Арина Соболенко (Белоруссия, 2)",
+   "awayTeam": "Элина Свитолина (Украина, 6)",
+   "matchDate": "2026-11-13T21:30:00.000Z",
+   "market": "Победа в матче",
+   "selection": "П2 — победа второго игрока",
+   "odds": 1.74,
+   "stake": 7,
+   "confidence": 71,
+   "analysis": "Элина Свитолина (Украина, 6) демонстрирует более высокий уровень игры на ключевых мячах и увереннее действует на приеме. У Арина Соболенко (Белоруссия, 2) просадки на подаче — шанс для андердога.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": "{\"thesis\":\"Перевес Элина Свитолина в классе и стабильности: при кэфе 1.74 фаворит должен решать матч на своей подаче.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Элина Свитолина подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Арина Соболенко.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Элина Свитолина: контроль розыгрышей с задней линии против менее стабильных длинных мячей Арина Соболенко.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"В личных противостояниях перевес на стороне Элина Свитолина — психологическое преимущество в ключевых геймах.\",\"side\":\"pro\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Элина Свитолина возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 71% справедливый кэф ≈1.41 — наш 1.74 даёт запас +23.4%.\",\"side\":\"pro\"}],\"scenario\":\"Элина Свитолина удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Арина Соболенко навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Арина Соболенко начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа Элина Свитолина выглядит самым управляемым рынком.\",\"stakeLogic\":\"7 юнитов при уверенности 71%: повышенная ставка — совпадение формы, матч-апа и ценности кэфа.\"}",
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T10:48:24.174Z",
+   "tipsterName": "Мария Волкова",
+   "createdAt": "2026-11-13T10:23:38.338Z",
+   "updatedAt": "2026-11-13T21:25:43.325Z"
+  },
+  {
+   "id": "cmwexhvqy0023srveevr5b8qc",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Словения",
+   "awayTeam": "Швейцария",
+   "matchDate": "2026-11-13T19:45:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П2 — победа гостей",
+   "odds": 1.95,
+   "stake": 6,
+   "confidence": 70,
+   "analysis": "Швейцария в отличной форме, выиграв 4 из 5 последних матчей. Словения дома может дать бой, но класс и стабильность гостей должны принести им победу.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T12:03:52.954Z",
+   "updatedAt": "2026-11-13T21:25:43.330Z"
+  },
+  {
+   "id": "cmwexhvqo001vsrveo8r2lw2j",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига B",
+   "homeTeam": "Шотландия",
+   "awayTeam": "Северная Македония",
+   "matchDate": "2026-11-13T19:45:00.000Z",
+   "market": "Тотал голов",
+   "selection": "ТБ 2.5 — тотал больше 2.5 голов",
+   "odds": 1.85,
+   "stake": 6,
+   "confidence": 70,
+   "analysis": "Обе команды любят атаковать и не отличаются надёжной обороной. В очных встречах часто забивают много голов, поэтому ожидаем открытый и результативный матч.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T12:03:52.944Z",
+   "updatedAt": "2026-11-13T21:25:43.328Z"
+  },
+  {
+   "id": "cmwexhvqm001tsrve6egm3ql3",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига A",
+   "homeTeam": "Сербия",
+   "awayTeam": "Германия",
+   "matchDate": "2026-11-13T19:45:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П2 — победа гостей",
+   "odds": 1.9,
+   "stake": 5,
+   "confidence": 65,
+   "analysis": "Немцы показывают нестабильную игру, но их потенциал всё равно выше. Сербия дома может создать проблемы, но победа гостей выглядит более вероятной.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T12:03:52.942Z",
+   "updatedAt": "2026-11-13T21:25:43.327Z"
+  },
+  {
+   "id": "cmwexhvqj001rsrvesrwvawwb",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига A",
+   "homeTeam": "Нидерланды",
+   "awayTeam": "Греция",
+   "matchDate": "2026-11-13T19:45:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.45,
+   "stake": 7,
+   "confidence": 75,
+   "analysis": "Нидерланды — явный фаворит, играет дома и имеет более сильный состав. Греция в слабой форме, и шансы на очко в гостях у скандинавов минимальны.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T12:03:52.940Z",
+   "updatedAt": "2026-11-13T21:25:43.326Z"
+  },
+  {
+   "id": "cmwexhvqs001zsrvemvn8oszx",
+   "sport": "hockey",
+   "league": "Германия. Бундеслига 1",
+   "homeTeam": "Ингольштадт",
+   "awayTeam": "Штраубинг",
+   "matchDate": "2026-11-13T18:30:00.000Z",
+   "market": "Тотал шайб",
+   "selection": "ТБ 5.5 — тотал больше 5.5 шайб",
+   "odds": 1.95,
+   "stake": 6,
+   "confidence": 68,
+   "analysis": "Обе команды в этом сезоне играют с высоким тоталом, особенно в домашних матчах. Обе защиты не надёжны, поэтому ждём много голов от обеих сторон.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Игорь Морозов",
+   "createdAt": "2026-11-13T12:03:52.948Z",
+   "updatedAt": "2026-11-13T21:25:43.332Z"
+  },
+  {
+   "id": "cmwexhvqq001xsrvexvzkvb0x",
+   "sport": "hockey",
+   "league": "Германия. Бундеслига 1",
+   "homeTeam": "Аугсбург",
+   "awayTeam": "Мюнхен",
+   "matchDate": "2026-11-13T18:30:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 2.2,
+   "stake": 5,
+   "confidence": 62,
+   "analysis": "Аугсбург играет дома и имеет преимущя в этом. Мюнхен — нестабильная команда, и её защита часто даёт сбои. Хозяева смогут это использовать.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": null,
+   "tipsterName": "Игорь Морозов",
+   "createdAt": "2026-11-13T12:03:52.946Z",
+   "updatedAt": "2026-11-13T21:25:43.331Z"
+  },
+  {
+   "id": "cmwexhvqw0021srve3ooqd1ug",
+   "sport": "basketball",
+   "league": "Евролига. Регулярный чемпионат",
+   "homeTeam": "Эфес",
+   "awayTeam": "Виртус Б",
+   "matchDate": "2026-11-13T17:30:00.000Z",
+   "market": "Исход матча",
+   "selection": "П1 — победа хозяев",
+   "odds": 1.4,
+   "stake": 8,
+   "confidence": 80,
+   "analysis": "Эфес — один из лидеров Евролиги, играет дома против середняка таблицы. Виртус Б нестабилен в выездных матчах, и победа фаворита здесь почти гарантирована.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": null,
+   "marketSource": null,
+   "marketNote": null,
+   "marketCheckedAt": "2026-11-13T12:04:32.075Z",
+   "tipsterName": "Дмитрий Орлов",
+   "createdAt": "2026-11-13T12:03:52.952Z",
+   "updatedAt": "2026-11-13T21:25:43.334Z"
+  },
+  {
+   "id": "cmwexhvqh001psrvexid0l31g",
+   "sport": "football",
+   "league": "Лига наций УЕФА. Лига C",
+   "homeTeam": "Молдавия",
+   "awayTeam": "Казахстан",
+   "matchDate": "2026-11-13T17:00:00.000Z",
+   "market": "Исход матча (1X2)",
+   "selection": "П2 — победа гостей",
+   "odds": 2.1,
+   "stake": 6,
+   "confidence": 68,
+   "analysis": "Казахстан в хорошей форме, выиграв 3 из 5 последних матчей. Молдавия не впечатляет, особенно в обороне, и будет сложно против более организованных гостей.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": false,
+   "starLogic": null,
+   "marketOdds": 2.88,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 2.10 ниже линии рынка (2.88 по данным bookmaker-ratings.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-13T12:04:26.671Z",
+   "tipsterName": "Алексей Соколов",
+   "createdAt": "2026-11-13T12:03:52.937Z",
+   "updatedAt": "2026-11-13T21:25:43.335Z"
+  },
+  {
+   "id": "cmwexcbov001nsrve7lw9wygk",
+   "sport": "tennis",
+   "league": "ATP. (Стокгольм, Швеция)",
+   "homeTeam": "Алехандро Табило (Чили, 4)",
+   "awayTeam": "Тиаго Агустин Тиранте (Аргентина)",
+   "matchDate": "2026-11-13T13:00:00.000Z",
+   "market": "Победа в матче",
+   "selection": "П1 — победа Алехандро Табило (Чили, 4)",
+   "odds": 1.75,
+   "stake": 7,
+   "confidence": 75,
+   "analysis": "Табило, как сеянный №4, демонстрирует более стабильную игру на этом турнире, особенно на харде. Тиранте, хотя и агрессивен, допускает много ошибок в ключевых моментах, что может стать решающим в равной борьбе.",
+   "status": "pending",
+   "resultNote": null,
+   "isRealMatch": true,
+   "isBetOfDay": true,
+   "starLogic": "{\"thesis\":\"Перевес Алехандро Табило в классе и стабильности: при кэфе 1.75 фаворит должен решать матч на своей подаче.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Алехандро Табило подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Тиаго Агустин Тиранте.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Алехандро Табило: контроль розыгрышей с задней линии против менее стабильных длинных мячей Тиаго Агустин Тиранте.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"В личных противостояниях перевес на стороне Алехандро Табило — психологическое преимущество в ключевых геймах.\",\"side\":\"pro\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Алехандро Табило возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 75% справедливый кэф ≈1.33 — наш 1.75 даёт запас +31.6%.\",\"side\":\"pro\"}],\"scenario\":\"Алехандро Табило удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Тиаго Агустин Тиранте навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Тиаго Агустин Тиранте начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа Алехандро Табило выглядит самым управляемым рынком.\",\"stakeLogic\":\"7 юнитов при уверенности 75%: повышенная ставка — совпадение формы, матч-апа и ценности кэфа.\"}",
+   "marketOdds": 1.72,
+   "marketSource": "sport.vbr.ru",
+   "marketNote": "Наш кэф 1.75 практически совпадает с линией рынка (1.72 по данным sport.vbr.ru).",
+   "marketCheckedAt": "2026-11-13T15:11:52.798Z",
+   "tipsterName": "Мария Волкова",
+   "createdAt": "2026-11-13T11:59:33.679Z",
+   "updatedAt": "2026-11-13T21:25:44.084Z"
+  },
   {
    "id": "cmwdi44ws000pquvpalbjqrlt",
    "sport": "football",
@@ -15,8 +509,8 @@
    "stake": 9,
    "confidence": 79,
    "analysis": "Обе команды играют в открытый футбол: Албания забивает дома почти в каждом матче, Финляндия не садится в оборону на выезде. Очные встречи этих клубов традиционно верховые — ждём минимум три гола.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "lost",
+   "resultNote": "Реальный счёт 2:0 — прогноз не сыграл · тотал 2 против линии 2.5",
    "isRealMatch": true,
    "isBetOfDay": true,
    "starLogic": null,
@@ -26,7 +520,7 @@
    "marketCheckedAt": "2026-11-12T13:35:20.367Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.229Z",
-   "updatedAt": "2026-11-12T13:35:20.368Z"
+   "updatedAt": "2026-11-13T21:25:43.344Z"
   },
   {
    "id": "cmwdi44wq000nquvpum2pe7q4",
@@ -41,8 +535,8 @@
    "stake": 8,
    "confidence": 65,
    "analysis": "Италия дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как Франция на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 3:1 — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -52,7 +546,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.227Z",
-   "updatedAt": "2026-11-12T12:05:31.227Z"
+   "updatedAt": "2026-11-13T21:25:43.342Z"
   },
   {
    "id": "cmwdi44u4000dquvp5c6fcsy5",
@@ -67,8 +561,8 @@
    "stake": 9,
    "confidence": 69,
    "analysis": "Англия дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как Хорватия на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 2:1 — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -78,7 +572,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.132Z",
-   "updatedAt": "2026-11-12T12:05:31.132Z"
+   "updatedAt": "2026-11-13T21:25:43.340Z"
   },
   {
    "id": "cmwdi44u2000bquvp289pxham",
@@ -93,8 +587,8 @@
    "stake": 10,
    "confidence": 62,
    "analysis": "Чехия дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как Испания на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "lost",
+   "resultNote": "Реальный счёт 0:2 — прогноз не сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -104,7 +598,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.130Z",
-   "updatedAt": "2026-11-12T12:05:31.130Z"
+   "updatedAt": "2026-11-13T21:25:43.339Z"
   },
   {
    "id": "cmwdi44wp000lquvpmncf7pi8",
@@ -119,8 +613,8 @@
    "stake": 3,
    "confidence": 62,
    "analysis": "Маккаби Т-А и Хапоэль Т-А играют в быстрый атакующий баскетбол с высокой результативностью. Темп обеих команд высокий, защита не является их сильной стороной — ждём «верховой» матч.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "lost",
+   "resultNote": "Реальный счёт 80:73 — прогноз не сыграл · тотал 153 против линии 158.5",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -130,7 +624,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-12T12:05:31.225Z",
-   "updatedAt": "2026-11-12T12:05:31.225Z"
+   "updatedAt": "2026-11-13T21:25:43.345Z"
   },
   {
    "id": "cmwdi44u6000fquvppb80dzil",
@@ -145,8 +639,8 @@
    "stake": 5,
    "confidence": 61,
    "analysis": "Изерлон на домашнем льду добавляет в атаке и чаще контролирует игру, Мангейм в гостях выглядит скованнее. При равных составах домашнее преимущество может стать решающим фактором.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 6:2 — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -156,7 +650,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-12T12:05:31.134Z",
-   "updatedAt": "2026-11-12T12:05:31.134Z"
+   "updatedAt": "2026-11-13T21:25:43.346Z"
   },
   {
    "id": "cmwdi44sc0009quvpxyefk8q9",
@@ -171,8 +665,8 @@
    "stake": 4,
    "confidence": 71,
    "analysis": "Обе команды играют в открытый футбол: Армения забивает дома почти в каждом матче, Кипр не садится в оборону на выезде. Очные встречи этих клубов традиционно верховые — ждём минимум три гола.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "lost",
+   "resultNote": "Реальный счёт 1:1 — прогноз не сыграл · тотал 2 против линии 2.5",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -182,7 +676,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.068Z",
-   "updatedAt": "2026-11-12T12:05:31.068Z"
+   "updatedAt": "2026-11-13T21:25:43.348Z"
   },
   {
    "id": "cmwdi44s80007quvpfwx120d0",
@@ -197,8 +691,8 @@
    "stake": 5,
    "confidence": 64,
    "analysis": "Турция дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как Бельгия на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "lost",
+   "resultNote": "Реальный счёт 1:2 — прогноз не сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -208,7 +702,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-12T12:05:31.064Z",
-   "updatedAt": "2026-11-12T12:05:31.064Z"
+   "updatedAt": "2026-11-13T21:25:43.347Z"
   },
   {
    "id": "cmwdi44ua000jquvpamd5g0wz",
@@ -223,8 +717,8 @@
    "stake": 10,
    "confidence": 79,
    "analysis": "Тиаго Агустин Тиранте (Аргентина) подходит к матчу в лучшей форме: стабильная подача и уверенная игра на задней линии. Александр Шевченко (Казахстан, Q) в предыдущих раундах выглядел менее убедительно — фаворит должен дожать.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 7-6 6-7 6-3 (2:1 по сетам) — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": "{\"thesis\":\"Перевес Тиаго Агустин Тиранте в классе и стабильности: при кэфе 1.47 фаворит должен решать матч на своей подаче.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Тиаго Агустин Тиранте подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Александр Шевченко.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Тиаго Агустин Тиранте: контроль розыгрышей с задней линии против менее стабильных длинных мячей Александр Шевченко.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"В личных противостояниях перевес на стороне Тиаго Агустин Тиранте — психологическое преимущество в ключевых геймах.\",\"side\":\"pro\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Тиаго Агустин Тиранте возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 79% справедливый кэф ≈1.27 — наш 1.47 даёт запас +15.7%.\",\"side\":\"pro\"}],\"scenario\":\"Тиаго Агустин Тиранте удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Александр Шевченко навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Александр Шевченко начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа Тиаго Агустин Тиранте выглядит самым управляемым рынком.\",\"stakeLogic\":\"10 юнитов при уверенности 79%: повышенная ставка — совпадение формы, матч-апа и ценности кэфа.\"}",
@@ -234,7 +728,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-12T12:05:31.138Z",
-   "updatedAt": "2026-11-12T12:05:31.223Z"
+   "updatedAt": "2026-11-13T21:25:43.356Z"
   },
   {
    "id": "cmwdi44u8000hquvpywa9l8vg",
@@ -260,7 +754,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-12T12:05:31.137Z",
-   "updatedAt": "2026-11-12T12:05:31.137Z"
+   "updatedAt": "2026-11-13T21:25:43.349Z"
   },
   {
    "id": "cmwaq9kn00002nhzrg2cpuajg",
@@ -286,7 +780,7 @@
    "marketCheckedAt": "2026-11-10T13:32:06.820Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-10T13:30:23.292Z",
-   "updatedAt": "2026-11-12T13:35:20.151Z"
+   "updatedAt": "2026-11-13T21:25:43.357Z"
   },
   {
    "id": "cmwaov4p1000inhwc0o1rvruh",
@@ -312,7 +806,7 @@
    "marketCheckedAt": "2026-11-10T13:11:41.165Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-10T12:51:09.829Z",
-   "updatedAt": "2026-11-12T12:05:43.257Z"
+   "updatedAt": "2026-11-13T21:25:43.359Z"
   },
   {
    "id": "cmwaov4p3000knhwcy5jqgcrp",
@@ -338,7 +832,7 @@
    "marketCheckedAt": "2026-11-10T13:22:07.890Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-10T12:51:09.831Z",
-   "updatedAt": "2026-11-12T12:05:43.253Z"
+   "updatedAt": "2026-11-13T21:25:43.358Z"
   },
   {
    "id": "cmwaov01s000anhwc791hqs21",
@@ -364,7 +858,7 @@
    "marketCheckedAt": "2026-11-10T13:10:59.318Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-10T12:51:03.809Z",
-   "updatedAt": "2026-11-12T12:05:43.275Z"
+   "updatedAt": "2026-11-13T21:25:43.363Z"
   },
   {
    "id": "cmwaov4ow000enhwc5stnhigi",
@@ -390,7 +884,7 @@
    "marketCheckedAt": "2026-11-10T13:11:01.024Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-10T12:51:09.824Z",
-   "updatedAt": "2026-11-12T12:05:43.266Z"
+   "updatedAt": "2026-11-13T21:25:43.362Z"
   },
   {
    "id": "cmwaov4oz000gnhwcmcifdef1",
@@ -416,7 +910,7 @@
    "marketCheckedAt": "2026-11-10T13:11:38.283Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-10T12:51:09.827Z",
-   "updatedAt": "2026-11-12T12:05:43.262Z"
+   "updatedAt": "2026-11-13T21:25:43.361Z"
   },
   {
    "id": "cmwaov4p7000onhwcj02g7cwi",
@@ -442,7 +936,7 @@
    "marketCheckedAt": "2026-11-10T13:03:53.427Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-10T12:51:09.835Z",
-   "updatedAt": "2026-11-12T13:35:20.188Z"
+   "updatedAt": "2026-11-13T21:25:43.360Z"
   },
   {
    "id": "cmwaov4p5000mnhwc724y5a3g",
@@ -468,7 +962,7 @@
    "marketCheckedAt": "2026-11-10T13:07:50.667Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-10T12:51:09.833Z",
-   "updatedAt": "2026-11-12T12:05:43.279Z"
+   "updatedAt": "2026-11-13T21:25:43.364Z"
   },
   {
    "id": "cmwaov01l0008nhwc37i6hvm9",
@@ -494,7 +988,7 @@
    "marketCheckedAt": "2026-11-10T13:07:49.501Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-10T12:51:03.801Z",
-   "updatedAt": "2026-11-12T12:05:43.280Z"
+   "updatedAt": "2026-11-13T21:25:43.365Z"
   },
   {
    "id": "cmwaov01j0006nhwcg23haqjr",
@@ -520,7 +1014,7 @@
    "marketCheckedAt": "2026-11-10T13:06:59.099Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-10T12:51:03.799Z",
-   "updatedAt": "2026-11-12T12:05:43.282Z"
+   "updatedAt": "2026-11-13T21:25:43.366Z"
   },
   {
    "id": "cmwaov026000cnhwccghjccjb",
@@ -546,7 +1040,7 @@
    "marketCheckedAt": "2026-11-10T13:06:48.369Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-10T12:51:03.822Z",
-   "updatedAt": "2026-11-12T12:05:43.284Z"
+   "updatedAt": "2026-11-13T21:25:43.367Z"
   },
   {
    "id": "cmw9hw9rn000hoew0knlm2ajm",
@@ -572,7 +1066,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-09T16:48:19.572Z",
-   "updatedAt": "2026-11-12T12:05:21.691Z"
+   "updatedAt": "2026-11-13T21:25:43.369Z"
   },
   {
    "id": "cmw9hw9rl000foew0cbgntpnx",
@@ -598,7 +1092,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-09T16:48:19.569Z",
-   "updatedAt": "2026-11-12T12:05:21.689Z"
+   "updatedAt": "2026-11-13T21:25:43.368Z"
   },
   {
    "id": "cmw9hw9rv000poew050mcb1qj",
@@ -624,7 +1118,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-09T16:48:19.579Z",
-   "updatedAt": "2026-11-12T12:05:21.705Z"
+   "updatedAt": "2026-11-13T21:25:43.374Z"
   },
   {
    "id": "cmw9hw9rr000loew0wsmtv22o",
@@ -650,7 +1144,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-09T16:48:19.576Z",
-   "updatedAt": "2026-11-12T12:05:21.704Z"
+   "updatedAt": "2026-11-13T21:25:43.373Z"
   },
   {
    "id": "cmw9hw9rq000joew0ykyjip7f",
@@ -676,7 +1170,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-09T16:48:19.574Z",
-   "updatedAt": "2026-11-12T12:05:21.703Z"
+   "updatedAt": "2026-11-13T21:25:43.372Z"
   },
   {
    "id": "cmw9hw9rj000doew000yppxj9",
@@ -702,7 +1196,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-09T16:48:19.568Z",
-   "updatedAt": "2026-11-12T12:05:21.701Z"
+   "updatedAt": "2026-11-13T21:25:43.371Z"
   },
   {
    "id": "cmw9hw9rh000boew03t4mqaug",
@@ -728,7 +1222,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-09T16:48:19.566Z",
-   "updatedAt": "2026-11-12T12:05:21.692Z"
+   "updatedAt": "2026-11-13T21:25:43.370Z"
   },
   {
    "id": "cmw9hw9rt000noew0duc5m51i",
@@ -754,7 +1248,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-09T16:48:19.577Z",
-   "updatedAt": "2026-11-12T12:05:21.709Z"
+   "updatedAt": "2026-11-13T21:25:43.377Z"
   },
   {
    "id": "cmw9hw9rf0009oew0qrz8979j",
@@ -780,7 +1274,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-09T16:48:19.564Z",
-   "updatedAt": "2026-11-12T12:05:21.708Z"
+   "updatedAt": "2026-11-13T21:25:43.376Z"
   },
   {
    "id": "cmw9hvzin0006oew08r4papd9",
@@ -806,7 +1300,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-09T16:48:06.287Z",
-   "updatedAt": "2026-11-12T12:05:21.706Z"
+   "updatedAt": "2026-11-13T21:25:43.375Z"
   },
   {
    "id": "cmw7jlzrm000ynmwue4e8bneu",
@@ -832,7 +1326,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-08T08:00:46.931Z",
-   "updatedAt": "2026-11-12T12:05:21.710Z"
+   "updatedAt": "2026-11-13T21:25:43.378Z"
   },
   {
    "id": "cmw7jc9rs000nnmwu838mpv7h",
@@ -858,7 +1352,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-08T07:53:13.337Z",
-   "updatedAt": "2026-11-12T12:05:21.728Z"
+   "updatedAt": "2026-11-13T21:25:43.379Z"
   },
   {
    "id": "cmw7jc5uj000bnmwupma6ych2",
@@ -884,7 +1378,7 @@
    "marketCheckedAt": "2026-11-08T09:31:14.627Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:08.252Z",
-   "updatedAt": "2026-11-12T12:05:21.733Z"
+   "updatedAt": "2026-11-13T21:25:43.383Z"
   },
   {
    "id": "cmw7jc5ul000dnmwu6rghhne8",
@@ -910,7 +1404,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:08.253Z",
-   "updatedAt": "2026-11-12T12:05:21.732Z"
+   "updatedAt": "2026-11-13T21:25:43.382Z"
   },
   {
    "id": "cmw7jc9ru000pnmwubmj3d8kn",
@@ -936,7 +1430,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:13.338Z",
-   "updatedAt": "2026-11-12T12:05:21.731Z"
+   "updatedAt": "2026-11-13T21:25:43.381Z"
   },
   {
    "id": "cmw7jc9rw000rnmwu4od9i8l0",
@@ -962,7 +1456,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:13.340Z",
-   "updatedAt": "2026-11-12T12:05:21.729Z"
+   "updatedAt": "2026-11-13T21:25:43.380Z"
   },
   {
    "id": "cmw7jc5ui0009nmwu5j2r5x00",
@@ -988,7 +1482,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:08.250Z",
-   "updatedAt": "2026-11-12T12:05:21.734Z"
+   "updatedAt": "2026-11-13T21:25:43.384Z"
   },
   {
    "id": "cmw7jc5ug0007nmwuqgqj8gkd",
@@ -1014,7 +1508,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-08T07:53:08.248Z",
-   "updatedAt": "2026-11-12T12:05:21.737Z"
+   "updatedAt": "2026-11-13T21:25:43.388Z"
   },
   {
    "id": "cmw7jc5um000fnmwu8nzjgv11",
@@ -1040,7 +1534,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-08T07:53:08.255Z",
-   "updatedAt": "2026-11-12T12:05:21.736Z"
+   "updatedAt": "2026-11-13T21:25:43.386Z"
   },
   {
    "id": "cmw7jc5uo000hnmwuf8f7316i",
@@ -1066,7 +1560,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-08T07:53:08.256Z",
-   "updatedAt": "2026-11-12T12:05:21.735Z"
+   "updatedAt": "2026-11-13T21:25:43.385Z"
   },
   {
    "id": "cmw7jc5up000jnmwulho4kcej",
@@ -1092,7 +1586,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-08T07:53:08.257Z",
-   "updatedAt": "2026-11-12T12:05:21.738Z"
+   "updatedAt": "2026-11-13T21:25:43.389Z"
   },
   {
    "id": "cmw64ws57000ornwt99ghi26f",
@@ -1118,7 +1612,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:29.851Z",
-   "updatedAt": "2026-11-12T12:05:21.738Z"
+   "updatedAt": "2026-11-13T21:25:43.390Z"
   },
   {
    "id": "cmw64wnqh000crnwt7wz6j3a3",
@@ -1144,7 +1638,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:24.137Z",
-   "updatedAt": "2026-11-12T12:05:21.740Z"
+   "updatedAt": "2026-11-13T21:25:43.392Z"
   },
   {
    "id": "cmw64ws55000mrnwt7gaf61pu",
@@ -1170,7 +1664,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:29.849Z",
-   "updatedAt": "2026-11-12T12:05:21.739Z"
+   "updatedAt": "2026-11-13T21:25:43.391Z"
   },
   {
    "id": "cmw64wnqm000grnwtowq35xdt",
@@ -1196,7 +1690,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-07T08:21:24.142Z",
-   "updatedAt": "2026-11-12T12:05:21.741Z"
+   "updatedAt": "2026-11-13T21:25:43.393Z"
   },
   {
    "id": "cmw64wnqf000arnwtz3ekjml8",
@@ -1222,7 +1716,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:24.135Z",
-   "updatedAt": "2026-11-12T12:05:21.744Z"
+   "updatedAt": "2026-11-13T21:25:43.395Z"
   },
   {
    "id": "cmw64wnqo000irnwtns5a0zzw",
@@ -1248,7 +1742,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-07T08:21:24.144Z",
-   "updatedAt": "2026-11-12T12:05:21.742Z"
+   "updatedAt": "2026-11-13T21:25:43.394Z"
   },
   {
    "id": "cmw64wnqd0008rnwt31yqiser",
@@ -1274,7 +1768,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:24.133Z",
-   "updatedAt": "2026-11-12T12:05:21.745Z"
+   "updatedAt": "2026-11-13T21:25:43.397Z"
   },
   {
    "id": "cmw64wnqa0006rnwt4hs9770t",
@@ -1300,7 +1794,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-07T08:21:24.130Z",
-   "updatedAt": "2026-11-12T12:05:21.748Z"
+   "updatedAt": "2026-11-13T21:25:43.399Z"
   },
   {
    "id": "cmw64wnqk000ernwt7nrehmc1",
@@ -1326,7 +1820,7 @@
    "marketCheckedAt": "2026-11-07T20:35:32.153Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-07T08:21:24.140Z",
-   "updatedAt": "2026-11-12T12:05:21.746Z"
+   "updatedAt": "2026-11-13T21:25:43.398Z"
   },
   {
    "id": "cmw64ws53000krnwtuzser9ze",
@@ -1352,7 +1846,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-07T08:21:29.847Z",
-   "updatedAt": "2026-11-12T12:05:21.749Z"
+   "updatedAt": "2026-11-13T21:25:43.400Z"
   },
   {
    "id": "cmw3ebtwr000csywt7abxpd9y",
@@ -1378,7 +1872,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-05T10:21:49.995Z",
-   "updatedAt": "2026-11-12T12:05:21.753Z"
+   "updatedAt": "2026-11-13T21:25:43.405Z"
   },
   {
    "id": "cmw3ebtwp000asywtrqq1p6mz",
@@ -1404,7 +1898,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-05T10:21:49.994Z",
-   "updatedAt": "2026-11-12T12:05:21.752Z"
+   "updatedAt": "2026-11-13T21:25:43.404Z"
   },
   {
    "id": "cmw3ebtwn0008sywt8qg9rn9d",
@@ -1430,7 +1924,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-05T10:21:49.991Z",
-   "updatedAt": "2026-11-12T12:05:21.751Z"
+   "updatedAt": "2026-11-13T21:25:43.403Z"
   },
   {
    "id": "cmw3ebtwl0006sywts51aecej",
@@ -1456,7 +1950,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-05T10:21:49.989Z",
-   "updatedAt": "2026-11-12T12:05:21.751Z"
+   "updatedAt": "2026-11-13T21:25:43.402Z"
   },
   {
    "id": "cmw3ec0ct000msywt3b4jqjtp",
@@ -1482,7 +1976,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-05T10:21:58.350Z",
-   "updatedAt": "2026-11-12T12:05:21.750Z"
+   "updatedAt": "2026-11-13T21:25:43.401Z"
   },
   {
    "id": "cmw3ebtww000isywtngu75i2a",
@@ -1508,7 +2002,7 @@
    "marketCheckedAt": "2026-11-05T10:49:49.456Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-05T10:21:50.000Z",
-   "updatedAt": "2026-11-12T12:05:21.754Z"
+   "updatedAt": "2026-11-13T21:25:43.406Z"
   },
   {
    "id": "cmw3ebtwu000gsywt3q8obq0h",
@@ -1534,7 +2028,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-05T10:21:49.999Z",
-   "updatedAt": "2026-11-12T12:05:21.756Z"
+   "updatedAt": "2026-11-13T21:25:43.407Z"
   },
   {
    "id": "cmw3ebtwt000esywte0lstwxv",
@@ -1560,7 +2054,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-05T10:21:49.997Z",
-   "updatedAt": "2026-11-12T12:05:21.757Z"
+   "updatedAt": "2026-11-13T21:25:43.408Z"
   },
   {
    "id": "cmw3ebtwy000ksywt37wor7sg",
@@ -1586,7 +2080,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-05T10:21:50.002Z",
-   "updatedAt": "2026-11-12T12:05:21.758Z"
+   "updatedAt": "2026-11-13T21:25:43.410Z"
   },
   {
    "id": "cmw1w0sgn000ro5vtydt30a2m",
@@ -1612,7 +2106,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-04T09:01:35.640Z",
-   "updatedAt": "2026-11-12T12:05:21.759Z"
+   "updatedAt": "2026-11-13T21:25:43.411Z"
   },
   {
    "id": "cmw1vtrda000ao5vt21i7m3la",
@@ -1638,7 +2132,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-04T08:56:07.631Z",
-   "updatedAt": "2026-11-12T12:05:21.761Z"
+   "updatedAt": "2026-11-13T21:25:43.414Z"
   },
   {
    "id": "cmw1vtrdd000co5vt8dbb39sw",
@@ -1664,7 +2158,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-04T08:56:07.633Z",
-   "updatedAt": "2026-11-12T12:05:21.760Z"
+   "updatedAt": "2026-11-13T21:25:43.412Z"
   },
   {
    "id": "cmw1w0jdd000po5vt39o4u6pb",
@@ -1690,7 +2184,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-04T09:01:23.858Z",
-   "updatedAt": "2026-11-12T12:05:21.762Z"
+   "updatedAt": "2026-11-13T21:25:43.415Z"
   },
   {
    "id": "cmw1vtrd60006o5vt1zfh6a68",
@@ -1716,7 +2210,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-04T08:56:07.627Z",
-   "updatedAt": "2026-11-12T12:05:21.764Z"
+   "updatedAt": "2026-11-13T21:25:43.417Z"
   },
   {
    "id": "cmw1vtrd80008o5vtmibltolg",
@@ -1742,7 +2236,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-04T08:56:07.629Z",
-   "updatedAt": "2026-11-12T12:05:21.763Z"
+   "updatedAt": "2026-11-13T21:25:43.416Z"
   },
   {
    "id": "cmw1vtrd40004o5vts6wfzavf",
@@ -1768,7 +2262,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-04T08:56:07.625Z",
-   "updatedAt": "2026-11-12T12:05:21.766Z"
+   "updatedAt": "2026-11-13T21:25:43.419Z"
   },
   {
    "id": "cmw1vtrdj000io5vte18xw5r6",
@@ -1794,7 +2288,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-04T08:56:07.639Z",
-   "updatedAt": "2026-11-12T12:05:21.765Z"
+   "updatedAt": "2026-11-13T21:25:43.418Z"
   },
   {
    "id": "cmw1vtrdh000go5vth2ipxhhq",
@@ -1820,7 +2314,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-04T08:56:07.637Z",
-   "updatedAt": "2026-11-12T12:05:21.767Z"
+   "updatedAt": "2026-11-13T21:25:43.420Z"
   },
   {
    "id": "cmw1vtrdf000eo5vtqs8lqdaf",
@@ -1846,7 +2340,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-04T08:56:07.635Z",
-   "updatedAt": "2026-11-12T12:05:21.768Z"
+   "updatedAt": "2026-11-13T21:25:43.421Z"
   },
   {
    "id": "cmw0vmqf1000qptwuqygecmle",
@@ -1872,7 +2366,7 @@
    "marketCheckedAt": "2026-11-04T08:55:53.240Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-03T16:02:53.629Z",
-   "updatedAt": "2026-11-12T12:05:21.769Z"
+   "updatedAt": "2026-11-13T21:25:43.422Z"
   },
   {
    "id": "cmw0uzo9d000eptwu99hx2ezo",
@@ -1898,7 +2392,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-03T15:44:57.745Z",
-   "updatedAt": "2026-11-12T12:05:21.771Z"
+   "updatedAt": "2026-11-13T21:25:43.424Z"
   },
   {
    "id": "cmw0uzo9b000cptwu8x5z4omn",
@@ -1924,7 +2418,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-03T15:44:57.744Z",
-   "updatedAt": "2026-11-12T12:05:21.770Z"
+   "updatedAt": "2026-11-13T21:25:43.423Z"
   },
   {
    "id": "cmw0uzrro000optwuyjaz68qs",
@@ -1950,7 +2444,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-03T15:45:02.292Z",
-   "updatedAt": "2026-11-12T12:05:21.771Z"
+   "updatedAt": "2026-11-13T21:25:43.425Z"
   },
   {
    "id": "cmw0uzrrm000mptwurhai9z8q",
@@ -1976,7 +2470,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-03T15:45:02.290Z",
-   "updatedAt": "2026-11-12T12:05:21.772Z"
+   "updatedAt": "2026-11-13T21:25:43.428Z"
   },
   {
    "id": "cmw0uzo9a000aptwuugzaqfek",
@@ -2002,7 +2496,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-03T15:44:57.742Z",
-   "updatedAt": "2026-11-12T12:05:21.774Z"
+   "updatedAt": "2026-11-13T21:25:43.430Z"
   },
   {
    "id": "cmw0uzo980008ptwuke4921dt",
@@ -2028,7 +2522,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-03T15:44:57.741Z",
-   "updatedAt": "2026-11-12T12:05:21.773Z"
+   "updatedAt": "2026-11-13T21:25:43.429Z"
   },
   {
    "id": "cmw0uzo960006ptwuy9isq93z",
@@ -2054,7 +2548,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-03T15:44:57.739Z",
-   "updatedAt": "2026-11-12T12:05:21.775Z"
+   "updatedAt": "2026-11-13T21:25:43.431Z"
   },
   {
    "id": "cmw0uzo9g000iptwub70peo62",
@@ -2080,7 +2574,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-03T15:44:57.748Z",
-   "updatedAt": "2026-11-12T12:05:21.777Z"
+   "updatedAt": "2026-11-13T21:25:43.433Z"
   },
   {
    "id": "cmw0uzo9e000gptwuys347mrj",
@@ -2106,7 +2600,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-03T15:44:57.747Z",
-   "updatedAt": "2026-11-12T12:05:21.776Z"
+   "updatedAt": "2026-11-13T21:25:43.432Z"
   },
   {
    "id": "cmw0uzo9i000kptwul7t8g2q0",
@@ -2132,7 +2626,7 @@
    "marketCheckedAt": "2026-11-03T16:02:35.099Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-03T15:44:57.750Z",
-   "updatedAt": "2026-11-12T12:05:21.778Z"
+   "updatedAt": "2026-11-13T21:25:43.434Z"
   },
   {
    "id": "cmvw5ruwb000kq2y2qm62tg6x",
@@ -2158,7 +2652,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-31T08:47:57.995Z",
-   "updatedAt": "2026-11-12T12:05:21.779Z"
+   "updatedAt": "2026-11-13T21:25:43.436Z"
   },
   {
    "id": "cmvw5ruw5000eq2y2pv6muqap",
@@ -2184,7 +2678,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:47:57.989Z",
-   "updatedAt": "2026-11-12T12:05:21.781Z"
+   "updatedAt": "2026-11-13T21:25:43.439Z"
   },
   {
    "id": "cmvw5rzpm000pq2y2in5asedb",
@@ -2210,7 +2704,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:48:04.234Z",
-   "updatedAt": "2026-11-12T12:05:21.780Z"
+   "updatedAt": "2026-11-13T21:25:43.438Z"
   },
   {
    "id": "cmvw5rzpo000rq2y2xwxzjyjk",
@@ -2236,7 +2730,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:48:04.236Z",
-   "updatedAt": "2026-11-12T12:05:21.779Z"
+   "updatedAt": "2026-11-13T21:25:43.437Z"
   },
   {
    "id": "cmvw5ruw3000cq2y23diz6klq",
@@ -2262,7 +2756,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:47:57.988Z",
-   "updatedAt": "2026-11-12T12:05:21.782Z"
+   "updatedAt": "2026-11-13T21:25:43.440Z"
   },
   {
    "id": "cmvw5ruw2000aq2y2qys6vdkj",
@@ -2288,7 +2782,7 @@
    "marketCheckedAt": "2026-10-31T10:58:03.789Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:47:57.986Z",
-   "updatedAt": "2026-11-12T12:05:21.782Z"
+   "updatedAt": "2026-11-13T21:25:43.441Z"
   },
   {
    "id": "cmvw5ruvz0008q2y21wmecova",
@@ -2314,7 +2808,7 @@
    "marketCheckedAt": "2026-10-31T10:58:00.938Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-31T08:47:57.984Z",
-   "updatedAt": "2026-11-12T12:05:21.783Z"
+   "updatedAt": "2026-11-13T21:25:43.442Z"
   },
   {
    "id": "cmvw5ruw9000iq2y2adrp6ngh",
@@ -2340,7 +2834,7 @@
    "marketCheckedAt": "2026-10-31T10:53:49.657Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-31T08:47:57.993Z",
-   "updatedAt": "2026-11-12T12:05:21.784Z"
+   "updatedAt": "2026-11-13T21:25:43.444Z"
   },
   {
    "id": "cmvw5ruw7000gq2y2aki3xkl5",
@@ -2366,7 +2860,7 @@
    "marketCheckedAt": "2026-10-31T10:53:49.600Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-31T08:47:57.991Z",
-   "updatedAt": "2026-11-12T12:05:21.785Z"
+   "updatedAt": "2026-11-13T21:25:43.445Z"
   },
   {
    "id": "cmvw5ruwc000mq2y2b8d418od",
@@ -2392,7 +2886,7 @@
    "marketCheckedAt": "2026-10-31T10:17:34.548Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-31T08:47:57.996Z",
-   "updatedAt": "2026-11-12T12:05:21.786Z"
+   "updatedAt": "2026-11-13T21:25:43.446Z"
   },
   {
    "id": "cmvuwpdlm0008q0wqeimim6zn",
@@ -2418,7 +2912,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-30T11:46:19.546Z",
-   "updatedAt": "2026-11-12T12:05:21.787Z"
+   "updatedAt": "2026-11-13T21:25:43.447Z"
   },
   {
    "id": "cmvuwpdlw000iq0wqw77ifc2z",
@@ -2444,7 +2938,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-30T11:46:19.557Z",
-   "updatedAt": "2026-11-12T12:05:21.788Z"
+   "updatedAt": "2026-11-13T21:25:43.448Z"
   },
   {
    "id": "cmvuwpdlu000gq0wqsnjcpl69",
@@ -2470,7 +2964,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-30T11:46:19.555Z",
-   "updatedAt": "2026-11-12T12:05:21.792Z"
+   "updatedAt": "2026-11-13T21:25:43.452Z"
   },
   {
    "id": "cmvuwpdls000eq0wqtck1iofu",
@@ -2496,7 +2990,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-30T11:46:19.553Z",
-   "updatedAt": "2026-11-12T12:05:21.791Z"
+   "updatedAt": "2026-11-13T21:25:43.451Z"
   },
   {
    "id": "cmvuwpmjr000pq0wqydcfw4tt",
@@ -2522,7 +3016,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-30T11:46:31.144Z",
-   "updatedAt": "2026-11-12T12:05:21.790Z"
+   "updatedAt": "2026-11-13T21:25:43.450Z"
   },
   {
    "id": "cmvuwpmjt000rq0wqiw79q761",
@@ -2548,7 +3042,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-30T11:46:31.146Z",
-   "updatedAt": "2026-11-12T12:05:21.789Z"
+   "updatedAt": "2026-11-13T21:25:43.449Z"
   },
   {
    "id": "cmvuwpdlr000cq0wqqw44xvrl",
@@ -2574,7 +3068,7 @@
    "marketCheckedAt": "2026-10-30T11:56:53.235Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-30T11:46:19.551Z",
-   "updatedAt": "2026-11-12T12:05:21.794Z"
+   "updatedAt": "2026-11-13T21:25:43.453Z"
   },
   {
    "id": "cmvuwpdlp000aq0wq0g2ykhni",
@@ -2600,7 +3094,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-30T11:46:19.549Z",
-   "updatedAt": "2026-11-12T12:05:21.793Z"
+   "updatedAt": "2026-11-13T21:25:43.453Z"
   },
   {
    "id": "cmvuwpmjp000nq0wqm90amdyf",
@@ -2626,7 +3120,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-30T11:46:31.141Z",
-   "updatedAt": "2026-11-12T12:05:21.795Z"
+   "updatedAt": "2026-11-13T21:25:43.454Z"
   },
   {
    "id": "cmvuwpdly000kq0wqo7kqjdxa",
@@ -2652,7 +3146,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-30T11:46:19.558Z",
-   "updatedAt": "2026-11-12T12:05:21.796Z"
+   "updatedAt": "2026-11-13T21:25:43.455Z"
   },
   {
    "id": "cmvtaunhb000wlmvl8h3txhvl",
@@ -2678,7 +3172,7 @@
    "marketCheckedAt": "2026-10-30T11:46:04.461Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-29T08:46:47.904Z",
-   "updatedAt": "2026-11-12T12:05:21.797Z"
+   "updatedAt": "2026-11-13T21:25:43.456Z"
   },
   {
    "id": "cmvta11kx0004lmvlvjl8jun9",
@@ -2704,7 +3198,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-29T08:23:46.497Z",
-   "updatedAt": "2026-11-12T12:05:21.798Z"
+   "updatedAt": "2026-11-13T21:25:43.461Z"
   },
   {
    "id": "cmvta17sv000clmvlvpokptq4",
@@ -2730,7 +3224,7 @@
    "marketCheckedAt": "2026-10-29T08:40:33.397Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-29T08:23:54.560Z",
-   "updatedAt": "2026-11-12T12:05:21.799Z"
+   "updatedAt": "2026-11-13T21:25:43.463Z"
   },
   {
    "id": "cmvta11kz0006lmvlb8ia417n",
@@ -2756,7 +3250,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-29T08:23:46.499Z",
-   "updatedAt": "2026-11-12T12:05:21.800Z"
+   "updatedAt": "2026-11-13T21:25:43.464Z"
   },
   {
    "id": "cmvta11ku0002lmvlxbe7617b",
@@ -2782,7 +3276,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-29T08:23:46.495Z",
-   "updatedAt": "2026-11-12T12:05:21.801Z"
+   "updatedAt": "2026-11-13T21:25:43.465Z"
   },
   {
    "id": "cmvta17t5000klmvlve4iha7l",
@@ -2808,7 +3302,7 @@
    "marketCheckedAt": "2026-10-29T09:39:28.013Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-29T08:23:54.570Z",
-   "updatedAt": "2026-11-12T12:05:21.802Z"
+   "updatedAt": "2026-11-13T21:25:43.466Z"
   },
   {
    "id": "cmvta17t3000ilmvl7g9l0k38",
@@ -2834,7 +3328,7 @@
    "marketCheckedAt": "2026-10-29T09:39:24.685Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-29T08:23:54.567Z",
-   "updatedAt": "2026-11-12T12:05:21.803Z"
+   "updatedAt": "2026-11-13T21:25:43.467Z"
   },
   {
    "id": "cmvta11l10008lmvljnyzy6nl",
@@ -2860,7 +3354,7 @@
    "marketCheckedAt": "2026-10-29T09:29:26.222Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-29T08:23:46.501Z",
-   "updatedAt": "2026-11-12T12:05:21.804Z"
+   "updatedAt": "2026-11-13T21:25:43.468Z"
   },
   {
    "id": "cmvta17t1000glmvly01j2b2s",
@@ -2886,7 +3380,7 @@
    "marketCheckedAt": "2026-10-29T09:29:23.795Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-29T08:23:54.565Z",
-   "updatedAt": "2026-11-12T12:05:21.805Z"
+   "updatedAt": "2026-11-13T21:25:43.469Z"
   },
   {
    "id": "cmvta17sy000elmvleq2gfrsd",
@@ -2912,7 +3406,7 @@
    "marketCheckedAt": "2026-10-29T08:50:36.885Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-29T08:23:54.562Z",
-   "updatedAt": "2026-11-12T12:05:21.806Z"
+   "updatedAt": "2026-11-13T21:25:43.470Z"
   },
   {
    "id": "cmvta11l3000almvljx5hvgxp",
@@ -2938,7 +3432,7 @@
    "marketCheckedAt": "2026-10-29T08:50:34.367Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-29T08:23:46.504Z",
-   "updatedAt": "2026-11-12T12:05:21.807Z"
+   "updatedAt": "2026-11-13T21:25:43.471Z"
   },
   {
    "id": "cmvqr7mdo000eshtmuims2epf",
@@ -2964,7 +3458,7 @@
    "marketCheckedAt": "2026-10-27T14:02:47.437Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-27T14:01:28.332Z",
-   "updatedAt": "2026-11-12T12:05:21.808Z"
+   "updatedAt": "2026-11-13T21:25:43.472Z"
   },
   {
    "id": "cmvqi1qck0008q3tlpdcd1fpd",
@@ -2990,7 +3484,7 @@
    "marketCheckedAt": "2026-10-27T14:01:10.864Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:44:56.997Z",
-   "updatedAt": "2026-11-12T12:05:21.810Z"
+   "updatedAt": "2026-11-13T21:25:43.474Z"
   },
   {
    "id": "cmvqi1qcj0006q3tl3iyctyj8",
@@ -3016,7 +3510,7 @@
    "marketCheckedAt": "2026-10-27T14:01:13.679Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:44:56.995Z",
-   "updatedAt": "2026-11-12T12:05:21.809Z"
+   "updatedAt": "2026-11-13T21:25:43.473Z"
   },
   {
    "id": "cmvqr7dhc000cshtmw9ortzvj",
@@ -3042,7 +3536,7 @@
    "marketCheckedAt": "2026-10-27T14:02:44.383Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T14:01:16.801Z",
-   "updatedAt": "2026-11-12T12:05:21.813Z"
+   "updatedAt": "2026-11-13T21:25:43.475Z"
   },
   {
    "id": "cmvqkx5nn000uq3tl27g38wg2",
@@ -3068,7 +3562,7 @@
    "marketCheckedAt": "2026-10-27T14:07:36.875Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T11:05:22.403Z",
-   "updatedAt": "2026-11-12T12:05:21.812Z"
+   "updatedAt": "2026-11-13T21:25:43.475Z"
   },
   {
    "id": "cmvqi1vd2000kq3tlgdf14gkm",
@@ -3094,7 +3588,7 @@
    "marketCheckedAt": "2026-10-27T14:01:10.684Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:45:03.494Z",
-   "updatedAt": "2026-11-12T12:05:21.814Z"
+   "updatedAt": "2026-11-13T21:25:43.476Z"
   },
   {
    "id": "cmvqi1qcm000aq3tl7rkrkz6l",
@@ -3120,7 +3614,7 @@
    "marketCheckedAt": "2026-10-27T14:01:10.597Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-27T09:44:56.999Z",
-   "updatedAt": "2026-11-12T12:05:21.815Z"
+   "updatedAt": "2026-11-13T21:25:43.477Z"
   },
   {
    "id": "cmvqi1vd0000iq3tlwth1nxvq",
@@ -3146,7 +3640,7 @@
    "marketCheckedAt": "2026-10-27T14:01:19.605Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:45:03.492Z",
-   "updatedAt": "2026-11-12T12:05:21.816Z"
+   "updatedAt": "2026-11-13T21:25:43.478Z"
   },
   {
    "id": "cmvqi1qch0004q3tlikvivi99",
@@ -3172,7 +3666,7 @@
    "marketCheckedAt": "2026-10-27T14:01:16.418Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:44:56.994Z",
-   "updatedAt": "2026-11-12T12:05:21.816Z"
+   "updatedAt": "2026-11-13T21:25:43.479Z"
   },
   {
    "id": "cmvqi1qcf0002q3tlxyukdv3j",
@@ -3198,7 +3692,7 @@
    "marketCheckedAt": "2026-10-27T13:57:14.527Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:44:56.991Z",
-   "updatedAt": "2026-11-12T12:05:21.828Z"
+   "updatedAt": "2026-11-13T21:25:43.480Z"
   },
   {
    "id": "cmvqi1qco000cq3tltu8a4l53",
@@ -3224,7 +3718,7 @@
    "marketCheckedAt": "2026-10-27T13:44:36.539Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-27T09:44:57.000Z",
-   "updatedAt": "2026-11-12T12:05:21.830Z"
+   "updatedAt": "2026-11-13T21:25:43.482Z"
   },
   {
    "id": "cmvqqm2990005shtmmrg23i9i",
@@ -3250,7 +3744,7 @@
    "marketCheckedAt": "2026-10-27T13:57:11.886Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-27T13:44:42.477Z",
-   "updatedAt": "2026-11-12T12:05:21.829Z"
+   "updatedAt": "2026-11-13T21:25:43.481Z"
   },
   {
    "id": "cmvqi1qcp000eq3tlojarsfo4",
@@ -3276,7 +3770,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-27T09:44:57.002Z",
-   "updatedAt": "2026-11-12T12:05:21.831Z"
+   "updatedAt": "2026-11-13T21:25:43.483Z"
   },
   {
    "id": "cmvqi1vcy000gq3tldzwem417",
@@ -3302,7 +3796,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-27T09:45:03.490Z",
-   "updatedAt": "2026-11-12T12:05:21.832Z"
+   "updatedAt": "2026-11-13T21:25:43.484Z"
   },
   {
    "id": "cmvnuj8ub000lswvcpmoofkpt",
@@ -3328,7 +3822,7 @@
    "marketCheckedAt": "2026-10-25T13:49:36.812Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-25T13:11:10.979Z",
-   "updatedAt": "2026-11-12T12:05:21.833Z"
+   "updatedAt": "2026-11-13T21:25:43.485Z"
   },
   {
    "id": "cmvnuj3zk000hswvcnat5rctt",
@@ -3354,7 +3848,7 @@
    "marketCheckedAt": "2026-10-25T13:48:45.243Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-25T13:11:04.688Z",
-   "updatedAt": "2026-11-12T12:05:21.836Z"
+   "updatedAt": "2026-11-13T21:25:43.487Z"
   },
   {
    "id": "cmvnuj3zi000fswvc1yhzioew",
@@ -3380,7 +3874,7 @@
    "marketCheckedAt": "2026-10-25T13:48:42.564Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-25T13:11:04.686Z",
-   "updatedAt": "2026-11-12T12:05:21.834Z"
+   "updatedAt": "2026-11-13T21:25:43.486Z"
   },
   {
    "id": "cmvnuj3zl000jswvc826bbe0e",
@@ -3406,7 +3900,7 @@
    "marketCheckedAt": "2026-10-25T13:28:41.744Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-25T13:11:04.690Z",
-   "updatedAt": "2026-11-12T12:05:21.837Z"
+   "updatedAt": "2026-11-13T21:25:43.488Z"
   },
   {
    "id": "cmvnuj8uf000pswvc6spo8nhw",
@@ -3432,7 +3926,7 @@
    "marketCheckedAt": "2026-10-25T13:48:38.056Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:10.983Z",
-   "updatedAt": "2026-11-12T12:05:21.843Z"
+   "updatedAt": "2026-11-13T21:25:43.494Z"
   },
   {
    "id": "cmvnuj8ud000nswvcmy97pfy3",
@@ -3458,7 +3952,7 @@
    "marketCheckedAt": "2026-10-25T13:48:34.956Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:10.981Z",
-   "updatedAt": "2026-11-12T12:05:21.842Z"
+   "updatedAt": "2026-11-13T21:25:43.493Z"
   },
   {
    "id": "cmvnuj3zg000dswvc6zr379j0",
@@ -3484,7 +3978,7 @@
    "marketCheckedAt": "2026-10-25T13:47:49.202Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.684Z",
-   "updatedAt": "2026-11-12T12:05:21.841Z"
+   "updatedAt": "2026-11-13T21:25:43.492Z"
   },
   {
    "id": "cmvnuj3zd000bswvcgo8o1s4t",
@@ -3510,7 +4004,7 @@
    "marketCheckedAt": "2026-10-25T13:47:42.437Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.682Z",
-   "updatedAt": "2026-11-12T12:05:21.839Z"
+   "updatedAt": "2026-11-13T21:25:43.491Z"
   },
   {
    "id": "cmvnuj3zb0009swvcnhsyf1wr",
@@ -3536,7 +4030,7 @@
    "marketCheckedAt": "2026-10-25T13:45:52.053Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.680Z",
-   "updatedAt": "2026-11-12T12:05:21.839Z"
+   "updatedAt": "2026-11-13T21:25:43.490Z"
   },
   {
    "id": "cmvnuj3z90007swvcqgpwm2nc",
@@ -3562,7 +4056,7 @@
    "marketCheckedAt": "2026-10-25T13:45:47.511Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-25T13:11:04.678Z",
-   "updatedAt": "2026-11-12T12:05:21.838Z"
+   "updatedAt": "2026-11-13T21:25:43.489Z"
   },
   {
    "id": "cmvm0imob000ipzu0g3qs9ekv",
@@ -3588,7 +4082,7 @@
    "marketCheckedAt": "2026-10-24T07:16:53.027Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.595Z",
-   "updatedAt": "2026-11-12T12:05:21.845Z"
+   "updatedAt": "2026-11-13T21:25:43.496Z"
   },
   {
    "id": "cmvm0imod000kpzu07hto7kf9",
@@ -3614,7 +4108,7 @@
    "marketCheckedAt": "2026-10-24T07:16:29.535Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.597Z",
-   "updatedAt": "2026-11-12T12:05:21.844Z"
+   "updatedAt": "2026-11-13T21:25:43.495Z"
   },
   {
    "id": "cmvm0imo9000gpzu026va586s",
@@ -3640,7 +4134,7 @@
    "marketCheckedAt": "2026-10-24T07:16:36.975Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.594Z",
-   "updatedAt": "2026-11-12T12:05:21.846Z"
+   "updatedAt": "2026-11-13T21:25:43.497Z"
   },
   {
    "id": "cmvlgkocq000knttlv9g7a24p",
@@ -3666,7 +4160,7 @@
    "marketCheckedAt": "2026-10-24T08:52:57.013Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.762Z",
-   "updatedAt": "2026-11-12T12:05:21.848Z"
+   "updatedAt": "2026-11-13T21:25:43.499Z"
   },
   {
    "id": "cmvm0imo7000epzu0d80j6agd",
@@ -3692,7 +4186,7 @@
    "marketCheckedAt": "2026-10-24T08:53:00.475Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-24T06:23:07.592Z",
-   "updatedAt": "2026-11-12T12:05:21.847Z"
+   "updatedAt": "2026-11-13T21:25:43.498Z"
   },
   {
    "id": "cmvlgkoco000inttl8lqkred8",
@@ -3718,7 +4212,7 @@
    "marketCheckedAt": "2026-10-24T08:38:54.745Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.760Z",
-   "updatedAt": "2026-11-12T12:05:21.849Z"
+   "updatedAt": "2026-11-13T21:25:43.500Z"
   },
   {
    "id": "cmvlgkocu000onttlpqyvlhek",
@@ -3744,7 +4238,7 @@
    "marketCheckedAt": "2026-10-24T10:40:32.889Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-23T21:04:50.766Z",
-   "updatedAt": "2026-11-12T12:05:21.850Z"
+   "updatedAt": "2026-11-13T21:25:43.502Z"
   },
   {
    "id": "cmvlgkocm000gnttl8oaque8k",
@@ -3770,7 +4264,7 @@
    "marketCheckedAt": "2026-10-24T08:38:54.685Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.759Z",
-   "updatedAt": "2026-11-12T12:05:21.849Z"
+   "updatedAt": "2026-11-13T21:25:43.501Z"
   },
   {
    "id": "cmvlgkocv000qnttl9zmenio5",
@@ -3796,7 +4290,7 @@
    "marketCheckedAt": "2026-10-24T10:40:28.883Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-23T21:04:50.768Z",
-   "updatedAt": "2026-11-12T12:05:21.851Z"
+   "updatedAt": "2026-11-13T21:25:43.503Z"
   },
   {
    "id": "cmvlgkock000enttldcobjit0",
@@ -3822,7 +4316,7 @@
    "marketCheckedAt": "2026-10-24T10:40:28.853Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T21:04:50.756Z",
-   "updatedAt": "2026-11-12T12:05:21.852Z"
+   "updatedAt": "2026-11-13T21:25:43.505Z"
   },
   {
    "id": "cmvlgkocs000mnttlkt9vo5lq",
@@ -3848,7 +4342,7 @@
    "marketCheckedAt": "2026-10-23T21:22:55.079Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T21:04:50.764Z",
-   "updatedAt": "2026-11-12T12:05:21.853Z"
+   "updatedAt": "2026-11-13T21:25:43.507Z"
   },
   {
    "id": "cmvld75w5000bnttlylft2a9q",
@@ -3874,7 +4368,7 @@
    "marketCheckedAt": "2026-10-23T21:04:38.721Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T19:30:21.461Z",
-   "updatedAt": "2026-11-12T12:05:21.854Z"
+   "updatedAt": "2026-11-13T21:25:43.511Z"
   },
   {
    "id": "cmvld71nf0005nttlk16ykmhd",
@@ -3900,7 +4394,7 @@
    "marketCheckedAt": "2026-10-23T21:22:52.621Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-23T19:30:15.964Z",
-   "updatedAt": "2026-11-12T12:05:21.857Z"
+   "updatedAt": "2026-11-13T21:25:43.514Z"
   },
   {
    "id": "cmvld71ni0007nttlzprqfw5z",
@@ -3926,7 +4420,7 @@
    "marketCheckedAt": "2026-10-23T21:16:17.036Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-23T19:30:15.966Z",
-   "updatedAt": "2026-11-12T12:05:21.858Z"
+   "updatedAt": "2026-11-13T21:25:43.515Z"
   },
   {
    "id": "cmvld75w30009nttlcieb9m0k",
@@ -3952,7 +4446,7 @@
    "marketCheckedAt": "2026-10-23T21:16:14.551Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-23T19:30:21.459Z",
-   "updatedAt": "2026-11-12T12:05:21.860Z"
+   "updatedAt": "2026-11-13T21:25:43.517Z"
   },
   {
    "id": "cmvgpufbq000qq5vbaws866np",
@@ -3978,7 +4472,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-20T13:25:31.286Z",
-   "updatedAt": "2026-11-12T12:05:21.861Z"
+   "updatedAt": "2026-11-13T21:25:43.521Z"
   },
   {
    "id": "cmvgmu91d000bq5vb2dk1furb",
@@ -4004,7 +4498,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.289Z",
-   "updatedAt": "2026-11-12T12:05:21.864Z"
+   "updatedAt": "2026-11-13T21:25:43.524Z"
   },
   {
    "id": "cmvgmu91f000dq5vb1683ng3u",
@@ -4030,7 +4524,7 @@
    "marketCheckedAt": "2026-10-20T13:25:13.604Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.291Z",
-   "updatedAt": "2026-11-12T12:05:21.862Z"
+   "updatedAt": "2026-11-13T21:25:43.522Z"
   },
   {
    "id": "cmvgmu91h000fq5vbmvdn9pm6",
@@ -4056,7 +4550,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-20T12:01:24.293Z",
-   "updatedAt": "2026-11-12T12:05:21.865Z"
+   "updatedAt": "2026-11-13T21:25:43.527Z"
   },
   {
    "id": "cmvgmu91j000hq5vb5q80nglu",
@@ -4082,7 +4576,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-20T12:01:24.296Z",
-   "updatedAt": "2026-11-12T12:05:21.865Z"
+   "updatedAt": "2026-11-13T21:25:43.525Z"
   },
   {
    "id": "cmvgmuh8a000nq5vb525gqzv1",
@@ -4108,7 +4602,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:34.907Z",
-   "updatedAt": "2026-11-12T12:05:21.866Z"
+   "updatedAt": "2026-11-13T21:25:43.528Z"
   },
   {
    "id": "cmvgmu9180007q5vbuvetpbup",
@@ -4134,7 +4628,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.284Z",
-   "updatedAt": "2026-11-12T12:05:21.868Z"
+   "updatedAt": "2026-11-13T21:25:43.530Z"
   },
   {
    "id": "cmvgmu91a0009q5vbd27xedzu",
@@ -4160,7 +4654,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-20T12:01:24.287Z",
-   "updatedAt": "2026-11-12T12:05:21.867Z"
+   "updatedAt": "2026-11-13T21:25:43.529Z"
   },
   {
    "id": "cmvgmu9140005q5vb6iplvlgy",
@@ -4186,7 +4680,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:24.281Z",
-   "updatedAt": "2026-11-12T12:05:21.870Z"
+   "updatedAt": "2026-11-13T21:25:43.533Z"
   },
   {
    "id": "cmvgmuh88000lq5vbs1c5kjld",
@@ -4212,7 +4706,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-20T12:01:34.905Z",
-   "updatedAt": "2026-11-12T12:05:21.869Z"
+   "updatedAt": "2026-11-13T21:25:43.532Z"
   },
   {
    "id": "cmvgmu91l000jq5vb2vkdunpe",
@@ -4238,7 +4732,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-20T12:01:24.297Z",
-   "updatedAt": "2026-11-12T12:05:21.871Z"
+   "updatedAt": "2026-11-13T21:25:43.534Z"
   },
   {
    "id": "cmv6rvxwc000mswuw78c9zo30",
@@ -4264,7 +4758,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-13T14:24:59.484Z",
-   "updatedAt": "2026-11-12T12:05:21.872Z"
+   "updatedAt": "2026-11-13T21:25:43.536Z"
   },
   {
    "id": "cmv6rvmad000cswuwgjj6ehmr",
@@ -4290,7 +4784,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.438Z",
-   "updatedAt": "2026-11-12T12:05:21.874Z"
+   "updatedAt": "2026-11-13T21:25:43.539Z"
   },
   {
    "id": "cmv6rvmaf000eswuwmk36wp5t",
@@ -4316,7 +4810,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.439Z",
-   "updatedAt": "2026-11-12T12:05:21.873Z"
+   "updatedAt": "2026-11-13T21:25:43.537Z"
   },
   {
    "id": "cmv6rvmac000aswuw1q8qyw7b",
@@ -4342,7 +4836,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-13T14:24:44.436Z",
-   "updatedAt": "2026-11-12T12:05:21.875Z"
+   "updatedAt": "2026-11-13T21:25:43.540Z"
   },
   {
    "id": "cmv6rvmaj000kswuwg3y6z3zu",
@@ -4368,7 +4862,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.444Z",
-   "updatedAt": "2026-11-12T12:05:21.876Z"
+   "updatedAt": "2026-11-13T21:25:43.541Z"
   },
   {
    "id": "cmv6rvma90006swuwu1p6dn74",
@@ -4394,7 +4888,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.433Z",
-   "updatedAt": "2026-11-12T12:05:21.878Z"
+   "updatedAt": "2026-11-13T21:25:43.544Z"
   },
   {
    "id": "cmv6rvmaa0008swuw00kp6wxl",
@@ -4420,7 +4914,7 @@
    "marketCheckedAt": "2026-10-13T14:37:17.034Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-13T14:24:44.435Z",
-   "updatedAt": "2026-11-12T12:05:21.877Z"
+   "updatedAt": "2026-11-13T21:25:43.543Z"
   },
   {
    "id": "cmv6rvma60004swuwfkuj5xc5",
@@ -4446,7 +4940,7 @@
    "marketCheckedAt": "2026-10-13T14:54:13.314Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.431Z",
-   "updatedAt": "2026-11-12T12:05:21.881Z"
+   "updatedAt": "2026-11-13T21:25:43.559Z"
   },
   {
    "id": "cmv6rvmag000gswuwbcpfydt6",
@@ -4472,7 +4966,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.441Z",
-   "updatedAt": "2026-11-12T12:05:21.880Z"
+   "updatedAt": "2026-11-13T21:25:43.557Z"
   },
   {
    "id": "cmv6rvmai000iswuw1ivz5yd6",
@@ -4498,7 +4992,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.442Z",
-   "updatedAt": "2026-11-12T12:05:21.879Z"
+   "updatedAt": "2026-11-13T21:25:43.556Z"
   },
   {
    "id": "cmv6rvma40002swuwqueg1sfm",
@@ -4524,7 +5018,7 @@
    "marketCheckedAt": "2026-10-13T14:54:11.218Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-13T14:24:44.428Z",
-   "updatedAt": "2026-11-12T12:05:21.882Z"
+   "updatedAt": "2026-11-13T21:25:43.560Z"
   },
   {
    "id": "cmv3nj4gw000spvu6tlh2lsub",
@@ -4550,7 +5044,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-11T09:59:44.480Z",
-   "updatedAt": "2026-11-12T12:05:21.883Z"
+   "updatedAt": "2026-11-13T21:25:43.562Z"
   },
   {
    "id": "cmv3ln9ts000kpvu69zb7grvm",
@@ -4576,7 +5070,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:58.817Z",
-   "updatedAt": "2026-11-12T12:05:21.884Z"
+   "updatedAt": "2026-11-13T21:25:43.563Z"
   },
   {
    "id": "cmv3ln9to000ipvu64y7efs03",
@@ -4602,7 +5096,7 @@
    "marketCheckedAt": "2026-10-11T09:16:59.101Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:58.813Z",
-   "updatedAt": "2026-11-12T12:05:21.885Z"
+   "updatedAt": "2026-11-13T21:25:43.564Z"
   },
   {
    "id": "cmv3ln38v0006pvu61fwuzs9h",
@@ -4628,7 +5122,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:50.288Z",
-   "updatedAt": "2026-11-12T12:05:21.887Z"
+   "updatedAt": "2026-11-13T21:25:43.568Z"
   },
   {
    "id": "cmv3ln38y0008pvu6w3ob7vx7",
@@ -4654,7 +5148,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:50.290Z",
-   "updatedAt": "2026-11-12T12:05:21.886Z"
+   "updatedAt": "2026-11-13T21:25:43.566Z"
   },
   {
    "id": "cmv3ln38z000apvu6tfmj8yge",
@@ -4680,7 +5174,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-11T09:06:50.292Z",
-   "updatedAt": "2026-11-12T12:05:21.889Z"
+   "updatedAt": "2026-11-13T21:25:43.570Z"
   },
   {
    "id": "cmv3ln391000cpvu6g6sp9dqz",
@@ -4706,7 +5200,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-11T09:06:50.293Z",
-   "updatedAt": "2026-11-12T12:05:21.888Z"
+   "updatedAt": "2026-11-13T21:25:43.569Z"
   },
   {
    "id": "cmv3ln38r0002pvu6eclvuc52",
@@ -4732,7 +5226,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:50.283Z",
-   "updatedAt": "2026-11-12T12:05:21.890Z"
+   "updatedAt": "2026-11-13T21:25:43.572Z"
   },
   {
    "id": "cmv3ln38t0004pvu6hpmmmi19",
@@ -4758,7 +5252,7 @@
    "marketCheckedAt": "2026-10-11T09:59:11.563Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-11T09:06:50.286Z",
-   "updatedAt": "2026-11-12T12:05:21.891Z"
+   "updatedAt": "2026-11-13T21:25:43.573Z"
   },
   {
    "id": "cmv3ln395000epvu6fo1zho19",
@@ -4784,7 +5278,7 @@
    "marketCheckedAt": "2026-10-11T10:09:50.487Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-11T09:06:50.297Z",
-   "updatedAt": "2026-11-12T12:05:21.892Z"
+   "updatedAt": "2026-11-13T21:25:43.574Z"
   },
   {
    "id": "cmv3ln396000gpvu6a4ke5zyw",
@@ -4810,7 +5304,7 @@
    "marketCheckedAt": "2026-10-11T10:09:48.269Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-11T09:06:50.299Z",
-   "updatedAt": "2026-11-12T12:05:21.893Z"
+   "updatedAt": "2026-11-13T21:25:43.575Z"
   },
   {
    "id": "cmv0zp8aq000inktr4018wxsf",
@@ -4836,7 +5330,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-09T13:17:06.243Z",
-   "updatedAt": "2026-11-12T12:05:21.894Z"
+   "updatedAt": "2026-11-13T21:25:43.577Z"
   },
   {
    "id": "cmv0zp8as000knktrobmiz2rg",
@@ -4862,7 +5356,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-09T13:17:06.245Z",
-   "updatedAt": "2026-11-12T12:05:21.895Z"
+   "updatedAt": "2026-11-13T21:25:43.578Z"
   },
   {
    "id": "cmuzgvshm000kmbtrekoyf0z9",
@@ -4888,7 +5382,7 @@
    "marketCheckedAt": "2026-10-08T13:54:15.017Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:33.466Z",
-   "updatedAt": "2026-11-12T12:05:21.896Z"
+   "updatedAt": "2026-11-13T21:25:43.580Z"
   },
   {
    "id": "cmv0zos4q000enktronsbiqw7",
@@ -4914,7 +5408,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-09T13:16:45.291Z",
-   "updatedAt": "2026-11-12T12:05:21.897Z"
+   "updatedAt": "2026-11-13T21:25:43.581Z"
   },
   {
    "id": "cmv0zos4o000cnktrakojkjzw",
@@ -4940,7 +5434,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-09T13:16:45.289Z",
-   "updatedAt": "2026-11-12T12:05:21.898Z"
+   "updatedAt": "2026-11-13T21:25:43.582Z"
   },
   {
    "id": "cmv0zos4t000gnktr08qlwxx6",
@@ -4966,7 +5460,7 @@
    "marketCheckedAt": "2026-10-09T16:07:21.941Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-09T13:16:45.294Z",
-   "updatedAt": "2026-11-12T12:05:21.899Z"
+   "updatedAt": "2026-11-13T21:25:43.586Z"
   },
   {
    "id": "cmv0zos4l0008nktr1f8uvl5b",
@@ -4992,7 +5486,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-09T13:16:45.285Z",
-   "updatedAt": "2026-11-12T12:05:21.901Z"
+   "updatedAt": "2026-11-13T21:25:43.600Z"
   },
   {
    "id": "cmv0zos4n000anktr4ej33ywx",
@@ -5018,7 +5512,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-09T13:16:45.287Z",
-   "updatedAt": "2026-11-12T12:05:21.899Z"
+   "updatedAt": "2026-11-13T21:25:43.588Z"
   },
   {
    "id": "cmuzgvshk000imbtragnwwsnm",
@@ -5044,7 +5538,7 @@
    "marketCheckedAt": "2026-10-09T14:56:38.039Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:33.464Z",
-   "updatedAt": "2026-11-12T12:05:21.906Z"
+   "updatedAt": "2026-11-13T21:25:43.614Z"
   },
   {
    "id": "cmv0zos4h0004nktrt0yy3h06",
@@ -5070,7 +5564,7 @@
    "marketCheckedAt": "2026-10-09T14:56:39.440Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-09T13:16:45.281Z",
-   "updatedAt": "2026-11-12T12:05:21.905Z"
+   "updatedAt": "2026-11-13T21:25:43.612Z"
   },
   {
    "id": "cmv0zos4j0006nktrz47yrfm0",
@@ -5096,7 +5590,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-09T13:16:45.283Z",
-   "updatedAt": "2026-11-12T12:05:21.904Z"
+   "updatedAt": "2026-11-13T21:25:43.608Z"
   },
   {
    "id": "cmv15s01e0001nktpxvutjrkp",
@@ -5122,7 +5616,7 @@
    "marketCheckedAt": "2026-10-09T16:07:13.202Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-09T16:07:13.203Z",
-   "updatedAt": "2026-11-12T12:05:21.903Z"
+   "updatedAt": "2026-11-13T21:25:43.607Z"
   },
   {
    "id": "cmv15s01g0003nktphz2qw4x9",
@@ -5148,7 +5642,7 @@
    "marketCheckedAt": "2026-10-09T16:07:13.204Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-09T16:07:13.205Z",
-   "updatedAt": "2026-11-12T12:05:21.902Z"
+   "updatedAt": "2026-11-13T21:25:43.606Z"
   },
   {
    "id": "cmuzgvshp000mmbtrgr6hg6et",
@@ -5174,7 +5668,7 @@
    "marketCheckedAt": "2026-10-09T13:16:20.699Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-08T11:42:33.469Z",
-   "updatedAt": "2026-11-12T12:05:21.907Z"
+   "updatedAt": "2026-11-13T21:25:43.615Z"
   },
   {
    "id": "cmuzgvaj5000gmbtr6wxxruma",
@@ -5200,7 +5694,7 @@
    "marketCheckedAt": "2026-10-08T20:25:35.398Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:10.193Z",
-   "updatedAt": "2026-11-12T12:05:21.910Z"
+   "updatedAt": "2026-11-13T21:25:43.619Z"
   },
   {
    "id": "cmuxu8eb4000hn1tswcoluunc",
@@ -5226,7 +5720,7 @@
    "marketCheckedAt": "2026-10-08T13:54:12.312Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-07T08:20:44.272Z",
-   "updatedAt": "2026-11-12T12:05:21.913Z"
+   "updatedAt": "2026-11-13T21:25:43.671Z"
   },
   {
    "id": "cmuzgvaj3000embtrnj110kxm",
@@ -5252,7 +5746,7 @@
    "marketCheckedAt": "2026-10-08T13:29:01.149Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:10.192Z",
-   "updatedAt": "2026-11-12T12:05:21.912Z"
+   "updatedAt": "2026-11-13T21:25:43.669Z"
   },
   {
    "id": "cmuzgvaiy0008mbtroir5s7ov",
@@ -5278,7 +5772,7 @@
    "marketCheckedAt": "2026-10-08T13:16:01.990Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-08T11:42:10.186Z",
-   "updatedAt": "2026-11-12T12:05:21.915Z"
+   "updatedAt": "2026-11-13T21:25:43.674Z"
   },
   {
    "id": "cmuzgvaj1000cmbtrjhgqmt36",
@@ -5304,7 +5798,7 @@
    "marketCheckedAt": "2026-10-08T13:16:03.924Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:10.190Z",
-   "updatedAt": "2026-11-12T12:05:21.914Z"
+   "updatedAt": "2026-11-13T21:25:43.672Z"
   },
   {
    "id": "cmuzgvaiz000ambtrgtzqhjp9",
@@ -5330,7 +5824,7 @@
    "marketCheckedAt": "2026-10-08T13:06:01.327Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-08T11:42:10.188Z",
-   "updatedAt": "2026-11-12T12:05:21.916Z"
+   "updatedAt": "2026-11-13T21:25:43.675Z"
   },
   {
    "id": "cmuzgvaiv0006mbtrszu9nxls",
@@ -5356,7 +5850,7 @@
    "marketCheckedAt": "2026-10-08T13:05:58.991Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-08T11:42:10.183Z",
-   "updatedAt": "2026-11-12T12:05:21.916Z"
+   "updatedAt": "2026-11-13T21:25:43.677Z"
   },
   {
    "id": "cmuzgvais0004mbtru2nqbivl",
@@ -5382,7 +5876,7 @@
    "marketCheckedAt": "2026-10-08T20:06:18.859Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-08T11:42:10.181Z",
-   "updatedAt": "2026-11-12T12:05:21.917Z"
+   "updatedAt": "2026-11-13T21:25:43.678Z"
   },
   {
    "id": "cmuxu8eba000jn1tspywhbn60",
@@ -5408,7 +5902,7 @@
    "marketCheckedAt": "2026-10-07T13:19:41.010Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-07T08:20:44.279Z",
-   "updatedAt": "2026-11-12T12:05:21.918Z"
+   "updatedAt": "2026-11-13T21:25:43.679Z"
   },
   {
    "id": "cmuxu825p0009n1tsp01ytb0w",
@@ -5434,7 +5928,7 @@
    "marketCheckedAt": "2026-10-07T13:19:34.772Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-07T08:20:28.525Z",
-   "updatedAt": "2026-11-12T12:05:21.919Z"
+   "updatedAt": "2026-11-13T21:25:43.680Z"
   },
   {
    "id": "cmuwgik7i000jnetrepxpwrlb",
@@ -5460,7 +5954,7 @@
    "marketCheckedAt": "2026-10-07T13:08:30.981Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-06T09:08:57.678Z",
-   "updatedAt": "2026-11-12T12:05:21.921Z"
+   "updatedAt": "2026-11-13T21:25:43.682Z"
   },
   {
    "id": "cmuxu825m0007n1tseibj7wka",
@@ -5486,7 +5980,7 @@
    "marketCheckedAt": "2026-10-07T13:08:38.375Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-07T08:20:28.523Z",
-   "updatedAt": "2026-11-12T12:05:21.920Z"
+   "updatedAt": "2026-11-13T21:25:43.681Z"
   },
   {
    "id": "cmuxu825k0005n1tss67w0ikz",
@@ -5512,7 +6006,7 @@
    "marketCheckedAt": "2026-10-07T12:47:32.335Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-07T08:20:28.520Z",
-   "updatedAt": "2026-11-12T12:05:21.928Z"
+   "updatedAt": "2026-11-13T21:25:43.691Z"
   },
   {
    "id": "cmuxu825s000bn1ts03vgraoz",
@@ -5538,7 +6032,7 @@
    "marketCheckedAt": "2026-10-07T12:57:34.360Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-07T08:20:28.529Z",
-   "updatedAt": "2026-11-12T12:05:21.927Z"
+   "updatedAt": "2026-11-13T21:25:43.690Z"
   },
   {
    "id": "cmuxu825u000dn1tsjt4prvox",
@@ -5564,7 +6058,7 @@
    "marketCheckedAt": "2026-10-07T12:36:31.626Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-07T08:20:28.531Z",
-   "updatedAt": "2026-11-12T12:05:21.922Z"
+   "updatedAt": "2026-11-13T21:25:43.684Z"
   },
   {
    "id": "cmuxu825w000fn1tsnmy4q53h",
@@ -5590,7 +6084,7 @@
    "marketCheckedAt": "2026-10-07T12:57:40.979Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-07T08:20:28.532Z",
-   "updatedAt": "2026-11-12T12:05:21.921Z"
+   "updatedAt": "2026-11-13T21:25:43.683Z"
   },
   {
    "id": "cmuwgik7g000hnetr3gbo7w41",
@@ -5616,7 +6110,7 @@
    "marketCheckedAt": "2026-10-07T12:47:30.579Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-06T09:08:57.676Z",
-   "updatedAt": "2026-11-12T12:05:21.929Z"
+   "updatedAt": "2026-11-13T21:25:43.692Z"
   },
   {
    "id": "cmuwgik7k000lnetrote9b3c6",
@@ -5642,7 +6136,7 @@
    "marketCheckedAt": "2026-10-06T10:24:35.245Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-06T09:08:57.680Z",
-   "updatedAt": "2026-11-12T12:05:21.930Z"
+   "updatedAt": "2026-11-13T21:25:43.693Z"
   },
   {
    "id": "cmuwgi6o00009netrh5ur7imv",
@@ -5668,7 +6162,7 @@
    "marketCheckedAt": "2026-10-06T12:16:48.320Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-06T09:08:40.128Z",
-   "updatedAt": "2026-11-12T12:05:21.934Z"
+   "updatedAt": "2026-11-13T21:25:43.696Z"
   },
   {
    "id": "cmuwgi6o2000bnetr5d0f844n",
@@ -5694,7 +6188,7 @@
    "marketCheckedAt": "2026-10-06T11:24:46.973Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-06T09:08:40.130Z",
-   "updatedAt": "2026-11-12T12:05:21.933Z"
+   "updatedAt": "2026-11-13T21:25:43.695Z"
   },
   {
    "id": "cmuwgi6o3000dnetrxq50brjr",
@@ -5720,7 +6214,7 @@
    "marketCheckedAt": "2026-10-06T10:24:29.405Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-06T09:08:40.132Z",
-   "updatedAt": "2026-11-12T12:05:21.931Z"
+   "updatedAt": "2026-11-13T21:25:43.694Z"
   },
   {
    "id": "cmuwgi6nu0005netrh39xbygi",
@@ -5746,7 +6240,7 @@
    "marketCheckedAt": "2026-10-06T12:16:44.773Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-06T09:08:40.122Z",
-   "updatedAt": "2026-11-12T12:05:21.939Z"
+   "updatedAt": "2026-11-13T21:25:43.698Z"
   },
   {
    "id": "cmuwgi6o5000fnetrkadqbzay",
@@ -5772,7 +6266,7 @@
    "marketCheckedAt": "2026-10-06T11:35:46.116Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-06T09:08:40.134Z",
-   "updatedAt": "2026-11-12T12:05:21.938Z"
+   "updatedAt": "2026-11-13T21:25:43.697Z"
   },
   {
    "id": "cmuwgi6ns0003netrv1lmu98e",
@@ -5798,7 +6292,7 @@
    "marketCheckedAt": "2026-10-06T11:56:51.734Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-06T09:08:40.120Z",
-   "updatedAt": "2026-11-12T12:05:21.940Z"
+   "updatedAt": "2026-11-13T21:25:43.699Z"
   },
   {
    "id": "cmuv2xtmu000jkkttl64vqq26",
@@ -5824,7 +6318,7 @@
    "marketCheckedAt": "2026-10-06T17:12:13.369Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-05T10:01:08.935Z",
-   "updatedAt": "2026-11-12T12:05:21.941Z"
+   "updatedAt": "2026-11-13T21:25:43.700Z"
   },
   {
    "id": "cmuwgi6nv0007netr5uu1p9mb",
@@ -5850,7 +6344,7 @@
    "marketCheckedAt": "2026-10-06T11:56:45.535Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-06T09:08:40.124Z",
-   "updatedAt": "2026-11-12T12:05:21.942Z"
+   "updatedAt": "2026-11-13T21:25:43.701Z"
   },
   {
    "id": "cmuv2xtmw000lkkttz3qanwg3",
@@ -5876,7 +6370,7 @@
    "marketCheckedAt": "2026-10-05T10:56:09.344Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-05T10:01:08.937Z",
-   "updatedAt": "2026-11-12T12:05:21.943Z"
+   "updatedAt": "2026-11-13T21:25:43.702Z"
   },
   {
    "id": "cmutk250b000lpzvjud5rzumk",
@@ -5902,7 +6396,7 @@
    "marketCheckedAt": "2026-10-05T10:00:40.718Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:51.420Z",
-   "updatedAt": "2026-11-12T12:05:21.948Z"
+   "updatedAt": "2026-11-13T21:25:43.707Z"
   },
   {
    "id": "cmuv2xhfr0005kktt1fby382e",
@@ -5928,7 +6422,7 @@
    "marketCheckedAt": "2026-10-05T10:37:36.586Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-05T10:00:53.127Z",
-   "updatedAt": "2026-11-12T12:05:21.947Z"
+   "updatedAt": "2026-11-13T21:25:43.706Z"
   },
   {
    "id": "cmuv2xhft0007kktt2ax1v06e",
@@ -5954,7 +6448,7 @@
    "marketCheckedAt": "2026-10-05T10:45:34.054Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-05T10:00:53.130Z",
-   "updatedAt": "2026-11-12T12:05:21.946Z"
+   "updatedAt": "2026-11-13T21:25:43.705Z"
   },
   {
    "id": "cmuv2xhfv0009kkttmr02s0ok",
@@ -5980,7 +6474,7 @@
    "marketCheckedAt": "2026-10-05T10:45:36.332Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-05T10:00:53.132Z",
-   "updatedAt": "2026-11-12T12:05:21.945Z"
+   "updatedAt": "2026-11-13T21:25:43.705Z"
   },
   {
    "id": "cmuv2xhfx000bkktt9u37bcf4",
@@ -6006,7 +6500,7 @@
    "marketCheckedAt": "2026-10-05T10:55:58.824Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-05T10:00:53.133Z",
-   "updatedAt": "2026-11-12T12:05:21.944Z"
+   "updatedAt": "2026-11-13T21:25:43.704Z"
   },
   {
    "id": "cmutk2509000jpzvjp3zpu1je",
@@ -6032,7 +6526,7 @@
    "marketCheckedAt": "2026-10-05T10:37:34.681Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:51.418Z",
-   "updatedAt": "2026-11-12T12:05:21.950Z"
+   "updatedAt": "2026-11-13T21:25:43.708Z"
   },
   {
    "id": "cmuv2xhg3000hkktt0fp06mc9",
@@ -6058,7 +6552,7 @@
    "marketCheckedAt": "2026-10-05T10:13:39.190Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-05T10:00:53.139Z",
-   "updatedAt": "2026-11-12T12:05:21.953Z"
+   "updatedAt": "2026-11-13T21:25:43.709Z"
   },
   {
    "id": "cmuv2xhfz000dkkttpleki3dn",
@@ -6084,7 +6578,7 @@
    "marketCheckedAt": "2026-10-05T10:26:33.720Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-05T10:00:53.135Z",
-   "updatedAt": "2026-11-12T12:05:21.959Z"
+   "updatedAt": "2026-11-13T21:25:43.711Z"
   },
   {
    "id": "cmuv2xhg1000fkktt6hg3dq8b",
@@ -6110,7 +6604,7 @@
    "marketCheckedAt": "2026-10-05T10:26:40.433Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-05T10:00:53.137Z",
-   "updatedAt": "2026-11-12T12:05:21.957Z"
+   "updatedAt": "2026-11-13T21:25:43.710Z"
   },
   {
    "id": "cmutk250d000npzvjaur6jvl8",
@@ -6136,7 +6630,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-04T08:24:51.422Z",
-   "updatedAt": "2026-11-12T12:05:21.960Z"
+   "updatedAt": "2026-11-13T21:25:43.712Z"
   },
   {
    "id": "cmutk1rd30009pzvja469sj9m",
@@ -6162,7 +6656,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:33.735Z",
-   "updatedAt": "2026-11-12T12:05:21.962Z"
+   "updatedAt": "2026-11-13T21:25:43.714Z"
   },
   {
    "id": "cmutk1rdb000hpzvjm09qct78",
@@ -6188,7 +6682,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:33.743Z",
-   "updatedAt": "2026-11-12T12:05:21.961Z"
+   "updatedAt": "2026-11-13T21:25:43.713Z"
   },
   {
    "id": "cmutk1rcz0005pzvj2czcvh11",
@@ -6214,7 +6708,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:33.731Z",
-   "updatedAt": "2026-11-12T12:05:21.964Z"
+   "updatedAt": "2026-11-13T21:25:43.716Z"
   },
   {
    "id": "cmutk1rd10007pzvjmz28lx5e",
@@ -6240,7 +6734,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:33.734Z",
-   "updatedAt": "2026-11-12T12:05:21.963Z"
+   "updatedAt": "2026-11-13T21:25:43.715Z"
   },
   {
    "id": "cmutk1rcx0003pzvjdib1shuo",
@@ -6266,7 +6760,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-04T08:24:33.729Z",
-   "updatedAt": "2026-11-12T12:05:21.966Z"
+   "updatedAt": "2026-11-13T21:25:43.716Z"
   },
   {
    "id": "cmutk1rd5000bpzvjkh3q5myp",
@@ -6292,7 +6786,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-04T08:24:33.737Z",
-   "updatedAt": "2026-11-12T12:05:21.968Z"
+   "updatedAt": "2026-11-13T21:25:43.719Z"
   },
   {
    "id": "cmutk1rd7000dpzvjbswz2vg0",
@@ -6318,7 +6812,7 @@
    "marketCheckedAt": "2026-10-04T08:36:39.118Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-04T08:24:33.739Z",
-   "updatedAt": "2026-11-12T12:05:21.967Z"
+   "updatedAt": "2026-11-13T21:25:43.718Z"
   },
   {
    "id": "cmutk1rd9000fpzvjuewlkn7f",
@@ -6344,7 +6838,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-04T08:24:33.741Z",
-   "updatedAt": "2026-11-12T12:05:21.969Z"
+   "updatedAt": "2026-11-13T21:25:43.720Z"
   },
   {
    "id": "cmus7qvxn000loets9mizti6r",
@@ -6370,7 +6864,7 @@
    "marketCheckedAt": "2026-10-04T08:24:12.945Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-03T09:52:24.876Z",
-   "updatedAt": "2026-11-12T12:05:21.970Z"
+   "updatedAt": "2026-11-13T21:25:43.720Z"
   },
   {
    "id": "cmus95nnb0003oe1xfg8fnmvj",
@@ -6396,7 +6890,7 @@
    "marketCheckedAt": "2026-10-03T10:54:31.299Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:31:53.591Z",
-   "updatedAt": "2026-11-12T12:05:21.971Z"
+   "updatedAt": "2026-11-13T21:25:43.722Z"
   },
   {
    "id": "cmus87b2a0003oegvpfkzte3e",
@@ -6422,7 +6916,7 @@
    "marketCheckedAt": "2026-10-03T19:40:07.200Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:05:10.978Z",
-   "updatedAt": "2026-11-12T12:05:21.976Z"
+   "updatedAt": "2026-11-13T21:25:43.726Z"
   },
   {
    "id": "cmus87b2c0005oegvf9hh4ezx",
@@ -6448,7 +6942,7 @@
    "marketCheckedAt": "2026-10-03T10:32:42.634Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:05:10.981Z",
-   "updatedAt": "2026-11-12T12:05:21.975Z"
+   "updatedAt": "2026-11-13T21:25:43.725Z"
   },
   {
    "id": "cmus87b2f0007oegvvgxxv3ld",
@@ -6474,7 +6968,7 @@
    "marketCheckedAt": "2026-10-03T10:43:30.506Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:05:10.983Z",
-   "updatedAt": "2026-11-12T12:05:21.974Z"
+   "updatedAt": "2026-11-13T21:25:43.724Z"
   },
   {
    "id": "cmus95nn80001oe1xazckcv2c",
@@ -6500,7 +6994,7 @@
    "marketCheckedAt": "2026-10-03T10:43:36.846Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:31:53.589Z",
-   "updatedAt": "2026-11-12T12:05:21.973Z"
+   "updatedAt": "2026-11-13T21:25:43.723Z"
   },
   {
    "id": "cmus2qcuq000boets61o1v08v",
@@ -6526,7 +7020,7 @@
    "marketCheckedAt": "2026-10-03T10:03:51.858Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-03T07:32:02.066Z",
-   "updatedAt": "2026-11-12T12:05:21.978Z"
+   "updatedAt": "2026-11-13T21:25:43.727Z"
   },
   {
    "id": "cmus2qcus000doetsrfr5t3pu",
@@ -6552,7 +7046,7 @@
    "marketCheckedAt": "2026-10-03T10:03:57.614Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-03T07:32:02.068Z",
-   "updatedAt": "2026-11-12T12:05:21.977Z"
+   "updatedAt": "2026-11-13T21:25:43.727Z"
   },
   {
    "id": "cmus87b270001oegvid8ohvgu",
@@ -6578,7 +7072,7 @@
    "marketCheckedAt": "2026-10-03T10:32:40.769Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-03T10:05:10.976Z",
-   "updatedAt": "2026-11-12T12:05:21.979Z"
+   "updatedAt": "2026-11-13T21:25:43.728Z"
   },
   {
    "id": "cmus2qcuw000foets6lfhynkw",
@@ -6604,7 +7098,7 @@
    "marketCheckedAt": "2026-10-03T10:01:54.835Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-03T07:32:02.072Z",
-   "updatedAt": "2026-11-12T12:05:21.980Z"
+   "updatedAt": "2026-11-13T21:25:43.729Z"
   },
   {
    "id": "cmur44cn6000boqttc1vl6woo",
@@ -6630,7 +7124,7 @@
    "marketCheckedAt": "2026-10-02T17:50:05.921Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-02T15:23:08.418Z",
-   "updatedAt": "2026-11-12T12:05:21.982Z"
+   "updatedAt": "2026-11-13T21:25:43.730Z"
   },
   {
    "id": "cmur7p4vs0001oqdwxfwas6w9",
@@ -6656,7 +7150,7 @@
    "marketCheckedAt": "2026-10-02T19:36:42.127Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-02T17:03:16.985Z",
-   "updatedAt": "2026-11-12T12:05:21.983Z"
+   "updatedAt": "2026-11-13T21:25:43.731Z"
   },
   {
    "id": "cmuqrketc0005m8u6p4q1t1hq",
@@ -6682,7 +7176,7 @@
    "marketCheckedAt": "2026-10-02T20:03:01.886Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-02T09:31:42.720Z",
-   "updatedAt": "2026-11-12T12:05:21.987Z"
+   "updatedAt": "2026-11-13T21:25:43.734Z"
   },
   {
    "id": "cmuqrketd0007m8u6k48uptw2",
@@ -6708,7 +7202,7 @@
    "marketCheckedAt": "2026-10-02T20:03:04.657Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-02T09:31:42.721Z",
-   "updatedAt": "2026-11-12T12:05:21.986Z"
+   "updatedAt": "2026-11-13T21:25:43.733Z"
   },
   {
    "id": "cmur3dbu50005oqtt7ptsuikz",
@@ -6734,7 +7228,7 @@
    "marketCheckedAt": "2026-10-02T17:40:08.622Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-02T15:02:07.661Z",
-   "updatedAt": "2026-11-12T12:05:21.984Z"
+   "updatedAt": "2026-11-13T21:25:43.732Z"
   },
   {
    "id": "cmuqrketf000bm8u6hl6r98v3",
@@ -6760,7 +7254,7 @@
    "marketCheckedAt": "2026-10-02T17:29:09.662Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-02T09:31:42.723Z",
-   "updatedAt": "2026-11-12T12:05:21.988Z"
+   "updatedAt": "2026-11-13T21:25:43.734Z"
   },
   {
    "id": "cmuqrketh000fm8u6dwbxc39p",
@@ -6786,7 +7280,7 @@
    "marketCheckedAt": "2026-10-02T17:18:06.054Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-02T09:31:42.726Z",
-   "updatedAt": "2026-11-12T12:05:21.991Z"
+   "updatedAt": "2026-11-13T21:25:43.736Z"
   },
   {
    "id": "cmuqrketj000hm8u6ckn6330t",
@@ -6812,7 +7306,7 @@
    "marketCheckedAt": "2026-10-02T17:29:05.926Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-02T09:31:42.727Z",
-   "updatedAt": "2026-11-12T12:05:21.989Z"
+   "updatedAt": "2026-11-13T21:25:43.735Z"
   },
   {
    "id": "cmuqrketg000dm8u6sfnqhcyw",
@@ -6838,7 +7332,7 @@
    "marketCheckedAt": "2026-10-02T15:15:33.223Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-02T09:31:42.724Z",
-   "updatedAt": "2026-11-12T12:05:21.992Z"
+   "updatedAt": "2026-11-13T21:25:43.737Z"
   },
   {
    "id": "cmuqrketa0003m8u6tvx2hn9l",
@@ -6864,7 +7358,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-02T09:31:42.719Z",
-   "updatedAt": "2026-11-12T12:05:21.994Z"
+   "updatedAt": "2026-11-13T21:25:43.738Z"
   },
   {
    "id": "cmuqrkete0009m8u6zlrszvil",
@@ -6890,7 +7384,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-02T09:31:42.722Z",
-   "updatedAt": "2026-11-12T12:05:21.993Z"
+   "updatedAt": "2026-11-13T21:25:43.738Z"
   },
   {
    "id": "cmupshyg9000foqts5fv3mh6f",
@@ -6916,7 +7410,7 @@
    "marketCheckedAt": "2026-10-02T09:31:19.273Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-10-01T17:10:01.642Z",
-   "updatedAt": "2026-11-12T12:05:21.995Z"
+   "updatedAt": "2026-11-13T21:25:43.739Z"
   },
   {
    "id": "cmupshjqh000doqtshwvckdcs",
@@ -6942,7 +7436,7 @@
    "marketCheckedAt": "2026-10-01T17:23:32.743Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-10-01T17:09:42.570Z",
-   "updatedAt": "2026-11-12T12:05:21.996Z"
+   "updatedAt": "2026-11-13T21:25:43.740Z"
   },
   {
    "id": "cmupshjqe0009oqtsn33lwha4",
@@ -6968,7 +7462,7 @@
    "marketCheckedAt": "2026-10-01T17:09:47.591Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-01T17:09:42.567Z",
-   "updatedAt": "2026-11-12T12:05:21.998Z"
+   "updatedAt": "2026-11-13T21:25:43.762Z"
   },
   {
    "id": "cmupshjqg000boqtsoa7rmf07",
@@ -6994,7 +7488,7 @@
    "marketCheckedAt": "2026-10-01T17:23:31.378Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-10-01T17:09:42.568Z",
-   "updatedAt": "2026-11-12T12:05:21.997Z"
+   "updatedAt": "2026-11-13T21:25:43.758Z"
   },
   {
    "id": "cmunu0mh10001oatrj9ucyu6s",
@@ -7020,7 +7514,7 @@
    "marketCheckedAt": "2026-10-01T17:03:41.725Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-30T08:16:59.846Z",
-   "updatedAt": "2026-11-12T12:05:21.999Z"
+   "updatedAt": "2026-11-13T21:25:43.763Z"
   },
   {
    "id": "cmunu0mh30003oatr9x9i4iak",
@@ -7046,7 +7540,7 @@
    "marketCheckedAt": "2026-10-01T17:11:20.133Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-30T08:16:59.847Z",
-   "updatedAt": "2026-11-12T12:05:22.004Z"
+   "updatedAt": "2026-11-13T21:25:43.769Z"
   },
   {
    "id": "cmunu0mh40005oatrlrtv7zj1",
@@ -7072,7 +7566,7 @@
    "marketCheckedAt": "2026-10-01T17:11:21.712Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-30T08:16:59.848Z",
-   "updatedAt": "2026-11-12T12:05:22.003Z"
+   "updatedAt": "2026-11-13T21:25:43.768Z"
   },
   {
    "id": "cmunu0mh8000doatr00q635w5",
@@ -7098,7 +7592,7 @@
    "marketCheckedAt": "2026-10-01T17:22:27.991Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-30T08:16:59.853Z",
-   "updatedAt": "2026-11-12T12:05:22.002Z"
+   "updatedAt": "2026-11-13T21:25:43.765Z"
   },
   {
    "id": "cmunu0mha000foatrlfdsakkf",
@@ -7124,7 +7618,7 @@
    "marketCheckedAt": "2026-10-01T17:22:29.615Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-30T08:16:59.854Z",
-   "updatedAt": "2026-11-12T12:05:22.001Z"
+   "updatedAt": "2026-11-13T21:25:43.764Z"
   },
   {
    "id": "cmunu0mh7000boatr0052yly5",
@@ -7150,7 +7644,7 @@
    "marketCheckedAt": "2026-09-30T08:32:23.396Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-30T08:16:59.852Z",
-   "updatedAt": "2026-11-12T12:05:22.005Z"
+   "updatedAt": "2026-11-13T21:25:43.771Z"
   },
   {
    "id": "cmunu0mh60009oatru1kqqa6m",
@@ -7176,7 +7670,7 @@
    "marketCheckedAt": "2026-09-30T08:28:08.689Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-30T08:16:59.851Z",
-   "updatedAt": "2026-11-12T12:05:22.006Z"
+   "updatedAt": "2026-11-13T21:25:43.772Z"
   },
   {
    "id": "cmunui7xl0001oagj0km77s0w",
@@ -7202,7 +7696,7 @@
    "marketCheckedAt": "2026-09-30T20:25:21.573Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-30T08:30:40.810Z",
-   "updatedAt": "2026-11-12T12:05:22.007Z"
+   "updatedAt": "2026-11-13T21:25:43.773Z"
   },
   {
    "id": "cmunui7xn0003oagjjnhxv1e1",
@@ -7228,7 +7722,7 @@
    "marketCheckedAt": "2026-09-30T08:32:16.887Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-30T08:30:40.811Z",
-   "updatedAt": "2026-11-12T12:05:22.008Z"
+   "updatedAt": "2026-11-13T21:25:43.774Z"
   },
   {
    "id": "cmums9l0i0007oettbdlw067d",
@@ -7254,7 +7748,7 @@
    "marketCheckedAt": "2026-09-29T14:58:58.234Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-29T14:40:12.451Z",
-   "updatedAt": "2026-11-12T12:05:22.028Z"
+   "updatedAt": "2026-11-13T21:25:43.776Z"
   },
   {
    "id": "cmums9l0e0001oett1i3nt5po",
@@ -7280,7 +7774,7 @@
    "marketCheckedAt": "2026-09-29T15:00:44.147Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-29T14:40:12.446Z",
-   "updatedAt": "2026-11-12T12:05:22.029Z"
+   "updatedAt": "2026-11-13T21:25:43.777Z"
   },
   {
    "id": "cmums9l0g0003oett87pfy08r",
@@ -7306,7 +7800,7 @@
    "marketCheckedAt": "2026-09-29T15:00:27.377Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-29T14:40:12.448Z",
-   "updatedAt": "2026-11-12T12:05:22.034Z"
+   "updatedAt": "2026-11-13T21:25:43.782Z"
   },
   {
    "id": "cmums9l0l000boett9ckzf70j",
@@ -7332,7 +7826,7 @@
    "marketCheckedAt": "2026-09-29T15:00:29.848Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-29T14:40:12.453Z",
-   "updatedAt": "2026-11-12T12:05:22.033Z"
+   "updatedAt": "2026-11-13T21:25:43.781Z"
   },
   {
    "id": "cmums9l0m000doetteypqb7rv",
@@ -7358,7 +7852,7 @@
    "marketCheckedAt": "2026-09-29T15:00:41.412Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-29T14:40:12.455Z",
-   "updatedAt": "2026-11-12T12:05:22.032Z"
+   "updatedAt": "2026-11-13T21:25:43.780Z"
   },
   {
    "id": "cmums9l0p000foettwlbmozc5",
@@ -7384,7 +7878,7 @@
    "marketCheckedAt": "2026-09-29T14:50:51.053Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-29T14:40:12.457Z",
-   "updatedAt": "2026-11-12T12:05:22.031Z"
+   "updatedAt": "2026-11-13T21:25:43.778Z"
   },
   {
    "id": "cmums9l0h0005oett51xmsmdk",
@@ -7410,7 +7904,7 @@
    "marketCheckedAt": "2026-09-29T14:59:04.923Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-29T14:40:12.449Z",
-   "updatedAt": "2026-11-12T12:05:22.037Z"
+   "updatedAt": "2026-11-13T21:25:43.785Z"
   },
   {
    "id": "cmums9l0j0009oett8tgcz156",
@@ -7436,7 +7930,7 @@
    "marketCheckedAt": "2026-09-29T14:59:08.939Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-29T14:40:12.452Z",
-   "updatedAt": "2026-11-12T12:05:22.035Z"
+   "updatedAt": "2026-11-13T21:25:43.783Z"
   },
   {
    "id": "cmul6kkuq000fo5vc5cwjrfdd",
@@ -7462,7 +7956,7 @@
    "marketCheckedAt": "2026-09-28T11:54:52.507Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-28T11:45:07.730Z",
-   "updatedAt": "2026-11-12T12:05:22.038Z"
+   "updatedAt": "2026-11-13T21:25:43.786Z"
   },
   {
    "id": "cmul6kkuk0003o5vc19cdr1fk",
@@ -7488,7 +7982,7 @@
    "marketCheckedAt": "2026-09-28T12:10:06.625Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-28T11:45:07.724Z",
-   "updatedAt": "2026-11-12T12:05:22.043Z"
+   "updatedAt": "2026-11-13T21:25:43.791Z"
   },
   {
    "id": "cmul6kkun0009o5vcrn5y70zi",
@@ -7514,7 +8008,7 @@
    "marketCheckedAt": "2026-09-28T12:10:44.251Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-28T11:45:07.727Z",
-   "updatedAt": "2026-11-12T12:05:22.041Z"
+   "updatedAt": "2026-11-13T21:25:43.790Z"
   },
   {
    "id": "cmul6kkuo000bo5vcoiqcyni3",
@@ -7540,7 +8034,7 @@
    "marketCheckedAt": "2026-09-28T12:10:49.553Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-28T11:45:07.728Z",
-   "updatedAt": "2026-11-12T12:05:22.040Z"
+   "updatedAt": "2026-11-13T21:25:43.789Z"
   },
   {
    "id": "cmul6kkup000do5vc3uqp1odz",
@@ -7566,7 +8060,7 @@
    "marketCheckedAt": "2026-09-28T12:20:30.679Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-28T11:45:07.729Z",
-   "updatedAt": "2026-11-12T12:05:22.039Z"
+   "updatedAt": "2026-11-13T21:25:43.787Z"
   },
   {
    "id": "cmul6kkui0001o5vc9v8lkox0",
@@ -7592,7 +8086,7 @@
    "marketCheckedAt": "2026-09-28T12:09:57.401Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-28T11:45:07.723Z",
-   "updatedAt": "2026-11-12T12:05:22.045Z"
+   "updatedAt": "2026-11-13T21:25:43.794Z"
   },
   {
    "id": "cmul6kkum0007o5vchbrdhfv3",
@@ -7618,7 +8112,7 @@
    "marketCheckedAt": "2026-09-28T12:10:03.484Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-28T11:45:07.727Z",
-   "updatedAt": "2026-11-12T12:05:22.044Z"
+   "updatedAt": "2026-11-13T21:25:43.792Z"
   },
   {
    "id": "cmul6kkul0005o5vcuku1wl45",
@@ -7644,7 +8138,7 @@
    "marketCheckedAt": "2026-09-28T12:09:54.705Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-28T11:45:07.725Z",
-   "updatedAt": "2026-11-12T12:05:22.046Z"
+   "updatedAt": "2026-11-13T21:25:43.795Z"
   },
   {
    "id": "cmuk2hyax0007mlu7rixah1wq",
@@ -7670,7 +8164,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-27T17:03:20.554Z",
-   "updatedAt": "2026-11-12T12:05:22.049Z"
+   "updatedAt": "2026-11-13T21:25:43.798Z"
   },
   {
    "id": "cmuk2hyb4000jmlu7iwicof9i",
@@ -7696,7 +8190,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-27T17:03:20.560Z",
-   "updatedAt": "2026-11-12T12:05:22.047Z"
+   "updatedAt": "2026-11-13T21:25:43.796Z"
   },
   {
    "id": "cmuk2hyb3000hmlu74fcvezh6",
@@ -7722,7 +8216,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T17:03:20.559Z",
-   "updatedAt": "2026-11-12T12:05:22.050Z"
+   "updatedAt": "2026-11-13T21:25:43.799Z"
   },
   {
    "id": "cmuk2hyb0000bmlu7wzazkb82",
@@ -7748,7 +8242,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T17:03:20.556Z",
-   "updatedAt": "2026-11-12T12:05:22.055Z"
+   "updatedAt": "2026-11-13T21:25:43.803Z"
   },
   {
    "id": "cmuk2hyb1000dmlu74exnqjuy",
@@ -7774,7 +8268,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T17:03:20.557Z",
-   "updatedAt": "2026-11-12T12:05:22.053Z"
+   "updatedAt": "2026-11-13T21:25:43.801Z"
   },
   {
    "id": "cmuk2hyb2000fmlu79omnwj0f",
@@ -7800,7 +8294,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T17:03:20.558Z",
-   "updatedAt": "2026-11-12T12:05:22.052Z"
+   "updatedAt": "2026-11-13T21:25:43.800Z"
   },
   {
    "id": "cmuk2hyaz0009mlu70rm5159o",
@@ -7826,7 +8320,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-27T17:03:20.555Z",
-   "updatedAt": "2026-11-12T12:05:22.056Z"
+   "updatedAt": "2026-11-13T21:25:43.804Z"
   },
   {
    "id": "cmujjz6nu0005oytto2dvs9ej",
@@ -7852,7 +8346,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-27T08:24:51.834Z",
-   "updatedAt": "2026-11-12T12:05:22.084Z"
+   "updatedAt": "2026-11-13T21:25:43.807Z"
   },
   {
    "id": "cmujjz6nv0007oyttpnc46wem",
@@ -7878,7 +8372,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-27T08:24:51.836Z",
-   "updatedAt": "2026-11-12T12:05:22.058Z"
+   "updatedAt": "2026-11-13T21:25:43.805Z"
   },
   {
    "id": "cmujjz6nw0009oyttinkzmhys",
@@ -7904,7 +8398,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T08:24:51.837Z",
-   "updatedAt": "2026-11-12T12:05:22.087Z"
+   "updatedAt": "2026-11-13T21:25:43.811Z"
   },
   {
    "id": "cmujjz6nx000boytttcxc2nx7",
@@ -7930,7 +8424,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T08:24:51.838Z",
-   "updatedAt": "2026-11-12T12:05:22.086Z"
+   "updatedAt": "2026-11-13T21:25:43.809Z"
   },
   {
    "id": "cmujjz6nz000doyttqhtyitnc",
@@ -7956,7 +8450,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T08:24:51.839Z",
-   "updatedAt": "2026-11-12T12:05:22.085Z"
+   "updatedAt": "2026-11-13T21:25:43.808Z"
   },
   {
    "id": "cmujjz6nt0003oytt8cwgqd3z",
@@ -7982,7 +8476,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-27T08:24:51.833Z",
-   "updatedAt": "2026-11-12T12:05:22.089Z"
+   "updatedAt": "2026-11-13T21:25:43.813Z"
   },
   {
    "id": "cmujjz6o1000hoyttlo27jd5z",
@@ -8008,7 +8502,7 @@
    "marketCheckedAt": "2026-09-27T17:02:09.624Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-27T08:24:51.841Z",
-   "updatedAt": "2026-11-12T12:05:22.088Z"
+   "updatedAt": "2026-11-13T21:25:43.812Z"
   },
   {
    "id": "cmujjz6o0000foyttbkbtc7n3",
@@ -8034,7 +8528,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-27T08:24:51.840Z",
-   "updatedAt": "2026-11-12T12:05:22.090Z"
+   "updatedAt": "2026-11-13T21:25:43.815Z"
   },
   {
    "id": "cmui4h9id000bowviiynr7u8w",
@@ -8060,7 +8554,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-26T08:23:15.302Z",
-   "updatedAt": "2026-11-12T12:05:22.091Z"
+   "updatedAt": "2026-11-13T21:25:43.816Z"
   },
   {
    "id": "cmui4h9ig000fowvir8su0k1x",
@@ -8086,7 +8580,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-26T08:23:15.304Z",
-   "updatedAt": "2026-11-12T12:05:22.091Z"
+   "updatedAt": "2026-11-13T21:25:43.818Z"
   },
   {
    "id": "cmui4h9ic0009owvidyfneegl",
@@ -8112,7 +8606,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-26T08:23:15.300Z",
-   "updatedAt": "2026-11-12T12:05:22.092Z"
+   "updatedAt": "2026-11-13T21:25:43.819Z"
   },
   {
    "id": "cmui4h9ib0007owviu85cb3mt",
@@ -8138,7 +8632,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-26T08:23:15.299Z",
-   "updatedAt": "2026-11-12T12:05:22.093Z"
+   "updatedAt": "2026-11-13T21:25:43.821Z"
   },
   {
    "id": "cmui4h9i70001owvi55s1cuko",
@@ -8164,7 +8658,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-26T08:23:15.295Z",
-   "updatedAt": "2026-11-12T12:05:22.095Z"
+   "updatedAt": "2026-11-13T21:25:43.825Z"
   },
   {
    "id": "cmui4h9i80003owvi296wdv3e",
@@ -8190,7 +8684,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-26T08:23:15.297Z",
-   "updatedAt": "2026-11-12T12:05:22.094Z"
+   "updatedAt": "2026-11-13T21:25:43.823Z"
   },
   {
    "id": "cmui4h9ia0005owviujg3plei",
@@ -8216,7 +8710,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-26T08:23:15.298Z",
-   "updatedAt": "2026-11-12T12:05:22.094Z"
+   "updatedAt": "2026-11-13T21:25:43.822Z"
   },
   {
    "id": "cmui4h9ie000dowvivixda2sh",
@@ -8242,7 +8736,7 @@
    "marketCheckedAt": "2026-09-26T18:45:46.505Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-26T08:23:15.303Z",
-   "updatedAt": "2026-11-12T12:05:22.096Z"
+   "updatedAt": "2026-11-13T21:25:43.826Z"
   },
   {
    "id": "cmuh495xv0001m7u9m1w69b6r",
@@ -8268,7 +8762,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-25T15:29:11.251Z",
-   "updatedAt": "2026-11-12T12:05:22.098Z"
+   "updatedAt": "2026-11-13T21:25:43.829Z"
   },
   {
    "id": "cmuh495xx0003m7u9vd1pgtxp",
@@ -8294,7 +8788,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-25T15:29:11.253Z",
-   "updatedAt": "2026-11-12T12:05:22.097Z"
+   "updatedAt": "2026-11-13T21:25:43.827Z"
   },
   {
    "id": "cmuh495xy0005m7u9km90hel8",
@@ -8320,7 +8814,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-25T15:29:11.255Z",
-   "updatedAt": "2026-11-12T12:05:22.099Z"
+   "updatedAt": "2026-11-13T21:25:43.830Z"
   },
   {
    "id": "cmuh495xz0007m7u9r7q2ezvp",
@@ -8346,7 +8840,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-25T15:29:11.256Z",
-   "updatedAt": "2026-11-12T12:05:22.103Z"
+   "updatedAt": "2026-11-13T21:25:43.858Z"
   },
   {
    "id": "cmuh495y00009m7u91xntujed",
@@ -8372,7 +8866,7 @@
    "marketCheckedAt": "2026-09-25T15:40:27.022Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-25T15:29:11.257Z",
-   "updatedAt": "2026-11-12T12:05:22.102Z"
+   "updatedAt": "2026-11-13T21:25:43.857Z"
   },
   {
    "id": "cmuh495y2000bm7u9cik2esiv",
@@ -8398,7 +8892,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-25T15:29:11.258Z",
-   "updatedAt": "2026-11-12T12:05:22.101Z"
+   "updatedAt": "2026-11-13T21:25:43.856Z"
   },
   {
    "id": "cmuh495y3000dm7u923l8ik4t",
@@ -8424,7 +8918,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-25T15:29:11.259Z",
-   "updatedAt": "2026-11-12T12:05:22.101Z"
+   "updatedAt": "2026-11-13T21:25:43.833Z"
   },
   {
    "id": "cmuh495y4000fm7u9mtfia77w",
@@ -8450,7 +8944,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-25T15:29:11.260Z",
-   "updatedAt": "2026-11-12T12:05:22.100Z"
+   "updatedAt": "2026-11-13T21:25:43.831Z"
   },
   {
    "id": "cmufr9wzn000fn5u2yvgzkeh3",
@@ -8476,7 +8970,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-24T16:38:05.123Z",
-   "updatedAt": "2026-11-12T12:05:22.105Z"
+   "updatedAt": "2026-11-13T21:25:43.861Z"
   },
   {
    "id": "cmufr9wzo000hn5u20glbmc0q",
@@ -8502,7 +8996,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-24T16:38:05.124Z",
-   "updatedAt": "2026-11-12T12:05:22.104Z"
+   "updatedAt": "2026-11-13T21:25:43.860Z"
   },
   {
    "id": "cmufr9wzl000dn5u2j4x3tg5y",
@@ -8528,7 +9022,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-24T16:38:05.122Z",
-   "updatedAt": "2026-11-12T12:05:22.106Z"
+   "updatedAt": "2026-11-13T21:25:43.862Z"
   },
   {
    "id": "cmufr9wzh0005n5u2xnuy1p5f",
@@ -8554,7 +9048,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-24T16:38:05.117Z",
-   "updatedAt": "2026-11-12T12:05:22.108Z"
+   "updatedAt": "2026-11-13T21:25:43.866Z"
   },
   {
    "id": "cmufr9wzi0007n5u2hm0170t5",
@@ -8580,7 +9074,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-24T16:38:05.118Z",
-   "updatedAt": "2026-11-12T12:05:22.107Z"
+   "updatedAt": "2026-11-13T21:25:43.865Z"
   },
   {
    "id": "cmufr9wzk000bn5u2wqg59fll",
@@ -8606,7 +9100,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-24T16:38:05.121Z",
-   "updatedAt": "2026-11-12T12:05:22.107Z"
+   "updatedAt": "2026-11-13T21:25:43.864Z"
   },
   {
    "id": "cmufr9wzf0003n5u28jxqlfoo",
@@ -8632,7 +9126,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-24T16:38:05.115Z",
-   "updatedAt": "2026-11-12T12:05:22.109Z"
+   "updatedAt": "2026-11-13T21:25:43.867Z"
   },
   {
    "id": "cmufr9wzj0009n5u2fknb396f",
@@ -8658,7 +9152,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-24T16:38:05.119Z",
-   "updatedAt": "2026-11-12T12:05:22.110Z"
+   "updatedAt": "2026-11-13T21:25:43.869Z"
   },
   {
    "id": "cmueckvdx000fgkuu10kg7j2x",
@@ -8684,7 +9178,7 @@
    "marketCheckedAt": "2026-09-23T17:52:42.358Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-23T16:58:55.845Z",
-   "updatedAt": "2026-11-12T12:05:22.110Z"
+   "updatedAt": "2026-11-13T21:25:43.870Z"
   },
   {
    "id": "cmueckvds0007gkuu5tslm8z2",
@@ -8710,7 +9204,7 @@
    "marketCheckedAt": "2026-09-23T17:20:52.231Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-23T16:58:55.840Z",
-   "updatedAt": "2026-11-12T12:05:22.111Z"
+   "updatedAt": "2026-11-13T21:25:43.871Z"
   },
   {
    "id": "cmueckvdn0001gkuu9gr1kil4",
@@ -8736,7 +9230,7 @@
    "marketCheckedAt": "2026-09-23T17:52:16.750Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-23T16:58:55.836Z",
-   "updatedAt": "2026-11-12T12:05:22.127Z"
+   "updatedAt": "2026-11-13T21:25:43.874Z"
   },
   {
    "id": "cmueckvdw000dgkuuj83b5plo",
@@ -8762,7 +9256,7 @@
    "marketCheckedAt": "2026-09-23T17:52:18.569Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-23T16:58:55.844Z",
-   "updatedAt": "2026-11-12T12:05:22.112Z"
+   "updatedAt": "2026-11-13T21:25:43.873Z"
   },
   {
    "id": "cmueckvdt0009gkuu300wcfj5",
@@ -8788,7 +9282,7 @@
    "marketCheckedAt": "2026-09-23T17:44:53.764Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-23T16:58:55.841Z",
-   "updatedAt": "2026-11-12T12:05:22.129Z"
+   "updatedAt": "2026-11-13T21:25:43.877Z"
   },
   {
    "id": "cmueckvdu000bgkuup33gqffc",
@@ -8814,7 +9308,7 @@
    "marketCheckedAt": "2026-09-23T17:44:59.014Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-23T16:58:55.843Z",
-   "updatedAt": "2026-11-12T12:05:22.128Z"
+   "updatedAt": "2026-11-13T21:25:43.876Z"
   },
   {
    "id": "cmueckvdp0003gkuujitp56x1",
@@ -8840,7 +9334,7 @@
    "marketCheckedAt": "2026-09-23T17:32:01.834Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-23T16:58:55.837Z",
-   "updatedAt": "2026-11-12T12:05:22.131Z"
+   "updatedAt": "2026-11-13T21:25:43.880Z"
   },
   {
    "id": "cmueckvdq0005gkuu4k22d0j6",
@@ -8866,7 +9360,7 @@
    "marketCheckedAt": "2026-09-23T17:32:06.855Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-23T16:58:55.839Z",
-   "updatedAt": "2026-11-12T12:05:22.130Z"
+   "updatedAt": "2026-11-13T21:25:43.879Z"
   },
   {
    "id": "cmu9lfm3t000dneudtuv2fdve",
@@ -8892,7 +9386,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-20T09:07:56.202Z",
-   "updatedAt": "2026-11-12T12:05:22.132Z"
+   "updatedAt": "2026-11-13T21:25:43.881Z"
   },
   {
    "id": "cmu9lfm3q0007neud1iotnmzy",
@@ -8918,7 +9412,7 @@
    "marketCheckedAt": "2026-09-20T09:28:56.636Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-20T09:07:56.198Z",
-   "updatedAt": "2026-11-12T12:05:22.136Z"
+   "updatedAt": "2026-11-13T21:25:43.884Z"
   },
   {
    "id": "cmu9lfm3r0009neud7nvcd6cg",
@@ -8944,7 +9438,7 @@
    "marketCheckedAt": "2026-09-20T09:30:12.763Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-20T09:07:56.200Z",
-   "updatedAt": "2026-11-12T12:05:22.135Z"
+   "updatedAt": "2026-11-13T21:25:43.883Z"
   },
   {
    "id": "cmu9lfm3s000bneudemz4rgwu",
@@ -8970,7 +9464,7 @@
    "marketCheckedAt": "2026-09-20T09:30:16.128Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-20T09:07:56.201Z",
-   "updatedAt": "2026-11-12T12:05:22.133Z"
+   "updatedAt": "2026-11-13T21:25:43.882Z"
   },
   {
    "id": "cmu9lfm3n0003neud7hf0v313",
@@ -8996,7 +9490,7 @@
    "marketCheckedAt": "2026-09-20T09:18:08.755Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-20T09:07:56.195Z",
-   "updatedAt": "2026-11-12T12:05:22.137Z"
+   "updatedAt": "2026-11-13T21:25:43.885Z"
   },
   {
    "id": "cmu9lfm3o0005neudeuznrf15",
@@ -9022,7 +9516,7 @@
    "marketCheckedAt": "2026-09-20T09:28:54.405Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-20T09:07:56.197Z",
-   "updatedAt": "2026-11-12T12:05:22.137Z"
+   "updatedAt": "2026-11-13T21:25:43.886Z"
   },
   {
    "id": "cmu9lfm3l0001neudeqdxve5z",
@@ -9048,7 +9542,7 @@
    "marketCheckedAt": "2026-09-20T09:19:46.392Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-20T09:07:56.194Z",
-   "updatedAt": "2026-11-12T12:05:22.139Z"
+   "updatedAt": "2026-11-13T21:25:43.888Z"
   },
   {
    "id": "cmu9lfm3v000fneudb2k946ov",
@@ -9074,7 +9568,7 @@
    "marketCheckedAt": "2026-09-20T09:19:48.754Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-20T09:07:56.203Z",
-   "updatedAt": "2026-11-12T12:05:22.138Z"
+   "updatedAt": "2026-11-13T21:25:43.887Z"
   },
   {
    "id": "cmu8bzy190009n2u633awuaj8",
@@ -9100,7 +9594,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-19T11:56:02.446Z",
-   "updatedAt": "2026-11-12T12:05:22.140Z"
+   "updatedAt": "2026-11-13T21:25:43.889Z"
   },
   {
    "id": "cmu8bzy140003n2u6ka9kphk9",
@@ -9126,7 +9620,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-19T11:56:02.440Z",
-   "updatedAt": "2026-11-12T12:05:22.140Z"
+   "updatedAt": "2026-11-13T21:25:43.890Z"
   },
   {
    "id": "cmu8bzy1d000fn2u6kzgmgw69",
@@ -9152,7 +9646,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-19T11:56:02.449Z",
-   "updatedAt": "2026-11-12T12:05:22.141Z"
+   "updatedAt": "2026-11-13T21:25:43.891Z"
   },
   {
    "id": "cmu8bzy150005n2u6i2dfca83",
@@ -9178,7 +9672,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-19T11:56:02.441Z",
-   "updatedAt": "2026-11-12T12:05:22.144Z"
+   "updatedAt": "2026-11-13T21:25:43.895Z"
   },
   {
    "id": "cmu8bzy160007n2u6rfssleyw",
@@ -9204,7 +9698,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-19T11:56:02.443Z",
-   "updatedAt": "2026-11-12T12:05:22.143Z"
+   "updatedAt": "2026-11-13T21:25:43.894Z"
   },
   {
    "id": "cmu8bzy1b000bn2u6maivczla",
@@ -9230,7 +9724,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-19T11:56:02.447Z",
-   "updatedAt": "2026-11-12T12:05:22.142Z"
+   "updatedAt": "2026-11-13T21:25:43.893Z"
   },
   {
    "id": "cmu8bzy1c000dn2u69jns8bg1",
@@ -9256,7 +9750,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-19T11:56:02.448Z",
-   "updatedAt": "2026-11-12T12:05:22.142Z"
+   "updatedAt": "2026-11-13T21:25:43.892Z"
   },
   {
    "id": "cmu8bzy120001n2u6hs11s9u2",
@@ -9282,7 +9776,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-19T11:56:02.438Z",
-   "updatedAt": "2026-11-12T12:05:22.145Z"
+   "updatedAt": "2026-11-13T21:25:43.896Z"
   },
   {
    "id": "cmu6mi1wn0009o3tr0jfmc9ox",
@@ -9308,7 +9802,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-18T07:14:31.079Z",
-   "updatedAt": "2026-11-12T12:05:22.147Z"
+   "updatedAt": "2026-11-13T21:25:43.898Z"
   },
   {
    "id": "cmu6mi1wo000bo3tre8lic06e",
@@ -9334,7 +9828,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-18T07:14:31.081Z",
-   "updatedAt": "2026-11-12T12:05:22.146Z"
+   "updatedAt": "2026-11-13T21:25:43.897Z"
   },
   {
    "id": "cmu6mi1wr000fo3tri3av5og3",
@@ -9360,7 +9854,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-18T07:14:31.083Z",
-   "updatedAt": "2026-11-12T12:05:22.152Z"
+   "updatedAt": "2026-11-13T21:25:43.899Z"
   },
   {
    "id": "cmu6mi1wk0005o3trokq36i1l",
@@ -9386,7 +9880,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-18T07:14:31.077Z",
-   "updatedAt": "2026-11-12T12:05:22.156Z"
+   "updatedAt": "2026-11-13T21:25:43.901Z"
   },
   {
    "id": "cmu6mi1wm0007o3trbll8jgly",
@@ -9412,7 +9906,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-18T07:14:31.078Z",
-   "updatedAt": "2026-11-12T12:05:22.154Z"
+   "updatedAt": "2026-11-13T21:25:43.900Z"
   },
   {
    "id": "cmu6mi1wj0003o3trpmtzf9ew",
@@ -9438,7 +9932,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-18T07:14:31.075Z",
-   "updatedAt": "2026-11-12T12:05:22.157Z"
+   "updatedAt": "2026-11-13T21:25:43.902Z"
   },
   {
    "id": "cmu6mi1wh0001o3tr7mhoaxkw",
@@ -9464,7 +9958,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-18T07:14:31.074Z",
-   "updatedAt": "2026-11-12T12:05:22.158Z"
+   "updatedAt": "2026-11-13T21:25:43.903Z"
   },
   {
    "id": "cmu6mi1wq000do3trxnxyx7yq",
@@ -9490,7 +9984,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-18T07:14:31.082Z",
-   "updatedAt": "2026-11-12T12:05:22.159Z"
+   "updatedAt": "2026-11-13T21:25:43.904Z"
   },
   {
    "id": "cmu5bvwcl0005n5unz66js3eb",
@@ -9516,7 +10010,7 @@
    "marketCheckedAt": "2026-09-17T10:12:26.028Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-17T09:29:35.109Z",
-   "updatedAt": "2026-11-12T12:05:22.161Z"
+   "updatedAt": "2026-11-13T21:25:43.905Z"
   },
   {
    "id": "cmu5bvwcm0007n5un57xzgcx9",
@@ -9542,7 +10036,7 @@
    "marketCheckedAt": "2026-09-17T09:39:14.472Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-17T09:29:35.110Z",
-   "updatedAt": "2026-11-12T12:05:22.160Z"
+   "updatedAt": "2026-11-13T21:25:43.904Z"
   },
   {
    "id": "cmu5bvwco000bn5un5os90c5l",
@@ -9568,7 +10062,7 @@
    "marketCheckedAt": "2026-09-17T10:11:31.155Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-17T09:29:35.112Z",
-   "updatedAt": "2026-11-12T12:05:22.162Z"
+   "updatedAt": "2026-11-13T21:25:43.906Z"
   },
   {
    "id": "cmu5bvwci0001n5unw06in6ok",
@@ -9594,7 +10088,7 @@
    "marketCheckedAt": "2026-09-17T10:01:28.456Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-17T09:29:35.106Z",
-   "updatedAt": "2026-11-12T12:05:22.163Z"
+   "updatedAt": "2026-11-13T21:25:43.908Z"
   },
   {
    "id": "cmu5bvwcj0003n5ungwda22ov",
@@ -9620,7 +10114,7 @@
    "marketCheckedAt": "2026-09-17T10:11:28.506Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-17T09:29:35.108Z",
-   "updatedAt": "2026-11-12T12:05:22.163Z"
+   "updatedAt": "2026-11-13T21:25:43.907Z"
   },
   {
    "id": "cmu5bvwcn0009n5unnzvnt5ie",
@@ -9646,7 +10140,7 @@
    "marketCheckedAt": "2026-09-17T10:01:25.813Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-17T09:29:35.111Z",
-   "updatedAt": "2026-11-12T12:05:22.164Z"
+   "updatedAt": "2026-11-13T21:25:43.909Z"
   },
   {
    "id": "cmu5bvwcp000dn5un1m58jxn8",
@@ -9672,7 +10166,7 @@
    "marketCheckedAt": "2026-09-17T09:50:32.392Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-17T09:29:35.114Z",
-   "updatedAt": "2026-11-12T12:05:22.165Z"
+   "updatedAt": "2026-11-13T21:25:43.910Z"
   },
   {
    "id": "cmu5bvwcr000fn5un0ahkqsxm",
@@ -9698,7 +10192,7 @@
    "marketCheckedAt": "2026-09-17T09:50:30.587Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-17T09:29:35.115Z",
-   "updatedAt": "2026-11-12T12:05:22.166Z"
+   "updatedAt": "2026-11-13T21:25:43.911Z"
   },
   {
    "id": "cmu3yhnm00007qyttg0hkubgt",
@@ -9724,7 +10218,7 @@
    "marketCheckedAt": "2026-09-16T10:37:28.735Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-16T10:26:49.417Z",
-   "updatedAt": "2026-11-12T12:05:22.167Z"
+   "updatedAt": "2026-11-13T21:25:43.911Z"
   },
   {
    "id": "cmu3yhnly0003qytt6iyjt6bm",
@@ -9750,7 +10244,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-16T10:26:49.414Z",
-   "updatedAt": "2026-11-12T12:05:22.169Z"
+   "updatedAt": "2026-11-13T21:25:43.913Z"
   },
   {
    "id": "cmu3yhnlz0005qyttzcss4oki",
@@ -9776,7 +10270,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-16T10:26:49.416Z",
-   "updatedAt": "2026-11-12T12:05:22.168Z"
+   "updatedAt": "2026-11-13T21:25:43.912Z"
   },
   {
    "id": "cmu3yhnm2000bqyttgko61w98",
@@ -9802,7 +10296,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-16T10:26:49.418Z",
-   "updatedAt": "2026-11-12T12:05:22.169Z"
+   "updatedAt": "2026-11-13T21:25:43.914Z"
   },
   {
    "id": "cmu3yhnm4000fqyttht1jz85u",
@@ -9828,7 +10322,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-16T10:26:49.421Z",
-   "updatedAt": "2026-11-12T12:05:22.170Z"
+   "updatedAt": "2026-11-13T21:25:43.915Z"
   },
   {
    "id": "cmu3yhnm10009qyttxpjst5uw",
@@ -9854,7 +10348,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-16T10:26:49.418Z",
-   "updatedAt": "2026-11-12T12:05:22.171Z"
+   "updatedAt": "2026-11-13T21:25:43.916Z"
   },
   {
    "id": "cmu3yhnlx0001qytt8w97y6hg",
@@ -9880,7 +10374,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-16T10:26:49.413Z",
-   "updatedAt": "2026-11-12T12:05:22.172Z"
+   "updatedAt": "2026-11-13T21:25:43.921Z"
   },
   {
    "id": "cmu3yhnm3000dqyttx3yju8wi",
@@ -9906,7 +10400,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-16T10:26:49.419Z",
-   "updatedAt": "2026-11-12T12:05:22.172Z"
+   "updatedAt": "2026-11-13T21:25:43.923Z"
   },
   {
    "id": "cmu2d4hr2000bu4ttam8y5we3",
@@ -9932,7 +10426,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-15T07:40:57.182Z",
-   "updatedAt": "2026-11-12T12:05:22.173Z"
+   "updatedAt": "2026-11-13T21:25:43.924Z"
   },
   {
    "id": "cmu2d4hr10009u4tt1cj6zyzg",
@@ -9958,7 +10452,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-15T07:40:57.181Z",
-   "updatedAt": "2026-11-12T12:05:22.174Z"
+   "updatedAt": "2026-11-13T21:25:43.925Z"
   },
   {
    "id": "cmu2d4hqw0001u4tt9da1xd6p",
@@ -9984,7 +10478,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-15T07:40:57.176Z",
-   "updatedAt": "2026-11-12T12:05:22.177Z"
+   "updatedAt": "2026-11-13T21:25:43.929Z"
   },
   {
    "id": "cmu2d4hqx0003u4tto4ne2017",
@@ -10010,7 +10504,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-15T07:40:57.178Z",
-   "updatedAt": "2026-11-12T12:05:22.176Z"
+   "updatedAt": "2026-11-13T21:25:43.928Z"
   },
   {
    "id": "cmu2d4hqz0005u4ttmsb0k8c5",
@@ -10036,7 +10530,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-15T07:40:57.179Z",
-   "updatedAt": "2026-11-12T12:05:22.176Z"
+   "updatedAt": "2026-11-13T21:25:43.927Z"
   },
   {
    "id": "cmu2d4hr00007u4tt1vi9v7ag",
@@ -10062,7 +10556,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-15T07:40:57.180Z",
-   "updatedAt": "2026-11-12T12:05:22.175Z"
+   "updatedAt": "2026-11-13T21:25:43.927Z"
   },
   {
    "id": "cmu2d4hr3000du4ttxfwz1egw",
@@ -10088,7 +10582,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-15T07:40:57.183Z",
-   "updatedAt": "2026-11-12T12:05:22.178Z"
+   "updatedAt": "2026-11-13T21:25:43.930Z"
   },
   {
    "id": "cmu2d4hr4000fu4tt9toxfn3x",
@@ -10114,7 +10608,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-15T07:40:57.184Z",
-   "updatedAt": "2026-11-12T12:05:22.179Z"
+   "updatedAt": "2026-11-13T21:25:43.931Z"
   },
   {
    "id": "cmtzpiopv0007q1ty7ch9xhn4",
@@ -10140,7 +10634,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-13T11:04:36.259Z",
-   "updatedAt": "2026-11-12T12:05:22.179Z"
+   "updatedAt": "2026-11-13T21:25:43.932Z"
   },
   {
    "id": "cmtzpiopx000bq1ty72t7ilrp",
@@ -10166,7 +10660,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-13T11:04:36.262Z",
-   "updatedAt": "2026-11-12T12:05:22.180Z"
+   "updatedAt": "2026-11-13T21:25:43.933Z"
   },
   {
    "id": "cmtzpiops0003q1ty1cdhsss5",
@@ -10192,7 +10686,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-13T11:04:36.256Z",
-   "updatedAt": "2026-11-12T12:05:22.182Z"
+   "updatedAt": "2026-11-13T21:25:43.935Z"
   },
   {
    "id": "cmtzpiopt0005q1ty2yf1lm6l",
@@ -10218,7 +10712,7 @@
    "marketCheckedAt": "2026-09-14T13:11:23.608Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-13T11:04:36.258Z",
-   "updatedAt": "2026-11-12T12:05:22.182Z"
+   "updatedAt": "2026-11-13T21:25:43.934Z"
   },
   {
    "id": "cmtzpiopw0009q1tyw60sixb0",
@@ -10244,7 +10738,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-13T11:04:36.260Z",
-   "updatedAt": "2026-11-12T12:05:22.181Z"
+   "updatedAt": "2026-11-13T21:25:43.933Z"
   },
   {
    "id": "cmtzpiopq0001q1tyfvn0nt7d",
@@ -10270,7 +10764,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-13T11:04:36.255Z",
-   "updatedAt": "2026-11-12T12:05:22.183Z"
+   "updatedAt": "2026-11-13T21:25:43.936Z"
   },
   {
    "id": "cmtzpioq0000fq1ty9tiqakhw",
@@ -10296,7 +10790,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-13T11:04:36.264Z",
-   "updatedAt": "2026-11-12T12:05:22.184Z"
+   "updatedAt": "2026-11-13T21:25:43.938Z"
   },
   {
    "id": "cmtzpiopy000dq1tyj9v4m35w",
@@ -10322,7 +10816,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-13T11:04:36.263Z",
-   "updatedAt": "2026-11-12T12:05:22.184Z"
+   "updatedAt": "2026-11-13T21:25:43.956Z"
   },
   {
    "id": "cmty2v0mi000fputtnu26zdgz",
@@ -10348,7 +10842,7 @@
    "marketCheckedAt": "2026-09-12T07:59:23.120Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-12T07:42:34.218Z",
-   "updatedAt": "2026-11-12T12:05:22.185Z"
+   "updatedAt": "2026-11-13T21:25:43.957Z"
   },
   {
    "id": "cmty2v0mb0003puttagrlmmm0",
@@ -10374,7 +10868,7 @@
    "marketCheckedAt": "2026-09-12T08:23:19.974Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-12T07:42:34.211Z",
-   "updatedAt": "2026-11-12T12:05:22.186Z"
+   "updatedAt": "2026-11-13T21:25:43.958Z"
   },
   {
    "id": "cmty2v0ma0001putt3j58scyg",
@@ -10400,7 +10894,7 @@
    "marketCheckedAt": "2026-09-12T08:23:09.978Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-12T07:42:34.210Z",
-   "updatedAt": "2026-11-12T12:05:22.186Z"
+   "updatedAt": "2026-11-13T21:25:43.959Z"
   },
   {
    "id": "cmty2v0mf000bputtdulzpikb",
@@ -10426,7 +10920,7 @@
    "marketCheckedAt": "2026-09-12T08:12:01.933Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-12T07:42:34.215Z",
-   "updatedAt": "2026-11-12T12:05:22.187Z"
+   "updatedAt": "2026-11-13T21:25:43.959Z"
   },
   {
    "id": "cmty2v0me0009putt1wrbfius",
@@ -10452,7 +10946,7 @@
    "marketCheckedAt": "2026-09-12T08:11:58.366Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-12T07:42:34.215Z",
-   "updatedAt": "2026-11-12T12:05:22.188Z"
+   "updatedAt": "2026-11-13T21:25:43.960Z"
   },
   {
    "id": "cmty2v0mc0005puttnt9xeegc",
@@ -10478,7 +10972,7 @@
    "marketCheckedAt": "2026-09-12T08:01:43.695Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-12T07:42:34.213Z",
-   "updatedAt": "2026-11-12T12:05:22.190Z"
+   "updatedAt": "2026-11-13T21:25:43.964Z"
   },
   {
    "id": "cmty2v0md0007putt7iquoj14",
@@ -10504,7 +10998,7 @@
    "marketCheckedAt": "2026-09-12T08:01:41.804Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-12T07:42:34.214Z",
-   "updatedAt": "2026-11-12T12:05:22.189Z"
+   "updatedAt": "2026-11-13T21:25:43.961Z"
   },
   {
    "id": "cmty2v0mg000dputt16xiilzn",
@@ -10530,7 +11024,7 @@
    "marketCheckedAt": "2026-09-12T08:01:41.208Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-12T07:42:34.217Z",
-   "updatedAt": "2026-11-12T12:05:22.190Z"
+   "updatedAt": "2026-11-13T21:25:43.965Z"
   },
   {
    "id": "cmtx88a54000npttu42cb3szk",
@@ -10556,7 +11050,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.984Z",
-   "updatedAt": "2026-11-12T12:05:22.195Z"
+   "updatedAt": "2026-11-13T21:25:43.970Z"
   },
   {
    "id": "cmtx88a5e000vpttutpgk5uep",
@@ -10582,7 +11076,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.994Z",
-   "updatedAt": "2026-11-12T12:05:22.194Z"
+   "updatedAt": "2026-11-13T21:25:43.969Z"
   },
   {
    "id": "cmtx88a5j000xpttu2am40535",
@@ -10608,7 +11102,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.999Z",
-   "updatedAt": "2026-11-12T12:05:22.193Z"
+   "updatedAt": "2026-11-13T21:25:43.969Z"
   },
   {
    "id": "cmtx88a780015pttuoyl5o43o",
@@ -10634,7 +11128,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:05.061Z",
-   "updatedAt": "2026-11-12T12:05:22.193Z"
+   "updatedAt": "2026-11-13T21:25:43.968Z"
   },
   {
    "id": "cmtx88czd001fpttuxklgxllh",
@@ -10660,7 +11154,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:08.666Z",
-   "updatedAt": "2026-11-12T12:05:22.192Z"
+   "updatedAt": "2026-11-13T21:25:43.967Z"
   },
   {
    "id": "cmtx88i0c001ppttuigza2a66",
@@ -10686,7 +11180,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:15.180Z",
-   "updatedAt": "2026-11-12T12:05:22.191Z"
+   "updatedAt": "2026-11-13T21:25:43.966Z"
   },
   {
    "id": "cmtx889ws0005pttuc51ioupn",
@@ -10712,7 +11206,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.684Z",
-   "updatedAt": "2026-11-12T12:05:22.200Z"
+   "updatedAt": "2026-11-13T21:25:43.976Z"
   },
   {
    "id": "cmtx889xa000dpttulh37r4cj",
@@ -10738,7 +11232,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.702Z",
-   "updatedAt": "2026-11-12T12:05:22.200Z"
+   "updatedAt": "2026-11-13T21:25:43.975Z"
   },
   {
    "id": "cmtx889xa000fpttux8k4jkx2",
@@ -10764,7 +11258,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.703Z",
-   "updatedAt": "2026-11-12T12:05:22.199Z"
+   "updatedAt": "2026-11-13T21:25:43.974Z"
   },
   {
    "id": "cmtx88a5k000zpttuq37pexau",
@@ -10790,7 +11284,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:05.000Z",
-   "updatedAt": "2026-11-12T12:05:22.198Z"
+   "updatedAt": "2026-11-13T21:25:43.973Z"
   },
   {
    "id": "cmtx88cz60019pttui18z1av9",
@@ -10816,7 +11310,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:08.659Z",
-   "updatedAt": "2026-11-12T12:05:22.197Z"
+   "updatedAt": "2026-11-13T21:25:43.972Z"
   },
   {
    "id": "cmtx88i05001jpttudiqpwx41",
@@ -10842,7 +11336,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:15.173Z",
-   "updatedAt": "2026-11-12T12:05:22.195Z"
+   "updatedAt": "2026-11-13T21:25:43.971Z"
   },
   {
    "id": "cmtx889x9000bpttuoa1e5vhg",
@@ -10868,7 +11362,7 @@
    "marketCheckedAt": "2026-09-11T17:46:07.174Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.701Z",
-   "updatedAt": "2026-11-12T12:05:22.210Z"
+   "updatedAt": "2026-11-13T21:25:43.986Z"
   },
   {
    "id": "cmtx889xh000hpttuxb6zqzd0",
@@ -10894,7 +11388,7 @@
    "marketCheckedAt": "2026-09-11T17:46:09.889Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.709Z",
-   "updatedAt": "2026-11-12T12:05:22.209Z"
+   "updatedAt": "2026-11-13T21:25:43.986Z"
   },
   {
    "id": "cmtx889xh000jpttunz4p1ocd",
@@ -10920,7 +11414,7 @@
    "marketCheckedAt": "2026-09-11T17:47:11.517Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.710Z",
-   "updatedAt": "2026-11-12T12:05:22.208Z"
+   "updatedAt": "2026-11-13T21:25:43.985Z"
   },
   {
    "id": "cmtx889xi000lpttuqiz0b1pl",
@@ -10946,7 +11440,7 @@
    "marketCheckedAt": "2026-09-11T17:47:11.550Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.710Z",
-   "updatedAt": "2026-11-12T12:05:22.207Z"
+   "updatedAt": "2026-11-13T21:25:43.984Z"
   },
   {
    "id": "cmtx88a54000qpttubkg1h6ii",
@@ -10972,7 +11466,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.985Z",
-   "updatedAt": "2026-11-12T12:05:22.207Z"
+   "updatedAt": "2026-11-13T21:25:43.983Z"
   },
   {
    "id": "cmtx88a58000tpttujo5e9vum",
@@ -10998,7 +11492,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:04.985Z",
-   "updatedAt": "2026-11-12T12:05:22.206Z"
+   "updatedAt": "2026-11-13T21:25:43.982Z"
   },
   {
    "id": "cmtx88a5r0011pttu3x5e3cez",
@@ -11024,7 +11518,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:05.008Z",
-   "updatedAt": "2026-11-12T12:05:22.205Z"
+   "updatedAt": "2026-11-13T21:25:43.981Z"
   },
   {
    "id": "cmtx88a680013pttu37hp50i4",
@@ -11050,7 +11544,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:05.025Z",
-   "updatedAt": "2026-11-12T12:05:22.204Z"
+   "updatedAt": "2026-11-13T21:25:43.981Z"
   },
   {
    "id": "cmtx88cz8001bpttuadftwmeg",
@@ -11076,7 +11570,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:08.661Z",
-   "updatedAt": "2026-11-12T12:05:22.203Z"
+   "updatedAt": "2026-11-13T21:25:43.980Z"
   },
   {
    "id": "cmtx88czb001dpttuyjyk7eta",
@@ -11102,7 +11596,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:08.664Z",
-   "updatedAt": "2026-11-12T12:05:22.202Z"
+   "updatedAt": "2026-11-13T21:25:43.979Z"
   },
   {
    "id": "cmtx88i07001lpttu9m6op5uz",
@@ -11128,7 +11622,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:15.176Z",
-   "updatedAt": "2026-11-12T12:05:22.202Z"
+   "updatedAt": "2026-11-13T21:25:43.978Z"
   },
   {
    "id": "cmtx88i0a001npttuo2mjv6a5",
@@ -11154,7 +11648,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T17:25:15.179Z",
-   "updatedAt": "2026-11-12T12:05:22.201Z"
+   "updatedAt": "2026-11-13T21:25:43.977Z"
   },
   {
    "id": "cmtx889um0003pttuh8kf2i0f",
@@ -11180,7 +11674,7 @@
    "marketCheckedAt": "2026-09-11T17:26:06.188Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.606Z",
-   "updatedAt": "2026-11-12T12:05:22.214Z"
+   "updatedAt": "2026-11-13T21:25:43.992Z"
   },
   {
    "id": "cmtx889x40007pttuogvngbzo",
@@ -11206,7 +11700,7 @@
    "marketCheckedAt": "2026-09-11T17:26:08.573Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.696Z",
-   "updatedAt": "2026-11-12T12:05:22.213Z"
+   "updatedAt": "2026-11-13T21:25:43.990Z"
   },
   {
    "id": "cmtx889x50009pttuqtjqr4h7",
@@ -11232,7 +11726,7 @@
    "marketCheckedAt": "2026-09-11T17:35:06.830Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.697Z",
-   "updatedAt": "2026-11-12T12:05:22.213Z"
+   "updatedAt": "2026-11-13T21:25:43.990Z"
   },
   {
    "id": "cmtx88a57000spttu2so74078",
@@ -11258,7 +11752,7 @@
    "marketCheckedAt": "2026-09-11T17:35:07.738Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:04.987Z",
-   "updatedAt": "2026-11-12T12:05:22.212Z"
+   "updatedAt": "2026-11-13T21:25:43.989Z"
   },
   {
    "id": "cmtx88cz50017pttu0kqlaxrn",
@@ -11284,7 +11778,7 @@
    "marketCheckedAt": "2026-09-11T17:36:06.503Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:08.657Z",
-   "updatedAt": "2026-11-12T12:05:22.211Z"
+   "updatedAt": "2026-11-13T21:25:43.988Z"
   },
   {
    "id": "cmtx88i02001hpttuf1y9a56h",
@@ -11310,7 +11804,7 @@
    "marketCheckedAt": "2026-09-11T17:36:08.074Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T17:25:15.170Z",
-   "updatedAt": "2026-11-12T12:05:22.210Z"
+   "updatedAt": "2026-11-13T21:25:43.987Z"
   },
   {
    "id": "cmtwltitz0003owu9itbjlk7g",
@@ -11336,7 +11830,7 @@
    "marketCheckedAt": "2026-09-11T16:53:21.522Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T06:57:44.855Z",
-   "updatedAt": "2026-11-12T12:05:22.215Z"
+   "updatedAt": "2026-11-13T21:25:43.993Z"
   },
   {
    "id": "cmtwltitx0001owu9h8xwxce6",
@@ -11362,7 +11856,7 @@
    "marketCheckedAt": "2026-09-11T17:04:07.874Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-11T06:57:44.854Z",
-   "updatedAt": "2026-11-12T12:05:22.215Z"
+   "updatedAt": "2026-11-13T21:25:43.994Z"
   },
   {
    "id": "cmtwltiu4000bowu970z7kdkc",
@@ -11388,7 +11882,7 @@
    "marketCheckedAt": "2026-09-11T16:54:08.128Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T06:57:44.860Z",
-   "updatedAt": "2026-11-12T12:05:22.229Z"
+   "updatedAt": "2026-11-13T21:25:43.996Z"
   },
   {
    "id": "cmtwltiu6000fowu9rve8ofj6",
@@ -11414,7 +11908,7 @@
    "marketCheckedAt": "2026-09-11T17:04:06.542Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-11T06:57:44.863Z",
-   "updatedAt": "2026-11-12T12:05:22.228Z"
+   "updatedAt": "2026-11-13T21:25:43.995Z"
   },
   {
    "id": "cmtwltiu30009owu9bqksulo3",
@@ -11440,7 +11934,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T06:57:44.859Z",
-   "updatedAt": "2026-11-12T12:05:22.230Z"
+   "updatedAt": "2026-11-13T21:25:43.997Z"
   },
   {
    "id": "cmtwltiu10007owu9e8z47ix6",
@@ -11466,7 +11960,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T06:57:44.857Z",
-   "updatedAt": "2026-11-12T12:05:22.231Z"
+   "updatedAt": "2026-11-13T21:25:43.997Z"
   },
   {
    "id": "cmtwltiu00005owu91qju3fyx",
@@ -11492,7 +11986,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-11T06:57:44.856Z",
-   "updatedAt": "2026-11-12T12:05:22.232Z"
+   "updatedAt": "2026-11-13T21:25:43.998Z"
   },
   {
    "id": "cmtwltiu5000dowu9vxaqdyfk",
@@ -11518,7 +12012,7 @@
    "marketCheckedAt": "2026-09-11T16:54:06.703Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-11T06:57:44.861Z",
-   "updatedAt": "2026-11-12T12:05:22.234Z"
+   "updatedAt": "2026-11-13T21:25:43.999Z"
   },
   {
    "id": "cmtvta96p000fottu9mt6j5n2",
@@ -11544,7 +12038,7 @@
    "marketCheckedAt": "2026-09-10T18:33:12.281Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-10T17:38:56.641Z",
-   "updatedAt": "2026-11-12T12:05:22.235Z"
+   "updatedAt": "2026-11-13T21:25:44.000Z"
   },
   {
    "id": "cmtvta96m000bottuwkuuq8dj",
@@ -11570,7 +12064,7 @@
    "marketCheckedAt": "2026-09-10T18:22:58.344Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-10T17:38:56.639Z",
-   "updatedAt": "2026-11-12T12:05:22.236Z"
+   "updatedAt": "2026-11-13T21:25:44.001Z"
   },
   {
    "id": "cmtvta96g0001ottuq600642p",
@@ -11596,7 +12090,7 @@
    "marketCheckedAt": "2026-09-10T17:51:13.491Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-10T17:38:56.633Z",
-   "updatedAt": "2026-11-12T12:05:22.240Z"
+   "updatedAt": "2026-11-13T21:25:44.005Z"
   },
   {
    "id": "cmtvta96i0003ottuf3i5hfae",
@@ -11622,7 +12116,7 @@
    "marketCheckedAt": "2026-09-10T18:10:47.098Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-10T17:38:56.634Z",
-   "updatedAt": "2026-11-12T12:05:22.239Z"
+   "updatedAt": "2026-11-13T21:25:44.004Z"
   },
   {
    "id": "cmtvta96j0005ottuamwohox2",
@@ -11648,7 +12142,7 @@
    "marketCheckedAt": "2026-09-10T18:10:48.873Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-10T17:38:56.635Z",
-   "updatedAt": "2026-11-12T12:05:22.238Z"
+   "updatedAt": "2026-11-13T21:25:44.003Z"
   },
   {
    "id": "cmtvta96k0007ottuzn2uwv0o",
@@ -11674,7 +12168,7 @@
    "marketCheckedAt": "2026-09-10T18:22:56.537Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-10T17:38:56.636Z",
-   "updatedAt": "2026-11-12T12:05:22.237Z"
+   "updatedAt": "2026-11-13T21:25:44.002Z"
   },
   {
    "id": "cmtvta96o000dottu9b779lnr",
@@ -11700,7 +12194,7 @@
    "marketCheckedAt": "2026-09-10T17:51:45.182Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-10T17:38:56.640Z",
-   "updatedAt": "2026-11-12T12:05:22.241Z"
+   "updatedAt": "2026-11-13T21:25:44.006Z"
   },
   {
    "id": "cmtvta96l0009ottubbec880n",
@@ -11726,7 +12220,7 @@
    "marketCheckedAt": "2026-09-10T17:51:34.258Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-10T17:38:56.638Z",
-   "updatedAt": "2026-11-12T12:05:22.242Z"
+   "updatedAt": "2026-11-13T21:25:44.008Z"
   },
   {
    "id": "cmtsh1ium0071rxv4295j2c9w",
@@ -11752,7 +12246,7 @@
    "marketCheckedAt": "2026-09-08T09:47:22.779Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-08T09:32:55.342Z",
-   "updatedAt": "2026-11-12T12:05:22.244Z"
+   "updatedAt": "2026-11-13T21:25:44.010Z"
   },
   {
    "id": "cmtsh1iuo0073rxv4vnyk1cgm",
@@ -11778,7 +12272,7 @@
    "marketCheckedAt": "2026-09-08T10:19:16.209Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-08T09:32:55.344Z",
-   "updatedAt": "2026-11-12T12:05:22.243Z"
+   "updatedAt": "2026-11-13T21:25:44.009Z"
   },
   {
    "id": "cmtsh1iuj006xrxv4q4g0u9mo",
@@ -11804,7 +12298,7 @@
    "marketCheckedAt": "2026-09-08T10:09:12.928Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-08T09:32:55.339Z",
-   "updatedAt": "2026-11-12T12:05:22.246Z"
+   "updatedAt": "2026-11-13T21:25:44.012Z"
   },
   {
    "id": "cmtsh1iul006zrxv4e7ynr5ml",
@@ -11830,7 +12324,7 @@
    "marketCheckedAt": "2026-09-08T10:09:15.093Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-08T09:32:55.341Z",
-   "updatedAt": "2026-11-12T12:05:22.245Z"
+   "updatedAt": "2026-11-13T21:25:44.011Z"
   },
   {
    "id": "cmtsh1iur0077rxv4rmrxu0qn",
@@ -11856,7 +12350,7 @@
    "marketCheckedAt": "2026-09-08T09:58:14.933Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-08T09:32:55.347Z",
-   "updatedAt": "2026-11-12T12:05:22.247Z"
+   "updatedAt": "2026-11-13T21:25:44.013Z"
   },
   {
    "id": "cmtsh1iut007brxv4namzg21i",
@@ -11882,7 +12376,7 @@
    "marketCheckedAt": "2026-09-08T09:58:13.924Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-08T09:32:55.350Z",
-   "updatedAt": "2026-11-12T12:05:22.247Z"
+   "updatedAt": "2026-11-13T21:25:44.014Z"
   },
   {
    "id": "cmtsh1iup0075rxv40b6823r3",
@@ -11908,7 +12402,7 @@
    "marketCheckedAt": "2026-09-08T09:47:26.061Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-08T09:32:55.346Z",
-   "updatedAt": "2026-11-12T12:05:22.248Z"
+   "updatedAt": "2026-11-13T21:25:44.015Z"
   },
   {
    "id": "cmtsh1ius0079rxv4zs2mo7yl",
@@ -11934,7 +12428,7 @@
    "marketCheckedAt": "2026-09-08T09:47:23.060Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-08T09:32:55.348Z",
-   "updatedAt": "2026-11-12T12:05:22.249Z"
+   "updatedAt": "2026-11-13T21:25:44.016Z"
   },
   {
    "id": "cmtr5x0ny001zu6tvq35hw70s",
@@ -11960,7 +12454,7 @@
    "marketCheckedAt": "2026-09-07T12:16:19.805Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-07T11:33:43.199Z",
-   "updatedAt": "2026-11-12T12:05:22.250Z"
+   "updatedAt": "2026-11-13T21:25:44.017Z"
   },
   {
    "id": "cmtr5x0nx001xu6tvatw46mqo",
@@ -11986,7 +12480,7 @@
    "marketCheckedAt": "2026-09-07T12:06:20.474Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-07T11:33:43.198Z",
-   "updatedAt": "2026-11-12T12:05:22.250Z"
+   "updatedAt": "2026-11-13T21:25:44.018Z"
   },
   {
    "id": "cmtr5x0nw001vu6tvluq9bzfg",
@@ -12012,7 +12506,7 @@
    "marketCheckedAt": "2026-09-07T12:06:17.099Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-07T11:33:43.197Z",
-   "updatedAt": "2026-11-12T12:05:22.251Z"
+   "updatedAt": "2026-11-13T21:25:44.019Z"
   },
   {
    "id": "cmtr5x0nv001tu6tv3e8z8czf",
@@ -12038,7 +12532,7 @@
    "marketCheckedAt": "2026-09-07T11:56:05.970Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-09-07T11:33:43.195Z",
-   "updatedAt": "2026-11-12T12:05:22.252Z"
+   "updatedAt": "2026-11-13T21:25:44.020Z"
   },
   {
    "id": "cmtr5x0o10023u6tvx7h0x2tk",
@@ -12064,7 +12558,7 @@
    "marketCheckedAt": "2026-09-07T11:55:59.406Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-07T11:33:43.201Z",
-   "updatedAt": "2026-11-12T12:05:22.253Z"
+   "updatedAt": "2026-11-13T21:25:44.021Z"
   },
   {
    "id": "cmtr5x0nz0021u6tvx2v1j5l8",
@@ -12090,7 +12584,7 @@
    "marketCheckedAt": "2026-09-07T11:56:00.567Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-09-07T11:33:43.200Z",
-   "updatedAt": "2026-11-12T12:05:22.254Z"
+   "updatedAt": "2026-11-13T21:25:44.022Z"
   },
   {
    "id": "cmtr5x0o30027u6tvt4tgfrvy",
@@ -12116,7 +12610,7 @@
    "marketCheckedAt": "2026-09-07T11:45:49.361Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-09-07T11:33:43.203Z",
-   "updatedAt": "2026-11-12T12:05:22.255Z"
+   "updatedAt": "2026-11-13T21:25:44.023Z"
   },
   {
    "id": "cmtr5x0o20025u6tv48h10rzf",
@@ -12142,7 +12636,7 @@
    "marketCheckedAt": "2026-09-07T11:55:55.512Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-09-07T11:33:43.202Z",
-   "updatedAt": "2026-11-12T12:05:22.256Z"
+   "updatedAt": "2026-11-13T21:25:44.024Z"
   }
  ]
 }
