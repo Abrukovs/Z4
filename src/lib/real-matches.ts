@@ -361,6 +361,20 @@ export async function getZai(): Promise<ZAI> {
   return zaiPromise
 }
 
+/** Свежий SDK-клиент взамен синглтона: у долгоживущего dev-процесса токен
+ *  протухает — invoke падает с 401 «missing X-Token header» (инцидент
+ *  14.11: ночной расчёт завис, 9 прогнозов висели «ждёт расчёта», утренний
+ *  дайджест ушёл без итогов). Пересоздаём клиент — новый токен внутри. */
+export function resetZai(): Promise<ZAI> {
+  zaiPromise = ZAI.create()
+  return zaiPromise
+}
+
+/** Признак «токен протух» — запрос стоит повторить свежим клиентом */
+export function isStaleTokenError(msg: string): boolean {
+  return msg.includes('401') || /x-token/i.test(msg) || /unauthorized/i.test(msg)
+}
+
 /** Дата страницы (дд-ММ-гггг) по московскому времени */
 export function mskDateStr(): string {
   return mskDateStrFromMsk(Date.now() + MSK_OFFSET_MS)
@@ -421,7 +435,17 @@ async function fetchSportOnce(zai: ZAI | null, url: string): Promise<string> {
   //    а фоновое обновление повторится после паузы — сервис не долбим.
   if (zai && Date.now() > pageReaderCooldownUntil) {
     try {
-      const res = await zai.functions.invoke('page_reader', { url })
+      let res: { data?: { html?: string } } | undefined
+      try {
+        res = await zai.functions.invoke('page_reader', { url })
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err)
+        // Протухший токен долгоживущего клиента — пересоздаём SDK
+        // и повторяем запрос один раз свежим экземпляром
+        if (!isStaleTokenError(msg)) throw err
+        console.warn('[real-matches] page_reader: протух токен SDK → пересоздаём клиент')
+        res = await (await resetZai()).functions.invoke('page_reader', { url })
+      }
       return res?.data?.html ?? ''
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)

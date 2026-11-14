@@ -8,10 +8,12 @@ import {
   getRealMatchesStale,
   getZai,
   hasUpcomingToday,
+  isStaleTokenError,
   mskDateStr,
   mskDateTimeToUtc,
   mskDateOf,
   mskTomorrowDateStr,
+  resetZai,
 } from './real-matches'
 import { recomputeTipsterCounters } from './tipster-counters'
 import { isBodEligible, TENNIS_LOW_RE, TENNIS_LOW_PENALTY } from './bod-rules'
@@ -1607,8 +1609,10 @@ function looksLikeTime(
 
 /** Поиск счёта матча через web_search: заголовки и сниппеты результатов.
  *  Счёт принимается только из фрагмента, где упомянуты ОБЕ команды/игрока
- *  (по стемам) — защита от чужих счётов на странице выдачи. */
-async function searchScoreViaWeb(bet: {
+ *  (по стемам) — защита от чужих счётов на странице выдачи.
+ *  Экспортирована для одноразовых расчётных сценариев (инцидент 14.11:
+ *  page_reader источника в rate-limit, аутентичный расчёт завис). */
+export async function searchScoreViaWeb(bet: {
   homeTeam: string
   awayTeam: string
   sport: string
@@ -1624,13 +1628,29 @@ async function searchScoreViaWeb(bet: {
   // обеспечивает recency_days, дату оставляем день.месяц для фильтра.
   const query = `${cleanNameForSearch(bet.homeTeam)} — ${cleanNameForSearch(bet.awayTeam)} итог матча счёт ${day}.${month}`
   try {
-    const zai = await getZai()
-    const results = (await withTimeout(
-      zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
-        Array<{ name: string; snippet: string; host_name: string }>
-      >,
-      15_000,
-    )) ?? []
+    let zai = await getZai()
+    let results: Array<{ name: string; snippet: string; host_name: string }> | null = null
+    try {
+      results = (await withTimeout(
+        zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
+          Array<{ name: string; snippet: string; host_name: string }>
+        >,
+        15_000,
+      )) ?? []
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      // Протухший токен долгоживущего клиента (инцидент 14.11) — пересоздаём
+      // SDK и повторяем поиск один раз свежим экземпляром
+      if (!isStaleTokenError(msg)) throw err
+      zai = await resetZai()
+      results =
+        (await withTimeout(
+          zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
+            Array<{ name: string; snippet: string; host_name: string }>
+          >,
+          15_000,
+        )) ?? []
+    }
     if (!Array.isArray(results) || results.length === 0) return null
 
     const homeStem = nameStem(bet.homeTeam)
