@@ -1512,6 +1512,36 @@ function cleanNameForSearch(fullName: string): string {
     .trim()
 }
 
+/** «6-3» → «3-6»: разворот сета к порядку нашей карточки (в сниппете
+ *  первым указан игрок страницы, а не наш «хозяин») */
+function flipSetScore(part: string): string {
+  const [a, b] = part.split('-')
+  return `${b}-${a}`
+}
+
+/** Дата «27.02.2026» / «27.02.26» из сниппета в днях от даты матча (0 = тот же день) */
+function snippetDateDaysApart(d: number, month: number, year: number, ref: Date): number {
+  const y = year < 100 ? 2000 + year : year
+  const t = Date.UTC(y, month - 1, d)
+  const r = Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate())
+  return Math.round(Math.abs(t - r) / 86_400_000)
+}
+
+/** Сниппет — страница истории личных встреч: ≥2 полные даты, отстоящие от
+ *  нашего матча больше чем на сутки (живой отчёт столько посторонних дат
+ *  не содержит). Инцидент 15.11 «Табило — Тиранте»: список «27.02.2026
+ *  грунт 2:1 … 21.02.2026 грунт 1:2» проскочил мимо ключевых слов h2h,
+ *  и счёт февральского матча зачёлся как сегодняшний. */
+function looksLikeHistoryListing(raw: string, matchDate: Date): boolean {
+  let foreign = 0
+  for (const m of raw.matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/g)) {
+    if (snippetDateDaysApart(Number(m[1]), Number(m[2]), Number(m[3]), matchDate) > 1) {
+      foreign++
+    }
+  }
+  return foreign >= 2
+}
+
 /** Набор стемов имени (слова ≥ 4 букв, нормализованные, первые 5 символов):
  *  «Ман. Юнайтед» → {юнайте}, «Манчестер Юнайтед» → {манче, юнайте} —
  *  пересекаются, хотя точные строки разные */
@@ -1683,19 +1713,38 @@ export async function searchScoreViaWeb(bet: {
       // рассказывает о старом матче этих же соперников, счёт не наш
       if (hasForeignFullDate(raw, matchYear)) continue
 
-      // 1) Теннис: полная последовательность сетов «4-6 6-2 6-1»
+      // История личных встреч списком дат (см. looksLikeHistoryListing) —
+      // теннисные h2h-страницы проскакивают мимо ключевых слов выше
+      if (isTennis && looksLikeHistoryListing(raw, bet.matchDate)) continue
+
+      // Инцидент 15.11 («Соболенко — Свитолина», «Табило — Тиранте»):
+      // теннисные сниппеты пишут счёт в порядке имён СТРАНИЦЫ, а не нашей
+      // карточки — заголовки часто ведут победителем («Свитолина выбила
+      // Соболенко… 6-3, 3-6, 6-1»). Чьё имя в тексте первое, тому и первое
+      // число; если это наша гостья — разворачиваем счёт к карточке.
+      const homePos = text.indexOf(homeStem)
+      const awayPos = text.indexOf(awayStem)
+      const awayListedFirst =
+        isTennis && homePos !== -1 && awayPos !== -1 && awayPos < homePos
+
+      // 1) Теннис: полная последовательность сетов «4-6 6-2 6-1» (или через
+      //    двоеточия «6:3, 3:6, 6:1» — формат sports.kz); порядок — страницы
       if (isTennis) {
         const sets = raw.match(
-          /(\d{1,2}-\d{1,2})[,\s]+(\d{1,2}-\d{1,2})(?:[,\s]+(\d{1,2}-\d{1,2}))?/,
+          /(\d{1,2}[-:]\d{1,2})[,\s]+(\d{1,2}[-:]\d{1,2})(?:[,\s]+(\d{1,2}[-:]\d{1,2}))?/,
         )
         if (sets && !contextHasForeignYear(raw, sets.index ?? 0, matchYear)) {
-          const parts = sets[0].split(/[\s,]+/).filter((p) => /^\d{1,2}-\d{1,2}$/.test(p))
+          const parts = sets[0]
+            .split(/[\s,]+/)
+            .filter((p) => /^\d{1,2}[-:]\d{1,2}$/.test(p))
+            .map((p) => p.replace(':', '-'))
           const sane = parts.every((p) => {
             const [a, b] = p.split('-').map(Number)
             return a <= 7 && b <= 7 && a !== b
           })
           if (parts.length >= 2 && sane) {
-            return { score: parts.join(' '), source: r.host_name }
+            const oriented = awayListedFirst ? parts.map(flipSetScore) : parts
+            return { score: oriented.join(' '), source: r.host_name }
           }
         }
       }
@@ -1707,7 +1756,12 @@ export async function searchScoreViaWeb(bet: {
         const b = Number(m[2])
         if (isTennis) {
           if (!needsGames && a <= 2 && b <= 2 && a + b >= 1) {
-            return { score: `${a}:${b}`, source: r.host_name }
+            // Порядок имён страницы: если первой указана гостья — счёт
+            // сниппета разворачиваем (инцидент 15.11, см. awayListedFirst)
+            return {
+              score: awayListedFirst ? `${b}:${a}` : `${a}:${b}`,
+              source: r.host_name,
+            }
           }
         } else if (
           plausibleScore(bet.sport, a, b) &&
