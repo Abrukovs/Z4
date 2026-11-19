@@ -61,10 +61,18 @@ export interface ArchivedBet {
   updatedAt: string
 }
 
+interface ArchivedExpressDay {
+  dateKey: string
+  legIds: string[]
+}
+
 interface ArchiveFile {
   version: 1
   updatedAt: string
   bets: ArchivedBet[]
+  /** Заморозки «Экспресса дня» (с 19.11): ночной сброс стирает таблицу
+   *  ExpressDay — без архива история экспрессов «дышит» после ретро-флагов СД */
+  expressDays?: ArchivedExpressDay[]
 }
 
 /* ------------------------------ чтение ------------------------------- */
@@ -90,6 +98,39 @@ async function readArchive(): Promise<Map<string, ArchivedBet>> {
   let map = await readArchiveFile(ARCHIVE_PATH)
   if (map.size === 0) {
     map = await readArchiveFile(ARCHIVE_MIRROR_PATH)
+  }
+  return map
+}
+
+async function readExpressDaysFromPath(filePath: string): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>()
+  try {
+    const raw = await fs.readFile(filePath, 'utf8')
+    const parsed = JSON.parse(raw) as ArchiveFile
+    if (parsed && Array.isArray(parsed.expressDays)) {
+      for (const d of parsed.expressDays) {
+        if (
+          d &&
+          typeof d.dateKey === 'string' &&
+          Array.isArray(d.legIds) &&
+          d.legIds.length >= 2 &&
+          d.legIds.every((v) => typeof v === 'string')
+        ) {
+          map.set(d.dateKey, d.legIds)
+        }
+      }
+    }
+  } catch {
+    // нет файла / битый JSON — без заморозок, бэкфилл досоздаст по правилу
+  }
+  return map
+}
+
+/** Заморозки экспрессов из архива (data/ → зеркало) */
+async function readExpressDaysArchive(): Promise<Map<string, string[]>> {
+  let map = await readExpressDaysFromPath(ARCHIVE_PATH)
+  if (map.size === 0) {
+    map = await readExpressDaysFromPath(ARCHIVE_MIRROR_PATH)
   }
   return map
 }
@@ -150,12 +191,18 @@ function toArchived(bet: {
   }
 }
 
-async function writeArchive(map: Map<string, ArchivedBet>): Promise<void> {
+async function writeArchive(
+  map: Map<string, ArchivedBet>,
+  expressDays: Map<string, string[]>,
+): Promise<void> {
   const bets = [...map.values()].sort((a, b) => (a.matchDate < b.matchDate ? 1 : -1))
   const payload: ArchiveFile = {
     version: 1,
     updatedAt: new Date().toISOString(),
     bets,
+    expressDays: [...expressDays.entries()]
+      .map(([dateKey, legIds]) => ({ dateKey, legIds }))
+      .sort((a, b) => (a.dateKey < b.dateKey ? -1 : 1)),
   }
   const json = JSON.stringify(payload, null, 1)
   // атомарная запись: временный файл + rename. Имя tmp уникально для
@@ -187,9 +234,11 @@ export async function syncBetArchive(force = false): Promise<void> {
   if (!force && ts - lastSyncAt < SYNC_THROTTLE_MS) return
   lastSyncAt = ts
   try {
-    const [dbBets, archive] = await Promise.all([
+    const [dbBets, archive, dbExpress, archExpress] = await Promise.all([
       db.bet.findMany({ include: { tipster: { select: { name: true } } } }),
       readArchive(),
+      db.expressDay.findMany(),
+      readExpressDaysArchive(),
     ])
     let changed = false
     for (const bet of dbBets) {
@@ -203,7 +252,26 @@ export async function syncBetArchive(force = false): Promise<void> {
         changed = true
       }
     }
-    if (changed) await writeArchive(archive)
+    // Заморозки экспрессов: БД → архив (день зафиксирован — фиксация вечна)
+    for (const row of dbExpress) {
+      try {
+        const ids = JSON.parse(row.legIds) as unknown
+        if (
+          Array.isArray(ids) &&
+          ids.length >= 2 &&
+          ids.every((v) => typeof v === 'string')
+        ) {
+          const legIds = ids as string[]
+          if (archExpress.get(row.dateKey)?.join(',') !== legIds.join(',')) {
+            archExpress.set(row.dateKey, legIds)
+            changed = true
+          }
+        }
+      } catch {
+        // битая запись — пропускаем
+      }
+    }
+    if (changed) await writeArchive(archive, archExpress)
   } catch (e) {
     console.error('[bet-history] sync error:', e)
     logErrorBg('bet-history', 'Не удалось обновить вечный архив прогнозов', e)
@@ -305,6 +373,25 @@ export async function restoreHistoryFromArchive(): Promise<number> {
         { inserted, updated, archiveTotal: archive.size },
       )
     }
+
+    // Заморозки «Экспресса дня» (19.11): ночной сброс стирает и их — без
+    // восстановления рассчитанные итоги дней пересобираются по формуле и
+    // меняются от ретро-флагов СД (инцидент 17.11: won @3.43 → lost @4.37).
+    const archDays = await readExpressDaysArchive()
+    if (archDays.size > 0) {
+      const existingDays = new Set(
+        (await db.expressDay.findMany({ select: { dateKey: true } })).map((r) => r.dateKey),
+      )
+      for (const [dateKey, legIds] of archDays) {
+        if (existingDays.has(dateKey)) continue
+        try {
+          await db.expressDay.create({ data: { dateKey, legIds: JSON.stringify(legIds) } })
+        } catch {
+          // параллельная запись — не критично
+        }
+      }
+    }
+
     return inserted
   } catch (e) {
     console.error('[bet-history] restore error:', e)

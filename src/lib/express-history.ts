@@ -143,6 +143,10 @@ export function finishedExpressDays(days: ExpressDay[], limit: number): ExpressD
  *  С 10.11 состав дня фиксируется утром и не пересобирается; дни без
  *  записи (включая всю историю до 10.11) считаются по формуле выше. */
 export async function loadFrozenExpressDays(): Promise<Map<string, string[]>> {
+  // Стабилизация истории (19.11): заморозки прошлых дней, потерянные при
+  // ночном сбросе сервера, восстанавливаются ДО чтения — иначе составы
+  // пересобираются по формуле и «дышат» от ретро-флагов СД.
+  await backfillFrozenExpressDays()
   const rows = await db.expressDay.findMany()
   const map = new Map<string, string[]>()
   for (const row of rows) {
@@ -156,6 +160,68 @@ export async function loadFrozenExpressDays(): Promise<Map<string, string[]>> {
     }
   }
   return map
+}
+
+let backfillDone = false
+
+/**
+ * Бэкфилл заморозок прошлых дней (инцидент 17–19.11 «история экспрессов
+ * дышит»). Ночной сброс сервера стирает строки ExpressDay (вечный архив
+ * их не хранил), а backfillBetOfDayFlags ретро-флагирует «Ставку дня»
+ * прошедших дней — флаг выбрасывает ногу из формулы, и рассчитанный итог
+ * дня менялся ПОСЛЕ публикации (17.11: won @3.43 → lost @4.37).
+ *
+ * Правило: для каждого прошедшего МСК-дня без записи фиксируется чистое
+ * топ-3 по уверенности (тай-брейк — ранний матч), БЕЗ учёта isBetOfDay —
+ * флаги меняются задним числом, уверенность нет. Именно так составлялись
+ * утренние карточки (заморозка срабатывает до вечерней ротации СД), состав
+ * совпадает с опубликованными дайджестами. Запись создаётся один раз и
+ * дальше не пересчитывается; гонку параллельных запросов отклоняет
+ * уникальный dateKey.
+ */
+export async function backfillFrozenExpressDays(): Promise<void> {
+  if (backfillDone) return
+  backfillDone = true
+  try {
+    const todayKey = mskDayKey(new Date())
+    const [rows, bets] = await Promise.all([
+      db.expressDay.findMany({ select: { dateKey: true } }),
+      db.bet.findMany({
+        where: { isRealMatch: true },
+        select: { id: true, matchDate: true, confidence: true },
+      }),
+    ])
+    const have = new Set(rows.map((r) => r.dateKey))
+    const byDay = new Map<string, { id: string; matchDate: Date; confidence: number }[]>()
+    for (const b of bets) {
+      const key = mskDayKey(b.matchDate)
+      if (key >= todayKey) continue // прошедшие дни только
+      const list = byDay.get(key)
+      if (list) list.push(b)
+      else byDay.set(key, [b])
+    }
+    for (const [key, list] of byDay) {
+      if (have.has(key) || list.length < 2) continue
+      const legs = list
+        .slice()
+        .sort(
+          (a, b) =>
+            b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime(),
+        )
+        .slice(0, 3)
+      if (legs.length < 2) continue
+      try {
+        await db.expressDay.create({
+          data: { dateKey: key, legIds: JSON.stringify(legs.map((l) => l.id)) },
+        })
+      } catch {
+        // Параллельный запрос уже зафиксировал день — берём его запись
+      }
+    }
+  } catch (e) {
+    backfillDone = false // сбой — повторим на следующем вызове
+    console.error('[express-history] backfill error:', e)
+  }
 }
 
 /** Разбор JSON-массива id ног из ExpressDay.legIds (null — запись битая) */
