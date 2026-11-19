@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-19T13:21:13.044Z",
+ "updatedAt": "2026-11-19T14:25:05.673Z",
  "bets": [
   {
    "id": "cmwngsftk000fr5wfktgmxxnn",
@@ -72,13 +72,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 2.1,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 1.92 ниже линии рынка (2.10 по данным bookmaker-ratings.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-19T14:15:00.812Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-19T11:26:07.646Z",
-   "updatedAt": "2026-11-19T11:26:07.646Z"
+   "updatedAt": "2026-11-19T14:15:00.813Z"
   },
   {
    "id": "cmwngsfvr000tr5wflal9orb5",
@@ -98,13 +98,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.75,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 1.79 практически совпадает с линией рынка (1.75 по данным bookmaker-ratings.ru).",
+   "marketCheckedAt": "2026-11-19T14:25:01.032Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-19T11:26:07.719Z",
-   "updatedAt": "2026-11-19T11:26:07.719Z"
+   "updatedAt": "2026-11-19T14:25:01.033Z"
   },
   {
    "id": "cmwngsfvt000vr5wffvck1pb7",
@@ -127,10 +127,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-11-19T14:25:04.192Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-19T11:26:07.721Z",
-   "updatedAt": "2026-11-19T11:26:07.721Z"
+   "updatedAt": "2026-11-19T14:25:04.193Z"
   },
   {
    "id": "cmwngsftm000hr5wfzdo699op",
@@ -332,13 +332,13 @@
    "isRealMatch": true,
    "isBetOfDay": true,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": "2026-11-19T11:49:09.402Z",
+   "marketOdds": 1.75,
+   "marketSource": "sportmail.ru",
+   "marketNote": "Наш кэф 2.17 выше линии рынка (1.75 по данным sportmail.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-19T13:57:35.453Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-18T21:17:53.466Z",
-   "updatedAt": "2026-11-19T11:49:09.407Z"
+   "updatedAt": "2026-11-19T13:57:35.454Z"
   },
   {
    "id": "cmwmmhlgr000attwemt7dnhfs",
@@ -358,13 +358,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": "2026-11-19T11:25:51.273Z",
+   "marketOdds": 1.8,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 1.98 выше линии рынка (1.80 по данным bookmaker-ratings.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-19T14:14:59.565Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-18T21:17:53.259Z",
-   "updatedAt": "2026-11-19T11:25:51.274Z"
+   "updatedAt": "2026-11-19T14:14:59.567Z"
   },
   {
    "id": "cmwmmhlmb000ettwerpk0ecu8",
@@ -977,8 +977,8 @@
    "stake": 5,
    "confidence": 70,
    "analysis": "Обе команды в этом сезоне показывают результативный хоккей, особенно в плей-офф. Пльзень и Давос не любят играть в обороне, что приведет к большому количеству голов.",
-   "status": "void",
-   "resultNote": "Матч не найден ни в расписании, ни в веб-поиске — возврат",
+   "status": "lost",
+   "resultNote": "Реальный счёт 2:2 — прогноз не сыграл · тотал 4 против линии 5.5 · 2:2 с учётом ОТ (осн. время 2:1, ОТ 0:1) · счёт по данным веб-поиска (onlajny.eu)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -988,7 +988,7 @@
    "marketCheckedAt": null,
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-16T06:01:12.949Z",
-   "updatedAt": "2026-11-19T11:25:50.142Z"
+   "updatedAt": "2026-11-19T14:04:30.832Z"
   },
   {
    "id": "cmwiuv1mb0007n4vgu7veboup",
@@ -5111,8 +5111,8 @@
    "stake": 6,
    "confidence": 78,
    "analysis": "Перистери в хорошей форме, играет стабильнее на выезде. Мурсия дома нестабильна и часто теряет очки в таких матчах. Гости мотивированы и имеют более сильный состав.",
-   "status": "void",
-   "resultNote": "Матч не найден ни в расписании, ни в веб-поиске — возврат",
+   "status": "won",
+   "resultNote": "Реальный счёт 72:80 — прогноз сыграл · счёт по данным веб-поиска (365scores.com)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -5122,7 +5122,7 @@
    "marketCheckedAt": "2026-10-27T14:07:36.875Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T11:05:22.403Z",
-   "updatedAt": "2026-11-19T11:25:50.313Z"
+   "updatedAt": "2026-11-19T14:04:30.827Z"
   },
   {
    "id": "cmvqr7dhc000cshtmw9ortzvj",
@@ -5137,8 +5137,8 @@
    "stake": 5,
    "confidence": 70,
    "analysis": "Мурсия играет на своей площадке, что в баскетболе является ключевым фактором. Перистери не демонстрирует стабильную игру на выезде, и Мурсия, при поддержке трибун, имеет хорошие шансы на победу.",
-   "status": "void",
-   "resultNote": "Матч не найден ни в расписании, ни в веб-поиске — возврат",
+   "status": "lost",
+   "resultNote": "Реальный счёт 72:80 — прогноз не сыграл · счёт по данным веб-поиска (365scores.com)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -5148,7 +5148,7 @@
    "marketCheckedAt": "2026-10-27T14:02:44.383Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T14:01:16.801Z",
-   "updatedAt": "2026-11-19T11:25:50.314Z"
+   "updatedAt": "2026-11-19T14:04:30.828Z"
   },
   {
    "id": "cmvqi1vd2000kq3tlgdf14gkm",
@@ -5163,8 +5163,8 @@
    "stake": 6,
    "confidence": 78,
    "analysis": "Игокеа — одна из самых результативных команд в Европе, которая постоянно набирает более 90 очков. Славия Прага также не отличается обороной, поэтому высокий тотал практически гарантирован.",
-   "status": "void",
-   "resultNote": "Матч не найден ни в расписании, ни в веб-поиске — возврат",
+   "status": "lost",
+   "resultNote": "Реальный счёт 77:72 — прогноз не сыграл · тотал 149 против линии 158.5 · счёт по данным веб-поиска (3stepsbasket.com)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -5174,7 +5174,7 @@
    "marketCheckedAt": "2026-10-27T14:01:10.684Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-10-27T09:45:03.494Z",
-   "updatedAt": "2026-11-19T11:25:50.314Z"
+   "updatedAt": "2026-11-19T14:04:30.830Z"
   },
   {
    "id": "cmvqi1qcm000aq3tl7rkrkz6l",
