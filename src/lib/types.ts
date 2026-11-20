@@ -279,6 +279,75 @@ export interface ExpressOfDayStat extends FormatStat {
   days: ExpressDayStat[]
 }
 
+/* ---------- Аналитика «что нам удаётся лучше» (Task 62, 20.11) ---------- */
+
+/** Строка эффективности: вид спорта, рынок или выбор внутри рынка.
+ *  Считается по «Экспрессу дня» + ленте — «Ставка дня» исключена. */
+export interface EfficiencyRow {
+  /** Название (рынок / группа выбора / вид спорта) */
+  label: string
+  /** Расчётные прогнозы: зашло + не зашло + возвраты */
+  total: number
+  won: number
+  lost: number
+  /** Возвраты — в зачёт проходимости не идут */
+  void: number
+  /** Ещё в игре — в зачёт не идут */
+  pending: number
+  /** Проходимость: зашло / (зашло + не зашло), % */
+  winrate: number
+  /** Чистая прибыль, юниты */
+  profit: number
+  /** ROI = прибыль / оборот, % */
+  roi: number
+  /** Средний коэффициент расчётных */
+  avgOdds: number
+  /** true — выборка достаточна для вывода (≥ MIN_SAMPLE из lib/efficiency) */
+  enough: boolean
+}
+
+/** Рынок спорта с детализацией по выборам (П1/П2/Х, ТБ/ТМ, обе забьют…) */
+export interface EfficiencyMarketRow extends EfficiencyRow {
+  /** Выборы внутри рынка, от лучшего к худшему */
+  selections: EfficiencyRow[]
+}
+
+/** Вид спорта целиком: итог + рынки (ЭД + лента, без Ставки дня) */
+export interface EfficiencySportMarkets {
+  sport: SportKey
+  /** Ранг по проходимости (1 — лучше всех) */
+  rank: number
+  /** Итог по всем прогнозам спорта */
+  overall: EfficiencyRow
+  /** Лучший рынок с достаточной выборкой (null — данных ещё мало) */
+  bestMarket: string | null
+  /** Худший рынок с достаточной выборкой (null — данных ещё мало) */
+  worstMarket: string | null
+  /** Рынки от лучшего к худшему; выборы — вложенными строками */
+  markets: EfficiencyMarketRow[]
+}
+
+/** Ноги «Экспресса дня» одного вида спорта */
+export interface EfficiencyExpressRow {
+  sport: SportKey
+  row: EfficiencyRow
+}
+
+/** Отчёт «что нам удаётся лучше» (просьба владельца 20.11): какой вид
+ *  спорта лучше поддаётся прогнозам и какой рынок удаётся лучше в каждом. */
+export interface EfficiencyReport {
+  /** Сколько прогнозов в анализе (ЭД + лента, без Ставки дня) */
+  population: number
+  /** Уникальных ног «Экспресса дня» */
+  expressLegs: number
+  /** Дней «Экспресса дня» в анализе */
+  expressDays: number
+  /** Виды спорта по убыванию проходимости */
+  sports: EfficiencySportMarkets[]
+  /** Ноги ЭД по видам спорта (по убыванию проходимости ног) */
+  expressBySport: EfficiencyExpressRow[]
+}
+
 /** Опция фильтра «Эксперт» в панели статистики */
 export interface StatsExpertOption {
   id: string
@@ -332,6 +401,9 @@ export interface StatsResponse {
   betOfDay?: BetOfDayStat
   /** Итог по «Экспрессу дня»: агрегат + дни с ногами (ретроспектива, 10 юн.) */
   expressOfDay?: ExpressOfDayStat
+  /** Аналитика «что нам удаётся лучше»: рейтинг видов спорта и рынки
+   *  (ЭД + лента, без Ставки дня; Task 62) */
+  efficiency?: EfficiencyReport
   /** Последние завершённые прогнозы: карточка кликабельна → разбор в диалоге */
   recent?: BetDto[]
   /** Опции фильтров (по полной истории): виды спорта и эксперты */

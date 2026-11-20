@@ -196,11 +196,23 @@ function SummaryRow({
           </span>
           {sublabel && <span className="text-[10px] text-zinc-400">{sublabel}</span>}
           <span className="text-[11px] text-zinc-500 tabular-nums">
-            <span className="font-semibold text-emerald-600">{won} зашло</span>
-            <span className="text-zinc-400"> · </span>
-            <span className="font-semibold text-rose-600">{lost} не зашло</span>
-            {voided > 0 && <span className="text-zinc-400"> · {voided} возврат</span>}
-            {pendingNote && <span className="text-zinc-400"> · {pendingNote}</span>}
+            <span className="font-semibold text-emerald-600 whitespace-nowrap">{won}&nbsp;зашло</span>{' '}
+            <span className="whitespace-nowrap">
+              <span className="text-zinc-400">·&nbsp;</span>
+              <span className="font-semibold text-rose-600">{lost}&nbsp;не&nbsp;зашло</span>
+            </span>
+            {voided > 0 && (
+              <>
+                {' '}
+                <span className="text-zinc-400 whitespace-nowrap">·&nbsp;{voided}&nbsp;возврат</span>
+              </>
+            )}
+            {pendingNote && (
+              <>
+                {' '}
+                <span className="text-zinc-400 whitespace-nowrap">·&nbsp;{pendingNote}</span>
+              </>
+            )}
           </span>
         </div>
       </div>
@@ -226,7 +238,7 @@ function SummaryRow({
               profit > 0 ? 'text-emerald-600' : profit < 0 ? 'text-rose-600' : 'text-zinc-500',
             )}
           >
-            {fmtUnits(profit)} юн.
+            {fmtUnits(profit)}&nbsp;юн.
           </span>
           <span className="text-[10px] text-zinc-400">прибыль</span>
         </div>

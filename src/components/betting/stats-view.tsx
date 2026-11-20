@@ -48,6 +48,7 @@ import { GitHubBackupCard } from '@/components/betting/github-backup-card'
 import { ErrorLogCard } from '@/components/betting/error-log-card'
 import { HistoryExportCard } from '@/components/betting/history-export-card'
 import { OverallSummary } from '@/components/betting/overall-summary'
+import { EfficiencySection } from '@/components/betting/efficiency-section'
 import { sportLabel, SPORT_COLORS, SPORT_LIST } from '@/lib/sports'
 import type { BetDto, StatsFilterState, StatsResponse } from '@/lib/types'
 import { betOutcome, fmtOdds, fmtShortDate, fmtUnits, plural } from '@/lib/format'
@@ -678,6 +679,10 @@ export function StatsView({
           )}
         </div>
       </div>
+
+      {/* Что нам удаётся лучше (Task 62): рейтинг видов спорта, лучшие
+          рынки каждого спорта, ноги ЭД. Без СД — от фильтров не зависит. */}
+      <EfficiencySection efficiency={stats.efficiency} />
 
       {/* Последние завершённые прогнозы: клик по карточке открывает разбор.
           Незавершённые (pending) пики сюда не попадают — по ним итога ещё нет. */}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-20T13:52:18.180Z",
+ "updatedAt": "2026-11-20T14:28:33.332Z",
  "bets": [
   {
    "id": "cmwowvgst002cpow39t011uhp",
@@ -150,13 +150,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.86,
+   "marketSource": "football.kulichki.net",
+   "marketNote": "Наш кэф 1.82 практически совпадает с линией рынка (1.86 по данным football.kulichki.net).",
+   "marketCheckedAt": "2026-11-20T14:27:39.330Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-20T11:44:08.840Z",
-   "updatedAt": "2026-11-20T13:28:49.597Z"
+   "updatedAt": "2026-11-20T14:27:39.331Z"
   },
   {
    "id": "cmwowvgr00024pow30oxe8nly",
@@ -176,13 +176,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.65,
+   "marketSource": "stavka.tv",
+   "marketNote": "Наш кэф 1.84 выше линии рынка (1.65 по данным stavka.tv) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-20T14:27:36.632Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-20T11:44:08.845Z",
-   "updatedAt": "2026-11-20T13:28:49.599Z"
+   "updatedAt": "2026-11-20T14:27:36.634Z"
   },
   {
    "id": "cmwowvgr20026pow3sn5tkfrl",
@@ -202,13 +202,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.93,
+   "marketSource": "nb-bet.com",
+   "marketNote": "Наш кэф 1.81 ниже линии рынка (1.93 по данным nb-bet.com) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-20T14:17:03.786Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-20T11:44:08.846Z",
-   "updatedAt": "2026-11-20T13:28:49.598Z"
+   "updatedAt": "2026-11-20T14:17:03.787Z"
   },
   {
    "id": "cmwowvgqu001wpow36sa4okun",
@@ -228,13 +228,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.5,
+   "marketSource": "legalbet.ru",
+   "marketNote": "Наш кэф 1.82 выше линии рынка (1.50 по данным legalbet.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-20T14:17:00.600Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-20T11:44:08.838Z",
-   "updatedAt": "2026-11-20T13:28:49.600Z"
+   "updatedAt": "2026-11-20T14:17:00.601Z"
   },
   {
    "id": "cmwowvgr4002apow3eyxkdk6c",
@@ -491,10 +491,10 @@
    "marketOdds": 1.48,
    "marketSource": "sportmail.ru",
    "marketNote": "Наш кэф 2.13 выше линии рынка (1.48 по данным sportmail.ru) — есть запас ценности.",
-   "marketCheckedAt": "2026-11-20T11:54:17.171Z",
+   "marketCheckedAt": "2026-11-20T14:02:42.560Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-19T11:26:07.648Z",
-   "updatedAt": "2026-11-20T13:28:49.613Z"
+   "updatedAt": "2026-11-20T14:02:42.562Z"
   },
   {
    "id": "cmwngsftt000rr5wf0qh7oc9q",
@@ -509,18 +509,18 @@
    "stake": 8,
    "confidence": 60,
    "analysis": "Карлос Алькарас (Испания, 2) подходит к матчу в лучшей форме: стабильная подача и уверенная игра на задней линии. Флавио Коболли (Италия, 5) в предыдущих раундах выглядел менее убедительно — фаворит должен дожать.",
-   "status": "pending",
-   "resultNote": null,
+   "status": "won",
+   "resultNote": "Реальный счёт 6-4 6-1 (2:0 по сетам) — прогноз сыграл",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": "{\"thesis\":\"Ценность: рынок недооценивает Карлос Алькарас — кэф 2.29 выше справедливого при текущей форме игрока.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Карлос Алькарас подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Флавио Коболли.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Карлос Алькарас: контроль розыгрышей с задней линии против менее стабильных длинных мячей Флавио Коболли.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"История очных встреч ровная — преимущество не гарантировано, отсюда умеренная уверенность 60%.\",\"side\":\"con\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Карлос Алькарас возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 60% справедливый кэф ≈1.67 — наш 2.29 даёт запас +37.1%.\",\"side\":\"pro\"}],\"scenario\":\"Карлос Алькарас удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Флавио Коболли навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Флавио Коболли начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа Карлос Алькарас выглядит самым управляемым рынком.\",\"stakeLogic\":\"8 юнитов при уверенности 60%: повышенная ставка — совпадение формы, матч-апа и ценности кэфа.\"}",
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": "2026-11-20T11:54:17.112Z",
+   "marketCheckedAt": "2026-11-20T14:02:39.031Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-19T11:26:07.649Z",
-   "updatedAt": "2026-11-20T13:28:49.614Z"
+   "updatedAt": "2026-11-20T14:19:35.216Z"
   },
   {
    "id": "cmwmmhlgn0008ttwev376qegq",

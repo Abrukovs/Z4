@@ -3,6 +3,7 @@ import { db } from '@/lib/db'
 import { mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
 import { computeExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
+import { computeEfficiency } from '@/lib/efficiency'
 import { SPORT_KEYS, type SportKey } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -254,6 +255,11 @@ export async function GET(req: NextRequest) {
       days: expressDays,
     }
 
+    // Аналитика «что нам удаётся лучше» (Task 62): рейтинг видов спорта и
+    // рынки. Как и итоги форматов — всегда по полной истории, от фильтров
+    // не зависит (просьба владельца 20.11: ЭД + остальные ставки, без СД).
+    const efficiency = computeEfficiency(bets, expressDays)
+
     // Последние прогнозы выборки: обычно завершённые (по ним есть итог);
     // при фильтре «Ещё в игре» — активные (иначе список был бы пуст).
     const recent =
@@ -298,6 +304,7 @@ export async function GET(req: NextRequest) {
       bySport,
       betOfDay,
       expressOfDay,
+      efficiency,
       recent,
       // Опции фильтров для панели статистики
       filters: { sports: filterSports, experts: filterExperts },
