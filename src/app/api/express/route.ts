@@ -4,7 +4,12 @@ import { logErrorBg } from '@/lib/error-log'
 import { mskDayKey, mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
 import { collectLiveInfo } from '@/lib/real-bets'
-import { computeExpressDays, finishedExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
+import {
+  computeExpressDays,
+  expressDayActive,
+  finishedExpressDays,
+  loadFrozenExpressDays,
+} from '@/lib/express-history'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,8 +35,11 @@ function mskHour(d: Date): number {
  * (ночь/раннее утро) живёт прежняя динамика: топ-3 по уверенности из ещё
  * не начавшихся real-прогнозов, сегодня в приоритете, довыполнение из завтра.
  *
- * Рассчитанные ноги замороженного экспресса ОСТАЮТСЯ в карточке — видно,
- * как комбинация «живёт» (2 зашло · 1 в игре), итог дня не меняется.
+ * ПАУЗА ФОРМАТА (21.11, решение владельца «на чердак, к призракам»):
+ * с даты EXPRESS_PAUSED_SINCE новые композиции не собираются и не
+ * замораживаются, роут всегда отдаёт express: null. История ДО даты
+ * паузы сохраняется (computeExpressDays её фильтрует сам) — карточку с
+ * главной убрали, итоги формата живут в «Статистике».
  *
  * Дополнительно возвращает history — прошедшие (рассчитанные) дни экспресса
  * с ногами и их исходами: составы замороженных дней берутся из записей,
@@ -51,18 +59,26 @@ export async function GET() {
     const frozenMap = await loadFrozenExpressDays()
     const frozenToday = frozenMap.get(todayKey) ?? null
 
+    // Пауза формата (21.11): с этой даты композиция не собирается и не
+    // замораживается — всегда отдаём null (история ниже остаётся)
+    const paused = !expressDayActive(todayKey)
+
     let legs: Awaited<ReturnType<typeof loadLegs>> = []
     let isFrozen = false
 
-    if (frozenToday) {
+    if (paused) {
+      // формат на паузе — живую карточку не собираем
+    } else if (frozenToday) {
       // Замороженный утром состав: показываем как есть, включая рассчитанные
       // ноги (у них в DTO появятся status и resultNote со счётом)
       legs = await loadLegs(frozenToday)
       isFrozen = legs.length >= 2
     }
 
-    if (!isFrozen) {
-      // Кандидаты: pending real-прогнозы ленты (без ставки дня — она в hero)
+    if (!paused && !isFrozen) {
+      // Кандидаты: pending real-прогнозы ленты (без ставки дня — она в hero).
+      // При паузе формата (21.11) этот блок не выполняется — живой состав
+      // не собирается и не замораживается
       const candidates = await db.bet.findMany({
         where: {
           isRealMatch: true,

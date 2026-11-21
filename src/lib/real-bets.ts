@@ -26,11 +26,17 @@ import type { RealMatchDto, RealMatchesData, SportKey, StarLogic } from '@/lib/t
  * Движок прогнозов на РЕАЛЬНЫЕ матчи.
  *
  * 1) Выбирает предстоящие матчи из живого расписания (приоритет топ-лигам).
- * 2) Генерирует прогнозы: один batch-запрос к LLM (рынок, ПРИМЕРНЫЙ коэффициент,
- *    уверенность, разбор по-русски); при сбое LLM — детерминированная эвристика.
- * 3) Записывает в БД (isRealMatch=true), чистит сегодняшние демо-прогнозы
+ * 2) Собирает по каждому матчу свежий контекст из веб-поиска (форма,
+ *    статистика — «побольше источников», 21.11; теннис не трогаем) и одним
+ *    batch-запросом к LLM выбирает рынок (ПРИМЕРНЫЙ коэффициент, уверенность,
+ *    разбор по-русски); при сбое LLM — детерминированная эвристика.
+ * 3) ПРОФИЛЬНЫЙ ФИЛЬТР (стратегия 21.11: «меньше прогнозов, но наша фишка»):
+ *    футбол — только «Обе забьют» и ТБ 2.5, баскетбол — только тоталы.
+ *    Непрофильные рынки и честные пропуски LLM отсеиваются — меньше прогнозов,
+ *    но только профильные; хоккей и теннис — без изменений.
+ * 4) Записывает в БД (isRealMatch=true), чистит сегодняшние демо-прогнозы
  *    и продвигает лучший реальный матч в «Ставку дня».
- * 4) resolveRealBets(): авто-расчёт по НАСТОЯЩИМ счётам из расписания.
+ * 5) resolveRealBets(): авто-расчёт по НАСТОЯЩИМ счётам из расписания.
  */
 
 /* ------------------------------ Утилиты ------------------------------ */
@@ -134,10 +140,12 @@ function leagueScore(league: string): number {
 // живут в bod-rules.ts — единый источник правил для «Ставки дня» и ленты
 // (импортируем TENNIS_LOW_RE и TENNIS_LOW_PENALTY для приоритетов отбора).
 
-/** Квоты по видам спорта для разнообразия ленты прогнозов. Лимит поднят
- *  до 10 (03.10): низшие дивизионы РФ вернулись в ленту — им нужно место
- *  рядом с топ-турнирами, не вытесняя их. */
-const QUOTA: Record<SportKey, number> = { football: 4, hockey: 2, basketball: 1, tennis: 1 }
+/** Квоты по видам спорта для разнообразия ленты прогнозов. Футбол и баскетбол
+ *  расширены 21.11: профильные рынки (футбол — ОЗ/ТБ 2.5, баскетбол — тоталы)
+ *  отбираются жёстко, часть матчей LLM честно пропускает — расширенный пул
+ *  кандидатов даёт «меньше прогнозов, но только наша фишка» (футбол: был 4,
+ *  баскетбол: был 1). */
+const QUOTA: Record<SportKey, number> = { football: 6, hockey: 2, basketball: 2, tennis: 1 }
 const MAX_REAL_BETS = 10
 
 interface SelectedMatch {
@@ -289,21 +297,9 @@ function heuristicPlan(sport: SportKey, m: RealMatchDto, rand: () => number): Be
   const oddsOf = (a: number, b: number) => round2(a + rand() * (b - a))
 
   if (sport === 'football') {
+    // Стратегия 21.11: футбол — ТОЛЬКО профильные рынки «Обе забьют» и
+    // ТБ 2.5 (статистика сайта: ТБ 2.5 — 59% прохода, исходы 1X2 — 41%)
     const variants: BetPlan[] = [
-      {
-        market: 'Исход матча (1X2)',
-        selection: 'П1 — победа хозяев',
-        odds: oddsOf(1.55, 2.05),
-        confidence: 60 + Math.floor(rand() * 21),
-        analysis: `${m.home} дома играет агрессивнее и стабильнее набирает очки на своём поле, тогда как ${m.away} на выезде часто действует вторым номером. Домашний фактор и поддержка трибун — главный аргумент выбора.`,
-      },
-      {
-        market: 'Исход матча (1X2)',
-        selection: 'П2 — победа гостей',
-        odds: oddsOf(1.55, 2.05),
-        confidence: 58 + Math.floor(rand() * 21),
-        analysis: `${m.away} приезжает в хорошей форме и по составу выглядит сильнее, а ${m.home} в последних домашних матчах терял очки. Гости обязаны реализовать перевес в классе.`,
-      },
       {
         market: 'Тотал голов',
         selection: 'ТБ 2.5 — тотал больше 2.5 голов',
@@ -345,22 +341,24 @@ function heuristicPlan(sport: SportKey, m: RealMatchDto, rand: () => number): Be
   }
 
   if (sport === 'basketball') {
+    // Стратегия 21.11: баскетбол — ТОЛЬКО тоталы (исходы в баскетболе —
+    // худший рынок сайта, 48% прохода; тотал — единственное, что заходит)
     const line = basketballLine(m.league)
     const total = line > 200 ? '218.5' : '158.5'
     const variants: BetPlan[] = [
-      {
-        market: 'Исход матча',
-        selection: 'П1 — победа хозяев',
-        odds: oddsOf(1.55, 2.15),
-        confidence: 58 + Math.floor(rand() * 22),
-        analysis: `${m.home} дома показывает лучший процент реализации и глубже ротация, ${m.away} дальше летает и хуже выглядит во второй половине. Домашняя поддержка — весомый козырь.`,
-      },
       {
         market: 'Тотал очков',
         selection: `ТБ ${total} — тотал больше ${total} очков`,
         odds: oddsOf(1.82, 2.02),
         confidence: 57 + Math.floor(rand() * 20),
         analysis: `${m.home} и ${m.away} играют в быстрый атакующий баскетбол с высокой результативностью. Темп обеих команд высокий, защита не является их сильной стороной — ждём «верховой» матч.`,
+      },
+      {
+        market: 'Тотал очков',
+        selection: `ТМ ${total} — тотал меньше ${total} очков`,
+        odds: oddsOf(1.78, 1.98),
+        confidence: 57 + Math.floor(rand() * 20),
+        analysis: `${m.home} и ${m.away} делают ставку на контроль темпа и оборону собственных колец: очки даются с трудом, крупные отрезки проходят в позиционной борьбе. Ожидаем «низовой» матч.`,
       },
     ]
     const v = pick(variants)
@@ -439,37 +437,111 @@ interface LlmTip {
   confidence?: number
   stake?: number
   analysis?: string
+  /** Честный пропуск матча (футбол/баскетбол): ни один профильный рынок
+   *  не выглядит надёжным — прогноза не будет (стратегия 21.11) */
+  skip?: boolean
 }
 
-function buildUserPrompt(matches: SelectedMatch[]): string {
-  const list = matches
-    .map(
-      (sm, i) =>
-        `${i + 1}. ${SPORT_LABEL[sm.sport]} · ${sm.m.league} · ${sm.m.time} МСК · ${sm.m.home} — ${sm.m.away}`,
+/* -------------- Источники: контекст веб-поиска (стратегия 21.11) -------------- */
+
+interface SearchItem {
+  url: string
+  name: string
+  snippet: string
+  host_name: string
+}
+
+/** Один web-search запрос с таймаутом; сбой/пусто — не страшно, LLM
+ *  продолжит по общим знаниям */
+async function searchWeb(query: string, num: number): Promise<SearchItem[]> {
+  try {
+    const zai = await getZai()
+    const request = zai.functions.invoke('web_search', { query, num, recency_days: 7 })
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('context search timeout')), 12_000),
     )
+    const results = (await Promise.race([request, timeout])) as SearchItem[]
+    return Array.isArray(results) ? results : []
+  } catch {
+    return []
+  }
+}
+
+/** Свежие данные по матчу из веб-поиска — «побольше источников при
+ *  составлении прогнозов» (просьба 21.11). Теннис НЕ трогаем: жемчужина
+ *  сайта работает как работала. Для остальных — 2 запроса: превью матча
+ *  + профильная статистика (футбол — голы, хоккей — шайбы, баскетбол — очки). */
+async function webMatchContext(sm: SelectedMatch): Promise<string | null> {
+  if (sm.sport === 'tennis') return null
+  const { home, away } = sm.m
+  const statsQuery =
+    sm.sport === 'football'
+      ? `${home} ${away} статистика голов`
+      : sm.sport === 'hockey'
+        ? `${home} ${away} статистика шайб`
+        : `${home} ${away} статистика очков`
+  // Запросы ПОСЛЕДОВАТЕЛЬНО (не параллельно): поиск ограничивает частоту
+  // (429), поэтому в моменте держим не больше одного запроса на воркера
+  const preview = await searchWeb(`${home} ${away} прогноз матч`, 4)
+  const stats = preview.length > 0 ? await searchWeb(statsQuery, 4) : []
+  const items = [...preview, ...stats]
+  if (items.length === 0) return null
+  // Топ-4 сниппета одним абзацем — свежая форма/статистика для разбора
+  const parts = items.slice(0, 4).map((r) => {
+    const text = `${r.name}. ${r.snippet}`.replace(/\s+/g, ' ').trim()
+    return text.length > 220 ? `${text.slice(0, 220)}…` : text
+  })
+  return parts.join(' | ')
+}
+
+/** Контекст по всем матчам выборки: параллельно, но не более 3 запросов
+ *  одновременно; общий бюджет — до 45 с (не критично: генерация фоновая). */
+async function gatherWebContexts(matches: SelectedMatch[]): Promise<(string | null)[]> {
+  const out: (string | null)[] = new Array(matches.length).fill(null)
+  let idx = 0
+  const workers = Array.from({ length: Math.min(3, matches.length) }, async () => {
+    while (idx < matches.length) {
+      const i = idx++
+      out[i] = await webMatchContext(matches[i])
+    }
+  })
+  await Promise.all(workers)
+  return out
+}
+
+function buildUserPrompt(matches: SelectedMatch[], contexts: (string | null)[]): string {
+  const list = matches
+    .map((sm, i) => {
+      const base = `${i + 1}. ${SPORT_LABEL[sm.sport]} · ${sm.m.league} · ${sm.m.time} МСК · ${sm.m.home} — ${sm.m.away}`
+      const ctx = contexts[i]
+      // Контекст — одной строкой под матчем: свежая форма/статистика
+      return ctx ? `${base}\n   Свежие данные веб-поиска: ${ctx}` : base
+    })
     .join('\n')
 
-  return `Ниже — реальные матчи сегодняшнего расписания (время московское). Для КАЖДОГО матча выбери один прогноз.
+  return `Ниже — реальные матчи сегодняшнего расписания (время московское). Для КАЖДОГО матча выбери один прогноз — или честно пропусти матч.
 
 Матчи:
 ${list}
 
 Разрешённые рынки:
-- футбол: «П1 — победа хозяев», «П2 — победа гостей», «Ничья (Х)», «ТБ 2.5 — тотал больше 2.5 голов», «ТМ 2.5 — тотал меньше 2.5 голов», «Обе забьют — да»
+- футбол — ТОЛЬКО профильные рынки сайта: «ТБ 2.5 — тотал больше 2.5 голов» или «Обе забьют — да». Победы (П1/П2), ничья и тотал меньше в футболе ЗАПРЕЩЕНЫ. Если ни один из двух рынков не выглядит надёжным — пропусти матч ("skip":true)
 - хоккей: «П1 — победа хозяев», «П2 — победа гостей», «ТБ 5.5 — тотал больше 5.5 шайб», «ТМ 5.5 — тотал меньше 5.5 шайб»
-- баскетбол: «П1 — победа хозяев», «П2 — победа гостей», «ТБ 218.5 — тотал больше 218.5 очков» (если НБА), иначе «ТБ 158.5 — тотал больше 158.5 очков», аналогично «ТМ»
+- баскетбол — ТОЛЬКО тоталы: «ТБ 218.5 — тотал больше 218.5 очков» (если НБА), иначе «ТБ 158.5 — тотал больше 158.5 очков», аналогично «ТМ». Победы в баскетболе ЗАПРЕЩЕНЫ. Если тотал не выглядит надёжным — пропусти матч ("skip":true)
 - теннис (обычный выбор): «П1 — победа первого игрока», «П2 — победа второго игрока» (победа в матче)
 - теннис (РЕДКИЙ выбор): «ТБ 2.5 сетов — тотал больше 2.5 сетов» (матч продлится 3 сета), «ТМ 2.5 сетов — тотал меньше 2.5 сетов» (победа в 2 сетах), «Ф1 -1.5 по сетам» (первый игрок победит всухую 2:0), «Ф2 +1.5 по сетам» (второй игрок возьмёт минимум один сет)
 
 Ответ СТРОГО валидным JSON-массивом без какого-либо текста до или после:
-[{"n":1,"market":"Тотал голов","selection":"ТБ 2.5 — тотал больше 2.5 голов","odds":1.85,"confidence":72,"stake":5,"analysis":"2–3 предложения: форма команд, мотивация, стиль игры, история очных встреч. По-русски, 200–400 символов."}]
+[{"n":1,"market":"Тотал голов","selection":"ТБ 2.5 — тотал больше 2.5 голов","odds":1.85,"confidence":72,"stake":5,"analysis":"2–3 предложения: форма команд, мотивация, стиль игры, история очных встреч. По-русски, 200–400 символов."},{"n":2,"skip":true}]
 
 Правила:
 - "n" — номер матча из списка выше, по порядку
-- market — название рынка (например «Исход матча (1X2)», «Тотал голов», «Тотал шайб», «Тотал очков», «Обе забьют», «Победа в матче», «Тотал сетов», «Фора по сетам»)
+- футбол и баскетбол: честный пропуск ("skip":true) ЛУЧШЕ слабого прогноза — сайт предпочитает меньше прогнозов, но только по профилю. Для хоккея и тенниса skip не используй
+- market — название рынка (например «Тотал голов», «Тотал шайб», «Тотал очков», «Обе забьют», «Победа в матче», «Исход матча», «Тотал сетов», «Фора по сетам»)
 - odds — ПРИМЕРНЫЙ реалистичный коэффициент 1.30–2.60, как в букмекерской линии
 - confidence — уверенность 55–85; stake — размер ставки 3–10
-- выбор распредели разнообразно: не все прогнозы на один и тот же исход
+- разбор строй на свежих данных веб-поиска под матчем (форма, счёты, травмы), если они есть и релевантны; конкретных цифр не выдумывай
+- выбор распредели разнообразно, но разнообразие не важнее качества
 - теннис: по умолчанию П1 или П2. Тотал/фору ПО СЕТАМ бери ТОЛЬКО для равного матча без явного фаворита (кэфы близкие), где победа неочевидна, а предпосылки для сет-рынка сильнее — и ставь confidence ≥ 65. Это редкий выбор: в большинстве дней теннисный прогноз — П1/П2
 - в теннисе тоталы ГЕЙМОВ не предлагай; для турниров до 3 побед в сетах (Уимблдон, Ролан Гаррос, US Open, Australian Open, Кубок Дэвиса) сет-линии другие: «ТБ 3.5 сетов», «ТМ 3.5 сетов», «Ф1 -2.5 по сетам», «Ф2 +2.5 по сетам»`
 }
@@ -492,6 +564,7 @@ function parseLlmJson(text: string, count: number): Map<number, LlmTip> {
           confidence: typeof item.confidence === 'number' ? item.confidence : undefined,
           stake: typeof item.stake === 'number' ? item.stake : undefined,
           analysis: typeof item.analysis === 'string' ? item.analysis : undefined,
+          skip: item.skip === true || item.skip === 'true' || item.market === 'skip' || item.market === '—',
         })
       }
     }
@@ -503,12 +576,21 @@ function parseLlmJson(text: string, count: number): Map<number, LlmTip> {
 
 async function llmPredictions(matches: SelectedMatch[]): Promise<Map<number, LlmTip>> {
   try {
+    // Свежий контекст веб-поиска по каждому матчу (кроме тенниса) —
+    // «побольше источников» (21.11). Не критично: таймаут/сбой → без контекста
+    let contexts: (string | null)[] = matches.map(() => null)
+    try {
+      contexts = (await withTimeout(gatherWebContexts(matches), 45_000)) ?? contexts
+    } catch {
+      // продолжим без контекста — LLM сработает по общим знаниям
+    }
+
     const zai = await getZai()
     const completion = await withTimeout(
       zai.chat.completions.create({
         messages: [
           { role: 'assistant', content: SYSTEM_PROMPT },
-          { role: 'user', content: buildUserPrompt(matches) },
+          { role: 'user', content: buildUserPrompt(matches, contexts) },
         ],
         thinking: { type: 'disabled' },
       }),
@@ -636,6 +718,44 @@ function defaultLine(sport: SportKey, kind: BetKind, league: string): number | n
     default:
       return null
   }
+}
+
+/* ---------------- Профильные рынки и отклонённые матчи (21.11) ---------------- */
+
+/** Разрешённые рынки вида спорта — стратегия 21.11 («меньше прогнозов,
+ *  но только наша фишка»): футбол — только «Обе забьют» и ТБ 2.5 (по
+ *  статистике сайта ТБ 2.5 — 59% прохода и +12% ROI, исходы 1X2 — 41% и
+ *  −22% ROI), баскетбол — только тоталы. Хоккей и теннис — без изменений. */
+export function marketAllowed(sport: SportKey, kind: BetKind, line?: number): boolean {
+  if (sport === 'football') {
+    return kind === 'BTTS' || (kind === 'TB' && (line ?? 0) === 2.5)
+  }
+  if (sport === 'basketball') {
+    return kind === 'TB' || kind === 'TM'
+  }
+  return true
+}
+
+/** Отклонённые матчи дня (LLM честно пропустил или рынок оказался не
+ *  профильным): запоминаем, чтобы не анализировать тот же матч повторно
+ *  на каждом тике генерации. Ключ «день|хозяева|гости», состояние на
+ *  globalThis — переживает HMR, живёт до перезапуска процесса. */
+const globalForRejected = globalThis as unknown as {
+  __realBetsRejectedPairs?: Map<string, Set<string>>
+}
+function rejectedPairs(): Map<string, Set<string>> {
+  if (!globalForRejected.__realBetsRejectedPairs) {
+    globalForRejected.__realBetsRejectedPairs = new Map()
+  }
+  return globalForRejected.__realBetsRejectedPairs
+}
+function rejectPair(dateKey: string, home: string, away: string): void {
+  const set = rejectedPairs().get(dateKey) ?? new Set<string>()
+  set.add(`${home}|${away}`)
+  rejectedPairs().set(dateKey, set)
+}
+function rejectedFor(dateKey: string): Set<string> {
+  return rejectedPairs().get(dateKey) ?? new Set<string>()
 }
 
 /** Сборка плана из LLM-подсказки с санитайзом; при сбое — эвристика */
@@ -1256,6 +1376,9 @@ async function generateRealBets(day: GenDay = 'today'): Promise<number> {
     select: { homeTeam: true, awayTeam: true, status: true },
   })
   const used = new Set(existing.map((b) => `${b.homeTeam}|${b.awayTeam}`))
+  // Ранее отклонённые матчи (skip/непрофильный рынок) тоже считаются
+  // покрытыми: повторный анализ того же матча ничего не изменит
+  for (const key of rejectedFor(data.date)) used.add(key)
   const pendingReal = existing.filter((b) => b.status === 'pending').length
 
   const selected = await applyStarPolicy(
@@ -1274,10 +1397,34 @@ async function generateRealBets(day: GenDay = 'today'): Promise<number> {
   if (tipsters.length === 0) return 0
 
   let created = 0
+  let skipped = 0
   for (let i = 0; i < selected.length; i++) {
     const sm = selected[i]
+    const tip = tips.get(i + 1)
+
+    // Честный пропуск LLM (футбол/баскетбол, стратегия 21.11): ни один
+    // профильный рынок не выглядит надёжным — прогноза на матч не будет.
+    // Запоминаем отклонение, чтобы не анализировать матч повторно.
+    // Хоккей и теннис skip не разрешён — там прогноз обязателен
+    const canSkip = sm.sport === 'football' || sm.sport === 'basketball'
+    if (canSkip && tip?.skip) {
+      rejectPair(data.date, sm.m.home, sm.m.away)
+      skipped++
+      continue
+    }
+
     const rand = mulberry32(hashStr(`${data.date}|${sm.m.home}|${sm.m.away}`))
-    const plan = buildPlan(sm.sport, sm.m, tips.get(i + 1), rand)
+    const plan = buildPlan(sm.sport, sm.m, tip, rand)
+
+    // ПРОФИЛЬНЫЙ ФИЛЬТР (стратегия 21.11): футбол — только ОЗ и ТБ 2.5,
+    // баскетбол — только тоталы. Непрофильный рынок (LLM ослушался или
+    // эвристика) → матч честно пропускаем, а не подменяем рынок наугад
+    const detectedPlan = detectKind(sm.sport, `${plan.market} ${plan.selection}`)
+    if (!detectedPlan || !marketAllowed(sm.sport, detectedPlan.kind, detectedPlan.line)) {
+      rejectPair(data.date, sm.m.home, sm.m.away)
+      skipped++
+      continue
+    }
 
     // Профильный аналитик вида спорта (fallback — любой)
     const specialists = tipsters.filter((t) => t.sport === sm.sport)
@@ -1333,6 +1480,16 @@ async function generateRealBets(day: GenDay = 'today'): Promise<number> {
     // Честность: сегодняшние демо-прогнозы убираем — лента строится на реальных матчах
     await purgeDemoPendingToday()
     await promoteBestRealBet()
+  }
+
+  // Журнал для владельца: сколько матчей отсеял профильный фильтр —
+  // «меньше прогнозов, но только наша фишка» должно быть видимым
+  if (skipped > 0) {
+    logInfoBg(
+      'real-bets',
+      `Профильный фильтр (${data.date}): создано ${created}, отсеяно ${skipped} — футбол только ОЗ/ТБ 2.5, баскетбол только тоталы`,
+      { day, dateStr: data.date, created, skipped },
+    )
   }
   return created
 }

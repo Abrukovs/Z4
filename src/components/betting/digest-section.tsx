@@ -472,7 +472,7 @@ export function DigestSection() {
       <SectionHeader
         eyebrow="Уведомления"
         title="Telegram-рассылка: утром — итог и полный разбор"
-        subtext="Одно сообщение в сутки — как вы просили, чат не перегружаем. Каждое утро: сводка вчерашнего дня «сколько зашло / мимо / возвратов», полный разбор зашедших главных ставок — «Ставка дня» со счётом и аргументацией, зашедшие исходы «Экспресса дня», успешные прогнозы всех экспертов с именами и обоснованием, а в конце — краткий список мимо и возвратов, чтобы картина дня была честной и полной"
+        subtext="Одно сообщение в сутки — как вы просили, чат не перегружаем. Каждое утро: сводка вчерашнего дня «сколько зашло / мимо / возвратов», полный разбор зашедших главных ставок — «Ставка дня» со счётом и аргументацией, успешные прогнозы всех экспертов с именами и обоснованием, а в конце — краткий список мимо и возвратов, чтобы картина дня была честной и полной"
         titleId="digest-title"
       />
 
@@ -507,10 +507,9 @@ export function DigestSection() {
                 <p className="text-xs leading-relaxed text-zinc-500">
                   Одно сообщение за вчерашний день: сначала сводка «сколько зашло · мимо ·
                   возвратов», затем полный разбор зашедших — «Ставка дня» со счётом и всей
-                  аргументацией, зашедшие исходы «Экспресса дня» с разбором «почему» у каждой
-                  ноги, успешные прогнозы всех экспертов — с именем аналитика и обоснованием.
-                  В конце — краткий список не зашедших и возвратов. Если текст длиннее лимита
-                  Telegram — придёт несколькими частями.
+                  аргументацией, успешные прогнозы всех экспертов — с именем аналитика и
+                  обоснованием. В конце — краткий список не зашедших и возвратов. Если текст
+                  длиннее лимита Telegram — придёт несколькими частями.
                 </p>
 
                 <div className="grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
@@ -624,10 +623,6 @@ export function DigestSection() {
                         <li className="flex items-center gap-2">
                           <Trophy className="size-3.5 shrink-0 text-emerald-600" aria-hidden />
                           «Ставка дня» — если зашла: счёт и разбор
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <Layers className="size-3.5 shrink-0 text-teal-600" aria-hidden />
-                          Зашедшие исходы «Экспресса дня»
                         </li>
                         <li className="flex items-center gap-2">
                           <Star className="size-3.5 shrink-0 text-amber-600" aria-hidden />
@@ -753,10 +748,6 @@ export function DigestSection() {
                     <li className="flex items-center gap-2">
                       <Trophy className="size-3.5 shrink-0 text-emerald-600" aria-hidden />
                       «Ставка дня» — если зашла: счёт и разбор
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Layers className="size-3.5 shrink-0 text-teal-600" aria-hidden />
-                      Зашедшие исходы «Экспресса дня»
                     </li>
                     <li className="flex items-center gap-2">
                       <Star className="size-3.5 shrink-0 text-amber-600" aria-hidden />

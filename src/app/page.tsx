@@ -12,7 +12,6 @@ import { RealMatchesSection } from '@/components/betting/real-matches-section'
 import { LiveTicker } from '@/components/betting/live-ticker'
 import { SectionHeader } from '@/components/betting/section-header'
 import { TodayList } from '@/components/betting/today-list'
-import { ExpressCard } from '@/components/betting/express-card'
 import { HistoryView } from '@/components/betting/history-view'
 import { StatsView, DEFAULT_STATS_FILTERS } from '@/components/betting/stats-view'
 import { TipstersSection } from '@/components/betting/tipsters-section'
@@ -28,8 +27,6 @@ import type {
   BetDto,
   BetsResponse,
   BetOfDayResponse,
-  ExpressDayStat,
-  ExpressResponse,
   StatsFilterState,
   StatsResponse,
   TipsterStatsDto,
@@ -96,10 +93,6 @@ export default function Page() {
   const [todayLoading, setTodayLoading] = useState(true)
   const [todayError, setTodayError] = useState<string | null>(null)
   const [realMode, setRealMode] = useState(false)
-
-  const [express, setExpress] = useState<ExpressResponse['express']>(null)
-  const [expressHistory, setExpressHistory] = useState<ExpressDayStat[]>([])
-  const [expressLoading, setExpressLoading] = useState(true)
 
   const [tipsters, setTipsters] = useState<TipsterStatsDto[]>([])
   const [tipstersLoading, setTipstersLoading] = useState(true)
@@ -177,18 +170,8 @@ export default function Page() {
       .catch((e: Error) => setTipstersError(e.message))
       .finally(() => setTipstersLoading(false))
 
-    // Экспресс дня пересобирается на лету + прошедшие дни с исходами ног —
-    // ошибки не прерываем (карточка опциональна)
-    void fetchJson<ExpressResponse>('/api/express')
-      .then((data) => {
-        setExpress(data.express)
-        setExpressHistory(data.history ?? [])
-      })
-      .catch(() => {
-        setExpress(null)
-        setExpressHistory([])
-      })
-      .finally(() => setExpressLoading(false))
+    // «Экспресс дня» на паузе с 21.11 (решение владельца): карточку с главной
+    // убрали, история формата осталась в разделе «Статистика» → «Итоги форматов».
 
     // Разборы: генерируются на лету из real-прогнозов — ошибки не критичны
     void fetchJson<ArticlesResponse>('/api/articles')
@@ -388,7 +371,7 @@ export default function Page() {
             <SectionHeader
               eyebrow="Лента"
               title="Прогнозы и результаты"
-              subtext="Все прогнозы — на реальные матчи из живого расписания; коэффициенты примерные, итоги считаются по настоящим счётам"
+              subtext="Все прогнозы — на реальные матчи из живого расписания. Профиль сайта: футбол — «обе забьют» и тотал больше 2.5, баскетбол — только тоталы; коэффициенты примерные, итоги считаются по настоящим счётам"
             />
             <Tabs value={tab} onValueChange={setTab} className="gap-6">
               <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-xl border border-zinc-200 bg-white/70 p-1.5 sm:w-fit">
@@ -417,13 +400,11 @@ export default function Page() {
 
               <TabsContent value="today">
                 <div className="animate-fade-up-sm">
-                  {!expressLoading && (express || expressHistory.length > 0) ? (
-                    <div className="mb-4">
-                      <ExpressCard express={express} history={expressHistory} />
-                      {/* Компактная подсветка топ-эксперта — под «Экспрессом дня» */}
-                      <TopExpertPick tipsters={tipsters} loading={tipstersLoading} variant="express" />
-                    </div>
-                  ) : null}
+                  {/* «Экспресс дня» на паузе с 21.11 — карточку убрали; вместо неё
+                      компактная подсветка топ-эксперта над лентой прогнозов */}
+                  <div className="mb-4">
+                    <TopExpertPick tipsters={tipsters} loading={tipstersLoading} variant="express" />
+                  </div>
                   <TodayList
                     bets={todayBets}
                     loading={todayLoading}

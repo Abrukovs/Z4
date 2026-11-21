@@ -351,6 +351,10 @@ function ExpressLegsCard({ report }: { report: EfficiencyReport }) {
           {report.expressDays} {plural(report.expressDays, ['составе', 'составах', 'составах'])} ·
           полный итог формата — в блоке «Экспресс дня» выше
         </p>
+        <p className="text-[11px] leading-snug text-zinc-400">
+          Формат «Экспресс дня» приостановлен с 21.11.2026 — карточка считается по истории до
+          этой даты, новые составы не собираются
+        </p>
       </CardHeader>
       <CardContent className="flex flex-col gap-2 pt-2">
         {report.expressBySport.map(({ sport, row }) => {

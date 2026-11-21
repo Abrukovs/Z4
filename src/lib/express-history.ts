@@ -9,6 +9,18 @@ export type BetWithTipster = Bet & { tipster: Tipster | null }
 /** Ставка на комбинацию «Экспресс дня» (юниты) */
 export const EXPRESS_STAKE = 10
 
+/** Пауза формата «Экспресс дня» (решение владельца 21.11: «ЭД останавливаем
+ *  и кладём на чердак, к призракам»). Дни с датой ≥ этой НЕ собираются,
+ *  не замораживаются и не считаются ни в живой карточке, ни в ретроспективе,
+ *  ни в дайджесте. История ДО этой даты сохраняется полностью — она видна
+ *  в «Статистике» → «Итоги форматов» и в анализе «Что нам удаётся лучше». */
+export const EXPRESS_PAUSED_SINCE = '2026-11-21'
+
+/** Активен ли формат «Экспресс дня» для дня (YYYY-MM-DD)? */
+export function expressDayActive(dateKey: string): boolean {
+  return dateKey < EXPRESS_PAUSED_SINCE
+}
+
 export interface ExpressDay {
   /** День матчей, YYYY-MM-DD */
   date: string
@@ -85,6 +97,9 @@ export function computeExpressDays(
   const totals: ExpressDaysTotals = { won: 0, lost: 0, void: 0, pending: 0, profit: 0 }
 
   for (const [key, dayBets] of dayEntries) {
+    // Пауза формата (21.11): дни от этой даты не считаются вовсе —
+    // ни по заморозке, ни по формуле
+    if (!expressDayActive(key)) continue
     // Замороженный состав: ноги дня в порядке фиксации. Ид ноги обязаны
     // принадлежать этому же дню (страховка от битых записей);
     // меньше двух разрешённых — считаем день по формуле.
@@ -196,6 +211,7 @@ export async function backfillFrozenExpressDays(): Promise<void> {
     for (const b of bets) {
       const key = mskDayKey(b.matchDate)
       if (key >= todayKey) continue // прошедшие дни только
+      if (!expressDayActive(key)) continue // пауза формата (21.11): новых заморозок не создаём
       const list = byDay.get(key)
       if (list) list.push(b)
       else byDay.set(key, [b])

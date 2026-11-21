@@ -1,7 +1,7 @@
 import { db } from '@/lib/db'
 import { logErrorBg } from '@/lib/error-log'
 import { betOutcome, scoreOf } from '@/lib/format'
-import { EXPRESS_STAKE, parseFrozenLegIds } from '@/lib/express-history'
+import { EXPRESS_STAKE, expressDayActive, parseFrozenLegIds } from '@/lib/express-history'
 import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -302,7 +302,10 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   const frozenIds = frozenRow ? parseFrozenLegIds(frozenRow.legIds) : null
 
   const betOfDay = dayBets.filter((b) => b.isBetOfDay).map(toPick)
-  const express = buildExpressOfDay(dayBets, frozenIds)
+  // Пауза «Экспресса дня» (21.11): дни от EXPRESS_PAUSED_SINCE в разборе
+  // не содержат блок экспресса — формат «на чердаке», история до даты паузы
+  // продолжала разбираться, пока её дни не закончились
+  const express = expressDayActive(dateKey) ? buildExpressOfDay(dayBets, frozenIds) : null
   // Дедупликация: прогноз «звезды», ставший «Ставкой дня», уже показан в
   // блоке BOD — не дублируем его в секции топ-эксперта.
   const bodIds = new Set(betOfDay.map((p) => p.id))
@@ -780,7 +783,7 @@ export async function sendWelcomeOnce(
   const html = [
     '✅ <b>Бот «Ставка Дня» подключён</b>',
     '',
-    `Каждое утро в ${sendHour}:00 МСК — одно сообщение за вчерашний день: итог (сколько зашло/мимо/возвратов), детальный разбор зашедших — «Ставка дня», «Экспресс дня» и успешные прогнозы всех экспертов с обоснованием, краткий список не зашедших.`,
+    `Каждое утро в ${sendHour}:00 МСК — одно сообщение за вчерашний день: итог (сколько зашло/мимо/возвратов), детальный разбор зашедших — «Ставка дня» и успешные прогнозы всех экспертов с обоснованием, краткий список не зашедших.`,
     '',
     '— «Ставка Дня» · 18+',
   ].join('\n')
