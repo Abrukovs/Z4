@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-11-25T13:31:59.332Z",
+ "updatedAt": "2026-11-25T13:56:22.792Z",
  "bets": [
   {
    "id": "cmww5xe58002akuwfaret16m8",
@@ -358,13 +358,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.37,
+   "marketSource": "championat.com",
+   "marketNote": "Наш кэф 1.85 выше линии рынка (1.37 по данным championat.com) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-25T13:55:11.111Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-24T08:52:46.031Z",
-   "updatedAt": "2026-11-25T13:31:41.485Z"
+   "updatedAt": "2026-11-25T13:55:11.112Z"
   },
   {
    "id": "cmwugih58002apgwzhtnm0ba8",
@@ -384,13 +384,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.29,
+   "marketSource": "www.google.com",
+   "marketNote": "Наш кэф 1.79 выше линии рынка (1.29 по данным www.google.com) — есть запас ценности.",
+   "marketCheckedAt": "2026-11-25T13:55:06.781Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-24T08:52:46.029Z",
-   "updatedAt": "2026-11-25T13:31:41.483Z"
+   "updatedAt": "2026-11-25T13:55:06.783Z"
   },
   {
    "id": "cmwugih5h002kpgwzqsfjvybz",
@@ -439,10 +439,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-11-25T13:50:35.446Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-24T08:52:46.036Z",
-   "updatedAt": "2026-11-25T13:31:41.491Z"
+   "updatedAt": "2026-11-25T13:50:35.447Z"
   },
   {
    "id": "cmwugih570028pgwzxtwko3p6",
@@ -465,10 +465,10 @@
    "marketOdds": null,
    "marketSource": null,
    "marketNote": null,
-   "marketCheckedAt": null,
+   "marketCheckedAt": "2026-11-25T13:50:32.507Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-24T08:52:46.027Z",
-   "updatedAt": "2026-11-25T13:31:41.494Z"
+   "updatedAt": "2026-11-25T13:50:32.508Z"
   },
   {
    "id": "cmwugih550026pgwz3srzebaj",
@@ -488,13 +488,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.95,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 1.62 ниже линии рынка (1.95 по данным bookmaker-ratings.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-25T13:50:08.233Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-11-24T08:52:46.025Z",
-   "updatedAt": "2026-11-25T13:31:41.493Z"
+   "updatedAt": "2026-11-25T13:50:08.235Z"
   },
   {
    "id": "cmwugih5k002opgwzs0fxg9j0",
@@ -514,13 +514,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.91,
+   "marketSource": "penniskapper.3nx.ru",
+   "marketNote": "Наш кэф 1.82 ниже линии рынка (1.91 по данным penniskapper.3nx.ru) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-11-25T13:50:02.945Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-24T08:52:46.041Z",
-   "updatedAt": "2026-11-25T13:31:41.494Z"
+   "updatedAt": "2026-11-25T13:50:02.946Z"
   },
   {
    "id": "cmwugih5j002mpgwzsh1ve0zm",
@@ -540,13 +540,13 @@
    "isRealMatch": true,
    "isBetOfDay": true,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.85,
+   "marketSource": "stavka.tv",
+   "marketNote": "Наш кэф 1.83 практически совпадает с линией рынка (1.85 по данным stavka.tv).",
+   "marketCheckedAt": "2026-11-25T13:43:02.097Z",
    "tipsterName": "Дмитрий Орлов",
    "createdAt": "2026-11-24T08:52:46.039Z",
-   "updatedAt": "2026-11-25T13:31:58.671Z"
+   "updatedAt": "2026-11-25T13:43:02.099Z"
   },
   {
    "id": "cmwugih5m002qpgwz1uls80ob",
@@ -821,8 +821,8 @@
    "stake": 5,
    "confidence": 70,
    "analysis": "Нильс Макдональд, хоть и немецкий теннисист, имеет более высокий рейтинг и более стабильную игру на данном этапе. Лука Стахели также сильный игрок, но в условиях Челленджера Макдональд выглядит фаворитом.",
-   "status": "void",
-   "resultNote": "Матч не стартовал — возврат",
+   "status": "lost",
+   "resultNote": "Реальный счёт 3-6 6-3 4-6 (1:2 по сетам) — прогноз не сыграл · счёт по данным веб-поиска (stavka.tv)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": "{\"thesis\":\"Макдональд фаворит за счет стабильности и более высокого уровня игры на харде.\",\"factors\":[{\"title\":\"Рейтинг и опыт\",\"detail\":\"Макдональд в топ-100 ATP, стабильно играет на высоком уровне, в то время как Стахели — игрок челленджерского тура с меньшим опытом.\",\"side\":\"pro\"},{\"title\":\"Стиль игры\",\"detail\":\"Агрессивный стиль Макдональда с мощной подачей и ударом с форлайна лучше подходит для быстрых хардов, где он доминирует.\",\"side\":\"pro\"},{\"title\":\"Форма\",\"detail\":\"Нильс показывает стабильные результаты на протяжении сезона, в то время как результаты Стахели более прерывисты.\",\"side\":\"pro\"},{\"title\":\"Возможный сюрприз\",\"detail\":\"Стахели может использовать неожиданные подачи и сломать ритм Макдональда, особенно если тот начнет ошибаться на приеме.\",\"side\":\"con\"}],\"scenario\":\"Макдональд уверенно берет подачу, не дает Стахели войти в игру и сохраняет концентрацию на протяжении всего матча.\",\"risks\":\"Ставка проиграет, если Стахели сумеет навязать свой ритм с первых геймов и Макдональд начнет допускать много невынужденных ошибок.\",\"alternative\":\"Противоположный исход — это чистая лотерея, а не стратегический выбор. Стахели может выиграть, но это будет скорее исключением, чем правилом.\",\"stakeLogic\":\"5 юнитов — это умеренно-агрессивная ставка, оправданная высоким коэффициентом на фаворита и его явным преимуществом в классе.\"}",
@@ -832,7 +832,7 @@
    "marketCheckedAt": "2026-11-23T14:03:12.449Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-11-23T12:39:24.923Z",
-   "updatedAt": "2026-11-25T13:31:41.507Z"
+   "updatedAt": "2026-11-25T13:50:31.816Z"
   },
   {
    "id": "cmwt963g8002cr4wnb5nfxf2y",
@@ -925,8 +925,8 @@
    "stake": 4,
    "confidence": 65,
    "analysis": "ЦСК ВВС играет на домашнем льду, что всегда дает преимущество. Динамо-Алтай — середняк таблицы, и у хозяев есть все шансы взять очки в этой встрече.",
-   "status": "void",
-   "resultNote": "Матч не найден ни в расписании, ни в веб-поиске — возврат",
+   "status": "won",
+   "resultNote": "Реальный счёт 3:2 — прогноз сыграл · счёт по данным веб-поиска (sport.rambler.ru)",
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
@@ -936,7 +936,7 @@
    "marketCheckedAt": "2026-11-23T13:07:54.045Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-11-23T12:38:58.592Z",
-   "updatedAt": "2026-11-25T13:31:59.284Z"
+   "updatedAt": "2026-11-25T13:50:32.879Z"
   },
   {
    "id": "cmwrqe4jg002cs8w5gg46cth4",

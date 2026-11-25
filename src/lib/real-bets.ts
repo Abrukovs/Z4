@@ -16,7 +16,7 @@ import {
   resetZai,
 } from './real-matches'
 import { recomputeTipsterCounters } from './tipster-counters'
-import { isBodEligible, TENNIS_LOW_RE, TENNIS_LOW_PENALTY } from './bod-rules'
+import { isBodEligible, bodRankScore, TENNIS_LOW_RE, TENNIS_LOW_PENALTY } from './bod-rules'
 import { hasForeignGlitch } from './llm'
 import { parseStarLogic } from './star-logic'
 import { mskStartOfDay } from '@/lib/format'
@@ -1533,7 +1533,11 @@ async function promoteBestRealBet(): Promise<void> {
           ? todayCands
           : candidates
   pool = [...pool]
-  pool.sort((a, b) => b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime())
+  // Рейтинг Task 64: уверенность + поправки по фактической доходности
+  // истории (чистая уверенность калибрована плохо — см. bod-rules.ts)
+  pool.sort(
+    (a, b) => bodRankScore(b) - bodRankScore(a) || a.matchDate.getTime() - b.matchDate.getTime(),
+  )
   const best = pool[0]
 
   // Снимаем флаг только с АКТИВНЫХ ставок дня: рассчитанные (исторические)
@@ -1599,7 +1603,9 @@ export async function backfillBetOfDayFlags(): Promise<void> {
     for (const dayBets of byDay.values()) {
       if (dayBets.some((b) => b.isBetOfDay)) continue // флаг дня уже есть
       const sorted = [...dayBets].sort(
-        (a, b) => b.confidence - a.confidence || a.matchDate.getTime() - b.matchDate.getTime(),
+        (a, b) =>
+          bodRankScore(b) - bodRankScore(a) ||
+          a.matchDate.getTime() - b.matchDate.getTime(),
       )
       // Правило кэфа ≥ 1.50 действует и на ретро-дни: «ставкой дня» помечаем
       // лучший ПОДХОДЯЩИЙ прогноз (фолбэк — просто лучший, чтобы день не терял флаг)
@@ -1618,13 +1624,18 @@ export async function backfillBetOfDayFlags(): Promise<void> {
 
 /** Матчи вне расписания источника (например, ATP Challenger): расписание их
  *  не покрывает — раньше такие ставки слепо уходили в возврат через 6 часов.
- *  Теперь: > 6ч — пробуем найти счёт веб-поиском; > 24ч без результата — возврат. */
+ *  Теперь: > 6ч — пробуем найти счёт веб-поиском; > 48ч без результата —
+ *  «мягкий» возврат (ретро-расчёт доискивает счёт ещё 7 дней). Дедлайн
+ *  поднят с 24ч: поисковик индексирует малые лиги с опозданием — счёт
+ *  ЦСК ВВС 3:2 за 23.11 существовал, но появился в индексе ПОЗЖЕ суток
+ *  (инцидент 25.11, жалоба владельца «рассчитывайте при первой возможности»). */
 const WEB_SETTLE_MIN_AGE_MS = 6 * 60 * 60 * 1000
-const WEB_SETTLE_VOID_AFTER_MS = 24 * 60 * 60 * 1000
-/** Ретрай поиска по конкретной ставке — не чаще чем раз в 45 минут */
-const WEB_SETTLE_RETRY_MS = 45 * 60 * 1000
-/** Максимум web-расчётов за один тик обслуживания (вежливость к поиску) */
-const WEB_SETTLE_BUDGET = 3
+const WEB_SETTLE_VOID_AFTER_MS = 48 * 60 * 60 * 1000
+/** Ретрай поиска по конкретной ставке — не чаще чем раз в 30 минут */
+const WEB_SETTLE_RETRY_MS = 30 * 60 * 1000
+/** Максимум web-расчётов за один тик обслуживания (вежливость к поиску);
+ *  каждый расчёт пробует до 4 формулировок запроса с ранним выходом */
+const WEB_SETTLE_BUDGET = 6
 
 const webSettleLastAttempt = new Map<string, number>()
 
@@ -1799,6 +1810,172 @@ function looksLikeTime(
  *  (по стемам) — защита от чужих счётов на странице выдачи.
  *  Экспортирована для одноразовых расчётных сценариев (инцидент 14.11:
  *  page_reader источника в rate-limit, аутентичный расчёт завис). */
+/** Строка выдачи web_search (поля, что реально читаем) */
+interface WebSearchItem {
+  name: string
+  snippet: string
+  host_name: string
+}
+
+/** Один web_search-вызов: ошибки (пустая выдача 422 «No search results»,
+ *  429, таймаут) НЕ бросаем наружу — возвращаем как outcome, вызывающий
+ *  код решает, пробовать ли следующую формулировку */
+async function webSearchOnce(
+  zai: ZAI,
+  query: string,
+): Promise<{ results: WebSearchItem[]; error?: string }> {
+  try {
+    const results = await withTimeout(
+      zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
+        WebSearchItem[]
+      >,
+      15_000,
+    )
+    return { results: Array.isArray(results) ? results : [] }
+  } catch (e) {
+    return { results: [], error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+/* ---- Звуковые скелеты имён: латинская выдача ≡ кириллическая карточка ---- */
+
+/** Латиница → кириллические фонетические эквиваленты (c→к, w→в, z→ц) */
+const LATIN_PHONETIC: Record<string, string> = {
+  a: 'а', b: 'б', c: 'к', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'х', i: 'и',
+  j: 'дж', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', q: 'к', r: 'р',
+  s: 'с', t: 'т', u: 'у', v: 'в', w: 'в', x: 'кс', y: 'й', z: 'ц',
+}
+/** Диграфы обрабатываем раньше одиночных букв */
+const LATIN_DIGRAPHS: Array<[string, string]> = [
+  ['ch', 'ч'], ['sh', 'ш'], ['ts', 'ц'], ['th', 'т'], ['ph', 'ф'], ['kh', 'х'], ['ck', 'к'],
+]
+/** Гласные и мягкие знаки не входят в скелет */
+const SKELETON_DROP = /[аеёиоуыэюяйьъ]/g
+
+/** Звуковой скелет слова: латиница транслитерируется фонетически, гласные
+ *  отбрасываются — «McDonald» и «Макдональд» дают один скелет «мкднлд»,
+ *  «Staeheli» и «Стахели» — «стхл». Счёт тенниса в выдаче часто на
+ *  латинице («Niels McDonald vs Luca Staeheli… 6-3 6-4») — без скелетов
+ *  такие страницы отсекал кириллический стем-гейт (инцидент 25.11). */
+function soundSkeleton(word: string): string {
+  const w = normalizeRu(word.toLowerCase())
+  let ru = ''
+  let i = 0
+  while (i < w.length) {
+    const two = w.slice(i, i + 2)
+    const digraph = LATIN_DIGRAPHS.find(([t]) => t === two)
+    if (digraph) {
+      ru += digraph[1]
+      i += 2
+      continue
+    }
+    ru += LATIN_PHONETIC[w[i]] ?? w[i]
+    i++
+  }
+  return ru.replace(SKELETON_DROP, '').replace(/[^а-я]/g, '')
+}
+
+/** Скелет «фамилии» карточки — самого длинного токена имени; null, если
+ *  скелет слишком короток (сверка неприменима) */
+function nameSkeleton(fullName: string): string | null {
+  const words = fullName.replace(/\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean)
+  const longest = words.sort((a, b) => b.length - a.length)[0] ?? ''
+  const s = soundSkeleton(longest)
+  return s.length >= 3 ? s : null
+}
+
+/** Скелеты «близки»: точное совпадение или одна правка (замена согласной —
+ *  z в испанских фамилиях звучит как с: «Alcaraz»→«лкрц» против
+ *  «Алькарас»→«лкрс»; вставка/удаление). Только для скелетов ≥4 символов. */
+function skeletonClose(a: string, b: string): boolean {
+  if (a === b) return true
+  if (a.length < 4 || b.length < 4) return false
+  if (Math.abs(a.length - b.length) > 1) return false
+  if (a.length === b.length) {
+    let diff = 0
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i] && ++diff > 1) return false
+    }
+    return true
+  }
+  const [short, long] = a.length < b.length ? [a, b] : [b, a]
+  let i = 0
+  let j = 0
+  let skipped = false
+  while (i < short.length && j < long.length) {
+    if (short[i] === long[j]) {
+      i++
+      j++
+    } else {
+      if (skipped) return false
+      skipped = true
+      j++
+    }
+  }
+  return true
+}
+
+/** Оба имени карточки есть в тексте по скелетам токенов? (гейт-фолбэк
+ *  для латинской выдачи, когда кириллических стемов в тексте нет) */
+function textHasBothNameSkeletons(text: string, home: string, away: string): boolean {
+  const h = nameSkeleton(home)
+  const a = nameSkeleton(away)
+  if (!h || !a) return false
+  const tokens = text.split(/[^a-zа-яё]+/).filter((w) => w.length >= 3)
+  const skeletons = tokens.map(soundSkeleton)
+  return skeletons.some((s) => skeletonClose(s, h)) && skeletons.some((s) => skeletonClose(s, a))
+}
+
+const LEAGUE_HINT_STOP = new Set([
+  'olimpbet', 'fonbet', 'чемпионат', 'чемпионата', 'чемпионату', 'регулярный',
+  'регулярного', 'женщины', 'мужчины', 'atp', 'wta', 'itf', 'nitto',
+])
+
+/** Короткая лиговая подпись для запроса: скобки и титульный мусор в
+ *  сторону, остаются опорные токены — «Olimpbet ВХЛ. Регулярный чемпионат»
+ *  → «вхл», «ATP Challenger: Keio Challenger (Йокогама)» → «challenger keio» */
+function leagueHint(league: string): string {
+  const tokens = league
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[.:·]/g, ' ')
+    .split(/\s+/)
+    .map((w) => normalizeRu(w.toLowerCase()))
+    .filter((w) => w.length >= 2 && !LEAGUE_HINT_STOP.has(w))
+  return [...new Set(tokens)].slice(0, 3).join(' ')
+}
+
+/** Формулировки запроса для доиска счёта — по очереди до первого счёта.
+ *  Одна формулировка не покрывает все случаи (инцидент 25.11 «ЦСК ВВС»:
+ *  счёт 3:2 существовал в индексе, но единственный вариант запроса его не
+ *  находил): дата в запросе иногда опустошает выдачу (422), малые лиги
+ *  ищутся с лигой в запросе, отложенные матчи — без даты вовсе. */
+function buildScoreQueries(bet: {
+  homeTeam: string
+  awayTeam: string
+  matchDate: Date
+  league?: string
+}): string[] {
+  const home = cleanNameForSearch(bet.homeTeam)
+  const away = cleanNameForSearch(bet.awayTeam)
+  const d = bet.matchDate
+  const day = String(d.getUTCDate()).padStart(2, '0')
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0')
+  // Год в запросе НЕ указываем: год «виртуального» календаря сайта в индексе
+  // поисковика не существует — из-за него выдача обнулялась. Свежесть
+  // обеспечивает recency_days, дату оставляем день.месяц для фильтра.
+  const queries = [
+    `${home} — ${away} итог матча счёт ${day}.${month}`,
+    `${home} ${away} итог матча`,
+  ]
+  const hint = leagueHint(bet.league ?? '')
+  if (hint) {
+    queries.push(`${home} ${away} ${hint} счёт`, `${home} ${away} ${hint} результат`)
+  }
+  return [...new Set(queries)]
+}
+
+/** Доиск счёта матча веб-поиском: несколько формулировок запроса, счёт
+ *  берём из первой выдачи, где он распознался. */
 export async function searchScoreViaWeb(bet: {
   homeTeam: string
   awayTeam: string
@@ -1806,151 +1983,172 @@ export async function searchScoreViaWeb(bet: {
   matchDate: Date
   market: string
   selection: string
+  league?: string
 }): Promise<WebScoreHit | null> {
-  const d = bet.matchDate
-  const day = String(d.getUTCDate()).padStart(2, '0')
-  const month = String(d.getUTCMonth() + 1).padStart(2, '0')
-  // Год в запросе НЕ указываем: год «виртуального» календаря сайта в индексе
-  // поисковика не существует — из-за него выдача обнулялась. Свежесть
-  // обеспечивает recency_days, дату оставляем день.месяц для фильтра.
-  const query = `${cleanNameForSearch(bet.homeTeam)} — ${cleanNameForSearch(bet.awayTeam)} итог матча счёт ${day}.${month}`
   try {
     let zai = await getZai()
-    let results: Array<{ name: string; snippet: string; host_name: string }> | null = null
-    try {
-      results = (await withTimeout(
-        zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
-          Array<{ name: string; snippet: string; host_name: string }>
-        >,
-        15_000,
-      )) ?? []
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
+    for (const query of buildScoreQueries(bet)) {
+      let outcome = await webSearchOnce(zai, query)
       // Протухший токен долгоживущего клиента (инцидент 14.11) — пересоздаём
-      // SDK и повторяем поиск один раз свежим экземпляром
-      if (!isStaleTokenError(msg)) throw err
-      zai = await resetZai()
-      results =
-        (await withTimeout(
-          zai.functions.invoke('web_search', { query, num: 6, recency_days: 10 }) as Promise<
-            Array<{ name: string; snippet: string; host_name: string }>
-          >,
-          15_000,
-        )) ?? []
-    }
-    if (!Array.isArray(results) || results.length === 0) return null
-
-    const homeStem = nameStem(bet.homeTeam)
-    const awayStem = nameStem(bet.awayTeam)
-    const isTennis = bet.sport === 'tennis'
-    // Тотал ГЕЙМОВ требует полной последовательности сетов — «0:2» по сетам
-    // не подходит. Тоталы/форы ПО СЕТАМ (Task 61) считаются и по «2:1»:
-    // число сетов известно и из такого счёта.
-    const needsGames = isTennis && /геймов/i.test(`${bet.market} ${bet.selection}`)
-    const matchYear = bet.matchDate.getUTCFullYear()
-
-    for (const r of results) {
-      // Стемы с нормализацией е/э/ё — «Тэйлор» в расписании = «Тейлор» в выдаче
-      const text = normalizeRu(`${r.name} ${r.snippet ?? ''}`.toLowerCase())
-      if (!text.includes(homeStem) || !text.includes(awayStem)) continue
-      const raw = `${r.name} ${r.snippet ?? ''}`
-
-      // Превью/прогноз-статьи часто содержат счёт из ИСТОРИИ личных встреч
-      // («в 2018 году Таппара разгромила Сторхамар 6:1») — с ними счёт
-      // не совпадает с сегодняшним матчем. Такие страницы пропускаем.
-      if (
-        /прогноз на матч|прогноз и ставк|head-to-head|\bh2h\b|истори\w* встреч|личны\w* встреч/i.test(
-          raw,
-        )
-      ) {
-        continue
+      // SDK и повторяем запрос свежим экземпляром
+      if (outcome.error && isStaleTokenError(outcome.error)) {
+        zai = await resetZai()
+        outcome = await webSearchOnce(zai, query)
       }
-
-      // Страница датирует материал полной датой с ЧУЖИМ годом — она
-      // рассказывает о старом матче этих же соперников, счёт не наш
-      if (hasForeignFullDate(raw, matchYear)) continue
-
-      // История личных встреч списком дат (см. looksLikeHistoryListing) —
-      // теннисные h2h-страницы проскакивают мимо ключевых слов выше
-      if (isTennis && looksLikeHistoryListing(raw, bet.matchDate)) continue
-
-      // Инцидент 15.11 («Соболенко — Свитолина», «Табило — Тиранте»):
-      // теннисные сниппеты пишут счёт в порядке имён СТРАНИЦЫ, а не нашей
-      // карточки — заголовки часто ведут победителем («Свитолина выбила
-      // Соболенко… 6-3, 3-6, 6-1»). Чьё имя в тексте первое, тому и первое
-      // число; если это наша гостья — разворачиваем счёт к карточке.
-      const homePos = text.indexOf(homeStem)
-      const awayPos = text.indexOf(awayStem)
-      const awayListedFirst =
-        isTennis && homePos !== -1 && awayPos !== -1 && awayPos < homePos
-
-      // 1) Теннис: полная последовательность сетов «4-6 6-2 6-1» (или через
-      //    двоеточия «6:3, 3:6, 6:1» — формат sports.kz); порядок — страницы
-      if (isTennis) {
-        const sets = raw.match(
-          /(\d{1,2}[-:]\d{1,2})[,\s]+(\d{1,2}[-:]\d{1,2})(?:[,\s]+(\d{1,2}[-:]\d{1,2}))?/,
-        )
-        if (sets && !contextHasForeignYear(raw, sets.index ?? 0, matchYear)) {
-          const parts = sets[0]
-            .split(/[\s,]+/)
-            .filter((p) => /^\d{1,2}[-:]\d{1,2}$/.test(p))
-            .map((p) => p.replace(':', '-'))
-          const sane = parts.every((p) => {
-            const [a, b] = p.split('-').map(Number)
-            return a <= 7 && b <= 7 && a !== b
-          })
-          if (parts.length >= 2 && sane) {
-            const oriented = awayListedFirst ? parts.map(flipSetScore) : parts
-            return { score: oriented.join(' '), source: r.host_name }
-          }
-        }
-      }
-
-      // 2) Счёт «X:Y» — для тенниса (не-тотал) это счёт ПО СЕТАМ
-      const m = raw.match(/(\d{1,3})\s*:\s*(\d{1,3})/)
-      if (m && !contextHasForeignYear(raw, m.index ?? 0, matchYear)) {
-        const a = Number(m[1])
-        const b = Number(m[2])
-        if (isTennis) {
-          if (!needsGames && a <= 2 && b <= 2 && a + b >= 1) {
-            // Порядок имён страницы: если первой указана гостья — счёт
-            // сниппета разворачиваем (инцидент 15.11, см. awayListedFirst)
-            return {
-              score: awayListedFirst ? `${b}:${a}` : `${a}:${b}`,
-              source: r.host_name,
-            }
-          }
-        } else if (
-          plausibleScore(bet.sport, a, b) &&
-          !looksLikeTime(raw, m.index ?? 0, m[0].length, a, b)
-        ) {
-          // Санити по виду спорта + фильтр «времени начала» (16:45, 17:00 МСК).
-          // Баскетбол: обе команды 40+ очков — обрывки вроде «17:0» (спурт)
-          // не итог (инцидент 24.10: «Галатасарай — Страсбур 17:0» из sofascore)
-          return { score: `${a}:${b}`, source: r.host_name }
-        }
-      }
-
-      // 3) Счёт через дефис «2-4» / «58 - 52» — формат flashscore/aiscore
-      //    (для тенниса дефис — это уже разобранные выше сеты)
-      if (!isTennis) {
-        const d = raw.match(/(^|[^\d:])(\d{1,2})\s*[-–]\s*(\d{1,3})(?=[^\d:]|$)/)
-        if (d && !contextHasForeignYear(raw, d.index + d[1].length, matchYear)) {
-          const a = Number(d[2])
-          const b = Number(d[3])
-          // Санити тот же: отсекает фрагменты дат «10-25», «25-10» и счёты
-          // не-итогового формата (кроме баскетбола, где обе команды 40+)
-          if (plausibleScore(bet.sport, a, b)) {
-            return { score: `${a}:${b}`, source: r.host_name }
-          }
-        }
-      }
+      if (outcome.results.length === 0) continue
+      const hit = parseScoreFromResults(bet, outcome.results)
+      if (hit) return hit
     }
     return null
   } catch {
     return null
   }
 }
+
+/** Разбор счёта из поисковой выдачи (исторически — тело searchScoreViaWeb):
+ *  фильтры превью/h2h/чужого года/истории личных встреч + три формата
+ *  счёта (сеты тенниса, «X:Y», «X-Y»). Гейт имён расширен скелетной
+ *  сверкой для латинской выдачи. */
+function parseScoreFromResults(
+  bet: {
+    homeTeam: string
+    awayTeam: string
+    sport: string
+    matchDate: Date
+    market: string
+    selection: string
+  },
+  results: WebSearchItem[],
+): WebScoreHit | null {
+  const homeStem = nameStem(bet.homeTeam)
+  const awayStem = nameStem(bet.awayTeam)
+  const isTennis = bet.sport === 'tennis'
+  // Тотал ГЕЙМОВ требует полной последовательности сетов — «0:2» по сетам
+  // не подходит. Тоталы/форы ПО СЕТАМ (Task 61) считаются и по «2:1»:
+  // число сетов известно и из такого счёта.
+  const needsGames = isTennis && /геймов/i.test(`${bet.market} ${bet.selection}`)
+  const matchYear = bet.matchDate.getUTCFullYear()
+
+  for (const r of results) {
+    // Стемы с нормализацией е/э/ё — «Тэйлор» в расписании = «Тейлор» в выдаче;
+    // латинская выдача (счёт тенниса часто на латинице) — скелетная сверка
+    const text = normalizeRu(`${r.name} ${r.snippet ?? ''}`.toLowerCase())
+    if (!text.includes(homeStem) || !text.includes(awayStem)) {
+      if (!textHasBothNameSkeletons(text, bet.homeTeam, bet.awayTeam)) continue
+    }
+    const raw = `${r.name} ${r.snippet ?? ''}`
+
+    // Превью/прогноз-статьи часто содержат счёт из ИСТОРИИ личных встреч
+    // («в 2018 году Таппара разгромила Сторхамар 6:1») — с ними счёт
+    // не совпадает с сегодняшним матчем. Такие страницы пропускаем.
+    if (
+      /прогноз на матч|прогноз и ставк|head-to-head|\bh2h\b|истори\w* встреч|личны\w* встреч/i.test(
+        raw,
+      )
+    ) {
+      continue
+    }
+
+    // Страница датирует материал полной датой с ЧУЖИМ годом — она
+    // рассказывает о старом матче этих же соперников, счёт не наш
+    if (hasForeignFullDate(raw, matchYear)) continue
+
+    // История личных встреч списком дат (см. looksLikeHistoryListing) —
+    // теннисные h2h-страницы проскакивают мимо ключевых слов выше
+    if (isTennis && looksLikeHistoryListing(raw, bet.matchDate)) continue
+
+    // Инцидент 15.11 («Соболенко — Свитолина», «Табило — Тиранте»):
+    // теннисные сниппеты пишут счёт в порядке имён СТРАНИЦЫ, а не нашей
+    // карточки — заголовки часто ведут победителем («Свитолина выбила
+    // Соболенко… 6-3, 3-6, 6-1»). Чьё имя в тексте первое, тому и первое
+    // число; если это наша гостья — разворачиваем счёт к карточке.
+    // Для латиницы (кириллических стемов в тексте нет) позиции имён ищем
+    // по звуковым скелетам токенов
+    let homePos = text.indexOf(homeStem)
+    let awayPos = text.indexOf(awayStem)
+    if (homePos === -1 || awayPos === -1) {
+      const h = nameSkeleton(bet.homeTeam)
+      const a = nameSkeleton(bet.awayTeam)
+      if (h && a) {
+        for (const token of text.split(/[^a-zа-яё]+/)) {
+          const s = soundSkeleton(token)
+          if (s.length >= 3 && homePos === -1 && skeletonClose(s, h)) {
+            homePos = text.indexOf(token)
+          } else if (s.length >= 3 && awayPos === -1 && skeletonClose(s, a)) {
+            awayPos = text.indexOf(token)
+          }
+          if (homePos !== -1 && awayPos !== -1) break
+        }
+      }
+    }
+    const awayListedFirst =
+      isTennis && homePos !== -1 && awayPos !== -1 && awayPos < homePos
+
+    // 1) Теннис: полная последовательность сетов «4-6 6-2 6-1» (или через
+    //    двоеточия «6:3, 3:6, 6:1» — формат sports.kz); порядок — страницы
+    if (isTennis) {
+      const sets = raw.match(
+        /(\d{1,2}[-:]\d{1,2})[,\s]+(\d{1,2}[-:]\d{1,2})(?:[,\s]+(\d{1,2}[-:]\d{1,2}))?/,
+      )
+      if (sets && !contextHasForeignYear(raw, sets.index ?? 0, matchYear)) {
+        const parts = sets[0]
+          .split(/[\s,]+/)
+          .filter((p) => /^\d{1,2}[-:]\d{1,2}$/.test(p))
+          .map((p) => p.replace(':', '-'))
+        const sane = parts.every((p) => {
+          const [a, b] = p.split('-').map(Number)
+          return a <= 7 && b <= 7 && a !== b
+        })
+        if (parts.length >= 2 && sane) {
+          const oriented = awayListedFirst ? parts.map(flipSetScore) : parts
+          return { score: oriented.join(' '), source: r.host_name }
+        }
+      }
+    }
+
+    // 2) Счёт «X:Y» — для тенниса (не-тотал) это счёт ПО СЕТАМ
+    const m = raw.match(/(\d{1,3})\s*:\s*(\d{1,3})/)
+    if (m && !contextHasForeignYear(raw, m.index ?? 0, matchYear)) {
+      const a = Number(m[1])
+      const b = Number(m[2])
+      if (isTennis) {
+        if (!needsGames && a <= 2 && b <= 2 && a + b >= 1) {
+          // Порядок имён страницы: если первой указана гостья — счёт
+          // сниппета разворачиваем (инцидент 15.11, см. awayListedFirst)
+          return {
+            score: awayListedFirst ? `${b}:${a}` : `${a}:${b}`,
+            source: r.host_name,
+          }
+        }
+      } else if (
+        plausibleScore(bet.sport, a, b) &&
+        !looksLikeTime(raw, m.index ?? 0, m[0].length, a, b)
+      ) {
+        // Санити по виду спорта + фильтр «времени начала» (16:45, 17:00 МСК).
+        // Баскетбол: обе команды 40+ очков — обрывки вроде «17:0» (спурт)
+        // не итог (инцидент 24.10: «Галатасарай — Страсбур 17:0» из sofascore)
+        return { score: `${a}:${b}`, source: r.host_name }
+      }
+    }
+
+    // 3) Счёт через дефис «2-4» / «58 - 52» — формат flashscore/aiscore
+    //    (для тенниса дефис — это уже разобранные выше сеты)
+    if (!isTennis) {
+      const d = raw.match(/(^|[^\d:])(\d{1,2})\s*[-–]\s*(\d{1,3})(?=[^\d:]|$)/)
+      if (d && !contextHasForeignYear(raw, d.index + d[1].length, matchYear)) {
+        const a = Number(d[2])
+        const b = Number(d[3])
+        // Санити тот же: отсекает фрагменты дат «10-25», «25-10» и счёты
+        // не-итогового формата (кроме баскетбола, где обе команды 40+)
+        if (plausibleScore(bet.sport, a, b)) {
+          return { score: `${a}:${b}`, source: r.host_name }
+        }
+      }
+    }
+  }
+  return null
+}
+
 
 /* ----------------------- Расчёт по реальным счётам ------------------- */
 
@@ -2072,9 +2270,11 @@ export async function resolveRealBets(): Promise<void> {
       continue
     }
     // live / upcoming (расписание отстаёт) — ждём следующего тика.
-    // Страховка: матч «не начался» спустя 6 часов после заявленного старта —
-    // вероятно, отложен без обновления статуса, возвращаем ставку
-    if (m.status === 'upcoming' && ageMs > 6 * 60 * 60 * 1000) {
+    // Страховка: матч «не начался» спустя 12 часов после заявленного старта —
+    // вероятно, отложен без обновления статуса, «мягкий» возврат — счёт
+    // доищет ретро-расчёт (Макдональд — Стахели был перенесён на день
+    // позже и всё-таки прошёл — инцидент 25.11, жалоба владельца)
+    if (m.status === 'upcoming' && ageMs > 12 * 60 * 60 * 1000) {
       await db.bet.update({
         where: { id: bet.id },
         data: { status: 'void', resultNote: 'Матч не стартовал — возврат' },
@@ -2103,10 +2303,13 @@ const SOFT_VOID_PREFIXES = [
 ] as const
 /** Окно повторного веб-поиска итога: поисковик живёт ~10 дней назад */
 const SOFT_VOID_WEB_WINDOW_MS = 7 * 24 * 60 * 60 * 1000
-/** Перерыв между веб-поисками по одному и тому же возврату (авто-режим) */
-const RETRO_WEB_RETRY_MS = 45 * 60 * 1000
-/** Бюджет веб-поиска за один запуск ретро-расчёта (вежливость к поисковику) */
-const RETRO_WEB_BUDGET = 12
+/** Перерыв между веб-поисками по одному и тому же возврату (авто-режим) —
+ *  «рассчитывайте при первой возможности» (владелец, 25.11): чаще, чем
+ *  раньше, но по-прежнему вежливо (запросы последовательные, не пачкой) */
+const RETRO_WEB_RETRY_MS = 20 * 60 * 1000
+/** Бюджет веб-поиска за один запуск ретро-расчёта (вежливость к поисковику);
+ *  каждый расчёт пробует до 4 формулировок запроса с ранним выходом */
+const RETRO_WEB_BUDGET = 20
 /** Троттл повторных запусков (кнопка + авто) — не чаще раза в 5 минут */
 const RETRO_THROTTLE_MS = 5 * 60_000
 
