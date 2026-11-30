@@ -183,9 +183,17 @@ function findTennisLeague(
   return null
 }
 
+/** Маркер овертайма после счёта: «ОТ» / «2ОТ» / «3ОТ» (НХЛ, НБА, ВХЛ, АХЛ…).
+ *  Строка из букв — парсер принимал её за имя гостей. Инцидент 30.11:
+ *  «Бостон [4:3] ОТ Ванкувер» парсился как гости «ОТ» — матч терял настоящее
+ *  имя гостя, расчёт ставки не мог сматчиться (Бостон — Ванкувер висел
+ *  pending 13 часов); в кэше нашлись ещё 8 таких строк за два дня. */
+const OT_MARKER_RE = /^(?:2|3|4|5)?\s*(?:ОТ|OT)$/i
+
 /** Гости: первая «именная» строка (с буквами) после счёта/хозяев */
 function findAwayIdx(lines: string[], from: number, limit = 10): number {
   for (let k = from; k < lines.length && k < from + limit; k++) {
+    if (OT_MARKER_RE.test(lines[k])) continue // маркер овертайма — не команда
     if (isNameLine(lines[k]) && hasLetters(lines[k])) return k
   }
   return -1
