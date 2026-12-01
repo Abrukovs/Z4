@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { mskStartOfDay } from '@/lib/format'
+import { mskDayKey, mskSportDayStart, mskStartOfDay } from '@/lib/format'
 import { ensureFreshData, maintenanceTick } from '@/lib/seed'
 import { computeExpressDays, loadFrozenExpressDays } from '@/lib/express-history'
 import { computeEfficiency } from '@/lib/efficiency'
@@ -150,20 +150,25 @@ export async function GET(req: NextRequest) {
     // первого прогноза, подходящего под фильтр, — график показывает историю
     // именно этой выборки.
     const today = startOfDay(new Date())
+    // Игровой день ставки — календарь МСК + ночная сессия НБА (старт до
+    // полудня МСК относится к карточке предыдущего вечера, конвенция
+    // с 01.12): ночные тоталы НБА ложатся в день публикации карточки.
+    const sportDay = (b: (typeof population)[number]) =>
+      mskSportDayStart(b.matchDate, b.sport, b.league)
     const settledTs = population
       .filter((b) => b.status !== 'pending')
-      .map((b) => startOfDay(b.matchDate).getTime())
+      .map((b) => sportDay(b).getTime())
     const firstTs = settledTs.length > 0 ? Math.min(...settledTs) : today.getTime()
     // страховка от бесконечного роста окна (очень давняя история)
     const windowStart = new Date(
       Math.max(firstTs, today.getTime() - 400 * 24 * 60 * 60 * 1000),
     )
-    const dayKey = (d: Date) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    // Ключи дней — по МСК (mskDayKey): локальное форматирование Date
+    // зависело от часового пояса сервера и сдвигало подписи оси на день
     const perDay = new Map<string, number>()
     for (const b of population) {
       if (b.status === 'pending') continue
-      const key = dayKey(startOfDay(b.matchDate))
+      const key = mskDayKey(sportDay(b))
       const delta =
         b.status === 'won' ? b.stake * (b.odds - 1) : b.status === 'lost' ? -b.stake : 0
       perDay.set(key, (perDay.get(key) ?? 0) + delta)
@@ -176,7 +181,7 @@ export async function GET(req: NextRequest) {
     let cumulative = 0
     for (let i = 0; i < daysCount; i++) {
       const day = new Date(windowStart.getTime() + i * 24 * 60 * 60 * 1000)
-      const key = dayKey(day)
+      const key = mskDayKey(day)
       cumulative += perDay.get(key) ?? 0
       profitSeries.push({ date: key, cumulativeProfit: round2(cumulative) })
     }

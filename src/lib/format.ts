@@ -29,6 +29,47 @@ export function mskDayKey(d = new Date()): string {
   return `${msk.getUTCFullYear()}-${String(msk.getUTCMonth() + 1).padStart(2, '0')}-${String(msk.getUTCDate()).padStart(2, '0')}`
 }
 
+/* ------------------- Игровой день ночной сессии НБА ------------------- */
+
+/**
+ * Конвенция «ночная НБА = сегодняшний день» (владелец, 01.12: «будем считать
+ * ставки на НБА сегодняшние»). Матчи НБА, стартующие до полудня МСК — это
+ * вечерние игры США (типично 01:00–06:30 МСК): они выпущены в карточке
+ * ПРЕДЫДУЩЕГО вечера и считаются её игровым днём. Календарная полночь МСК
+ * разрезала бы их на «завтра» — итоги уезжали бы в разбор через день.
+ *
+ * Действует с 2026-12-01: дни до этой даты задним числом не пересчитываем —
+ * опубликованные итоги дайджестов и заморозки «Экспресса дня» неприкосновенны
+ * (заморозка 14.11 содержит ногу «Индиана Пэйсерс» 03:00 МСК).
+ */
+const NBA_NIGHT_SINCE = '2026-12-01'
+
+/** Матч принадлежит ночной сессии НБА? (только лига НБА: дневной баскетбол
+ *  других стран — например, женская Премьер-лига России в 11:00 МСК —
+ *  остаётся в своих календарных сутках) */
+export function isNbaNightStart(date: Date, sport: string, league: string): boolean {
+  if (sport !== 'basketball' || !/НБА|NBA/i.test(league)) return false
+  const midnight = mskStartOfDay(date)
+  const sinceMidnight = date.getTime() - midnight.getTime()
+  if (sinceMidnight <= 0 || sinceMidnight >= 12 * 60 * 60 * 1000) return false
+  // Переносимый день — предыдущие сутки; конвенция проверяется по нему
+  const shiftedKey = mskDayKey(new Date(midnight.getTime() - 86400e3))
+  return shiftedKey >= NBA_NIGHT_SINCE
+}
+
+/** Полночь ИГРОВОГО дня ставки по МСК (ночная НБА → предыдущие сутки) */
+export function mskSportDayStart(date: Date, sport: string, league: string): Date {
+  const midnight = mskStartOfDay(date)
+  return isNbaNightStart(date, sport, league)
+    ? new Date(midnight.getTime() - 86400e3)
+    : midnight
+}
+
+/** Ключ игрового дня «YYYY-MM-DD» (календарь МСК + ночная сессия НБА) */
+export function mskSportDayKey(date: Date, sport: string, league: string): string {
+  return mskDayKey(mskSportDayStart(date, sport, league))
+}
+
 const MONTHS_FULL = [
   'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
   'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',

@@ -1,6 +1,6 @@
 import { db } from '@/lib/db'
 import { logErrorBg } from '@/lib/error-log'
-import { betOutcome, scoreOf } from '@/lib/format'
+import { betOutcome, mskSportDayKey, scoreOf } from '@/lib/format'
 import { EXPRESS_STAKE, expressDayActive, parseFrozenLegIds } from '@/lib/express-history'
 import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
@@ -288,11 +288,20 @@ function buildExpressOfDay(
 export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   const { startUtc, endUtc, dateKey } = mskDayWindow(offsetDays)
 
-  const dayBets = await db.bet.findMany({
-    where: { isRealMatch: true, matchDate: { gte: startUtc, lt: endUtc } },
-    include: { tipster: { select: { name: true } } },
-    orderBy: { matchDate: 'asc' },
-  })
+  // Игровой день ДЛИННЕЕ календарных суток: ночная сессия НБА (старт
+  // до полудня МСК СЛЕДУЮЩИХ суток) — часть разбираемого дня, конвенция
+  // «будем считать ставки на НБА сегодняшние» (владелец, 01.12). Берём
+  // календарное окно + 12 часов и оставляем только ставки игрового дня
+  // (mskSportDayKey): ночная НБА начала своих суток при этом уходит
+  // в разбор предыдущего дня, где ей и место.
+  const nextNoonUtc = new Date(endUtc.getTime() + 12 * 60 * 60 * 1000)
+  const dayBets = (
+    await db.bet.findMany({
+      where: { isRealMatch: true, matchDate: { gte: startUtc, lt: nextNoonUtc } },
+      include: { tipster: { select: { name: true } } },
+      orderBy: { matchDate: 'asc' },
+    })
+  ).filter((b) => mskSportDayKey(b.matchDate, b.sport, b.league) === dateKey)
 
   const star = await getStarTipster()
 
