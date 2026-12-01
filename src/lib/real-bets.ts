@@ -451,16 +451,37 @@ interface SearchItem {
   host_name: string
 }
 
+type ZaiClient = Awaited<ReturnType<typeof getZai>>
+
+/** Запрос к SDK с самолечением: протухший токен синглтона (401 «missing
+ *  X-Token» после сброса платформы) → пересоздаём клиент и повторяем один
+ *  раз свежим экземпляром. Инцидент 01.12: генерация после вечернего сброса
+ *  платформы деградировала до эвристики из-за одного 401, при этом свежий
+ *  клиент работал уже через пару минут — теперь запросы лечатся на месте. */
+async function withZaiHeal<T>(call: (zai: ZaiClient) => Promise<T>): Promise<T> {
+  let zai = await getZai()
+  try {
+    return await call(zai)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    if (!isStaleTokenError(msg)) throw e
+    console.warn('[real-bets] протух токен SDK → пересоздаём клиент, повторяем запрос')
+    zai = await resetZai()
+    return await call(zai)
+  }
+}
+
 /** Один web-search запрос с таймаутом; сбой/пусто — не страшно, LLM
  *  продолжит по общим знаниям */
 async function searchWeb(query: string, num: number): Promise<SearchItem[]> {
   try {
-    const zai = await getZai()
-    const request = zai.functions.invoke('web_search', { query, num, recency_days: 7 })
-    const timeout = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('context search timeout')), 12_000),
-    )
-    const results = (await Promise.race([request, timeout])) as SearchItem[]
+    const results = await withZaiHeal((zai) => {
+      const request = zai.functions.invoke('web_search', { query, num, recency_days: 7 })
+      const timeout = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('context search timeout')), 12_000),
+      )
+      return Promise.race([request, timeout]) as Promise<SearchItem[]>
+    })
     return Array.isArray(results) ? results : []
   } catch {
     return []
@@ -585,15 +606,16 @@ async function llmPredictions(matches: SelectedMatch[]): Promise<Map<number, Llm
       // продолжим без контекста — LLM сработает по общим знаниям
     }
 
-    const zai = await getZai()
     const completion = await withTimeout(
-      zai.chat.completions.create({
-        messages: [
-          { role: 'assistant', content: SYSTEM_PROMPT },
-          { role: 'user', content: buildUserPrompt(matches, contexts) },
-        ],
-        thinking: { type: 'disabled' },
-      }),
+      withZaiHeal((zai) =>
+        zai.chat.completions.create({
+          messages: [
+            { role: 'assistant', content: SYSTEM_PROMPT },
+            { role: 'user', content: buildUserPrompt(matches, contexts) },
+          ],
+          thinking: { type: 'disabled' },
+        }),
+      ),
       90_000,
     )
     if (!completion) return new Map()
@@ -856,16 +878,17 @@ const MIXED_SCRIPT_RE = /[\u0400-\u04FF][A-Za-z]|[A-Za-z][\u0400-\u04FF]/
 async function llmStarLogic(m: RealMatchDto, plan: BetPlan): Promise<StarLogic | null> {
   const attempt = async (temperature?: number): Promise<StarLogic | null> => {
     try {
-      const zai = await getZai()
       const completion = await withTimeout(
-        zai.chat.completions.create({
-          messages: [
-            { role: 'assistant', content: STAR_LOGIC_SYSTEM_PROMPT },
-            { role: 'user', content: buildStarLogicPrompt(m, plan) },
-          ],
-          ...(temperature !== undefined ? { temperature } : {}),
-          thinking: { type: 'disabled' },
-        }),
+        withZaiHeal((zai) =>
+          zai.chat.completions.create({
+            messages: [
+              { role: 'assistant', content: STAR_LOGIC_SYSTEM_PROMPT },
+              { role: 'user', content: buildStarLogicPrompt(m, plan) },
+            ],
+            ...(temperature !== undefined ? { temperature } : {}),
+            thinking: { type: 'disabled' },
+          }),
+        ),
         90_000,
       )
       if (!completion) return null
