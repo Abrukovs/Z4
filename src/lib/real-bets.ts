@@ -1252,7 +1252,8 @@ export function evaluateRealBet(
       break
     case 'BTTS':
       won = home > 0 && away > 0
-      detail = ' · обе команды забили'
+      // Пометка должна отражать факт: при 1:0 «обе забили» — ложь
+      detail = won ? ' · обе команды забили' : ' · забила только одна команда'
       break
     // Тоталы и форы ПО СЕТАМ (Task 61): для тенниса home/away — выигранные сеты
     case 'SETS_TB': {
