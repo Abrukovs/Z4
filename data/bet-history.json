@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T08:32:08.336Z",
+ "updatedAt": "2026-12-13T10:13:25.301Z",
  "bets": [
   {
    "id": "cmxlgtau8001tlwwjzd91j0y3",
@@ -124,13 +124,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.55,
+   "marketSource": "www.sport-express.ru",
+   "marketNote": "Наш кэф 1.90 выше линии рынка (1.55 по данным www.sport-express.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T09:54:14.198Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-11T22:27:31.998Z",
-   "updatedAt": "2026-12-13T08:13:26.092Z"
+   "updatedAt": "2026-12-13T09:54:14.199Z"
   },
   {
    "id": "cmxlkh7sa001vniwt7u3w9wbf",
@@ -150,13 +150,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 2.05,
+   "marketSource": "metaratings.by",
+   "marketNote": "Наш кэф 1.74 ниже линии рынка (2.05 по данным metaratings.by) — кэф у книг теснее нашего.",
+   "marketCheckedAt": "2026-12-13T09:54:11.900Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-13T08:13:32.458Z",
-   "updatedAt": "2026-12-13T08:13:32.458Z"
+   "updatedAt": "2026-12-13T09:54:11.901Z"
   },
   {
    "id": "cmxjk3r4s0024qqwgqqanm5a8",
@@ -176,13 +176,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.66,
+   "marketSource": "sport.ua",
+   "marketNote": "Наш кэф 1.76 выше линии рынка (1.66 по данным sport.ua) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T09:43:29.064Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-11T22:27:31.996Z",
-   "updatedAt": "2026-12-13T08:13:26.130Z"
+   "updatedAt": "2026-12-13T09:43:29.066Z"
   },
   {
    "id": "cmxlkh7s8001tniwtdwuwikx0",
@@ -228,13 +228,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": 1.83,
-   "marketSource": "www.championat.com",
-   "marketNote": "Наш кэф 1.86 практически совпадает с линией рынка (1.83 по данным www.championat.com).",
-   "marketCheckedAt": "2026-12-13T06:30:40.671Z",
+   "marketOdds": 1.75,
+   "marketSource": "www.liveresult.ru",
+   "marketNote": "Наш кэф 1.86 выше линии рынка (1.75 по данным www.liveresult.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T09:13:28.672Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-11T22:27:31.995Z",
-   "updatedAt": "2026-12-13T08:13:32.639Z"
+   "updatedAt": "2026-12-13T09:13:28.674Z"
   },
   {
    "id": "cmxjk3r4p0020qqwgw0vkbrob",
@@ -254,13 +254,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.7,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 1.83 выше линии рынка (1.70 по данным bookmaker-ratings.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T09:13:26.847Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-11T22:27:31.993Z",
-   "updatedAt": "2026-12-13T08:13:26.137Z"
+   "updatedAt": "2026-12-13T09:13:26.848Z"
   },
   {
    "id": "cmxjk3r4n001yqqwg87ddmseu",
@@ -280,13 +280,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.78,
+   "marketSource": "www.kp.ru",
+   "marketNote": "Наш кэф 1.77 практически совпадает с линией рынка (1.78 по данным www.kp.ru).",
+   "marketCheckedAt": "2026-12-13T08:43:28.768Z",
    "tipsterName": "Алексей Соколов",
    "createdAt": "2026-12-11T22:27:31.991Z",
-   "updatedAt": "2026-12-13T08:13:26.131Z"
+   "updatedAt": "2026-12-13T08:43:28.770Z"
   },
   {
    "id": "cmxlkh7sc001xniwtvb98yhm7",
@@ -306,13 +306,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": "{\"thesis\":\"Перевес Ориоль Рока Баталья в классе и стабильности: при кэфе 1.74 фаворит должен решать матч на своей подаче.\",\"factors\":[{\"title\":\"Форма и уверенность\",\"detail\":\"Ориоль Рока Баталья подходит к матчу ровнее: меньше просадок на собственной подаче и увереннее геймы на приёме, чем у Гонзало Виллануева.\",\"side\":\"pro\"},{\"title\":\"Матч-ап стилей\",\"detail\":\"Стили складываются в пользу Ориоль Рока Баталья: контроль розыгрышей с задней линии против менее стабильных длинных мячей Гонзало Виллануева.\",\"side\":\"pro\"},{\"title\":\"Очные встречи\",\"detail\":\"История очных встреч ровная — преимущество не гарантировано, отсюда умеренная уверенность 61%.\",\"side\":\"con\"},{\"title\":\"Нагрузка и усталость\",\"detail\":\"Риск: при длинных матчах в предыдущих кругах к концу встречи у Ориоль Рока Баталья возможна просадка процента первой подачи.\",\"side\":\"con\"},{\"title\":\"Ценность коэффициента\",\"detail\":\"При уверенности 61% справедливый кэф ≈1.64 — наш 1.74 даёт запас +6.1%.\",\"side\":\"pro\"}],\"scenario\":\"Ориоль Рока Баталья удерживает собственную подачу, берёт минимум один брейк в сете и не позволяет Гонзало Виллануева навязать затяжные розыгрыши — победа в двух-трёх сетах закрывает прогноз.\",\"risks\":\"Гонзало Виллануева начинает агрессивно играть на приёме и ломает ритм: ранний брейк и перевес в уверенности переходят к сопернику.\",\"alternative\":\"Противоположный исход дороже по кэфу, но требует полного разворота формы; сет-тоталы и форы оставляю для равных матчей без явного фаворита — здесь победа Ориоль Рока Баталья выглядит самым управляемым рынком.\",\"stakeLogic\":\"4 юнитов при уверенности 61%: средняя ставка — перевес есть, но риски матча не позволяют ставить максимум.\"}",
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.4,
+   "marketSource": "fon.bet",
+   "marketNote": "Наш кэф 1.74 выше линии рынка (1.40 по данным fon.bet) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T09:43:26.948Z",
    "tipsterName": "Мария Волкова",
    "createdAt": "2026-12-13T08:13:32.461Z",
-   "updatedAt": "2026-12-13T08:13:32.635Z"
+   "updatedAt": "2026-12-13T09:43:26.949Z"
   },
   {
    "id": "cmxjk3r4z002cqqwgobivey3v",
@@ -332,13 +332,13 @@
    "isRealMatch": true,
    "isBetOfDay": false,
    "starLogic": null,
-   "marketOdds": null,
-   "marketSource": null,
-   "marketNote": null,
-   "marketCheckedAt": null,
+   "marketOdds": 1.85,
+   "marketSource": "bookmaker-ratings.ru",
+   "marketNote": "Наш кэф 2.14 выше линии рынка (1.85 по данным bookmaker-ratings.ru) — есть запас ценности.",
+   "marketCheckedAt": "2026-12-13T08:43:26.883Z",
    "tipsterName": "Игорь Морозов",
    "createdAt": "2026-12-11T22:27:32.003Z",
-   "updatedAt": "2026-12-13T08:13:26.150Z"
+   "updatedAt": "2026-12-13T08:43:26.884Z"
   },
   {
    "id": "cmxjk3r4x002aqqwg0hxr12x3",
