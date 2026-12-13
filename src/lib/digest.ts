@@ -6,6 +6,7 @@ import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { request as httpsRequest } from 'node:https'
 import type { Bet, DigestSettings } from '@prisma/client'
 
 /**
@@ -618,6 +619,55 @@ interface TelegramResult<T> {
   description?: string
 }
 
+/**
+ * POST-запрос к Telegram Bot API через node:https с принудительным IPv4.
+ *
+ * Почему не глобальный fetch: в этом окружении у хоста нет IPv6-маршрута,
+ * DNS отдаёт AAAA-запись первой, а встроенный в Node undici (в отличие от
+ * curl и bun) не откатывается на IPv4 — fetch завершается ETIMEDOUT
+ * («Telegram не отвечает»). node:https с опцией family: 4 работает стабильно.
+ */
+function telegramHttpPost(
+  token: string,
+  method: string,
+  body: Record<string, unknown>,
+  timeoutMs: number,
+): Promise<{ status: number; json: TelegramResult<unknown> | null }> {
+  return new Promise((resolve, reject) => {
+    const payload = JSON.stringify(body)
+    const req = httpsRequest(
+      {
+        hostname: 'api.telegram.org',
+        path: `/bot${token}/${method}`,
+        method: 'POST',
+        family: 4, // только IPv4 — IPv6-маршрута из песочницы нет
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+        timeout: timeoutMs,
+      },
+      (res) => {
+        const chunks: Buffer[] = []
+        res.on('data', (c: Buffer) => chunks.push(c))
+        res.on('end', () => {
+          const text = Buffer.concat(chunks).toString('utf8')
+          let json: TelegramResult<unknown> | null = null
+          try {
+            json = JSON.parse(text) as TelegramResult<unknown>
+          } catch {
+            json = null
+          }
+          resolve({ status: res.statusCode ?? 0, json })
+        })
+      },
+    )
+    req.on('timeout', () => req.destroy(new Error('timeout')))
+    req.on('error', reject)
+    req.end(payload)
+  })
+}
+
 async function telegramCall<T>(
   token: string,
   method: string,
@@ -625,21 +675,17 @@ async function telegramCall<T>(
 ): Promise<
   { ok: true; result: T } | { ok: false; error: string; code?: 'webhook-active' }
 > {
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 12_000)
   try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body ?? {}),
-      signal: ctrl.signal,
-      cache: 'no-store',
-    })
-    const data = (await res.json().catch(() => null)) as TelegramResult<T> | null
-    if (res.ok && data?.ok && data.result !== undefined) {
-      return { ok: true, result: data.result }
+    const { status, json } = await telegramHttpPost(
+      token,
+      method,
+      body ?? {},
+      12_000,
+    )
+    if (status >= 200 && status < 300 && json?.ok && json.result !== undefined) {
+      return { ok: true, result: json.result as T }
     }
-    const desc = data?.description ?? `HTTP ${res.status}`
+    const desc = json?.description ?? `HTTP ${status}`
     // Вебхук стороннего сервиса перехватывает сообщения бота — getUpdates
     // (и кнопка «Найти чат») не работают, пока вебхук активен
     if (desc.includes('webhook is active')) {
@@ -650,13 +696,11 @@ async function telegramCall<T>(
         code: 'webhook-active',
       }
     }
-    return { ok: false, error: telegramHumanError(res.status, desc) }
+    return { ok: false, error: telegramHumanError(status, desc) }
   } catch (e) {
-    console.error('telegramCall fetch error:', e, 'cause:', (e as { cause?: unknown })?.cause)
-    const msg = e instanceof Error && e.name === 'AbortError' ? 'timeout' : String(e)
+    console.error('telegramCall error:', e)
+    const msg = e instanceof Error ? e.message : String(e)
     return { ok: false, error: `Telegram не отвечает (${msg})` }
-  } finally {
-    clearTimeout(timer)
   }
 }
 
