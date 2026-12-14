@@ -102,6 +102,15 @@ export interface DigestSummary {
   pending: number
   /** Прибыль дня по рассчитанным (юниты) */
   profit: number
+  /** «Бумажный учёт» (отдых рынков с 15.12): пики отдыхающих сегментов
+   *  рассчитываются в БД, но в сводку дня и разбор не входят — их итоги
+   *  сверяет понедельничный выпуск «Итогов недели». 0 = день без отдыха. */
+  paperTotal?: number
+  paperWon?: number
+  paperLost?: number
+  paperVoid?: number
+  paperPending?: number
+  paperProfit?: number
 }
 
 export interface DigestData {
@@ -285,6 +294,24 @@ function buildExpressOfDay(
   }
 }
 
+/* «Отдых рынков» (решение владельца 14.12, действует с 15.12): футбольное
+ * ОЗ, хоккейные тоталы и хоккейное ОЗ — в отпуске; Морозов (хоккей) в
+ * отпуске целиком — на возврате будет с новой фамилией. Пики отдыхающих
+ * сегментов продолжают рассчитываться в БД («бумажный учёт»), но в сводку
+ * дня и разбор не входят; их сверяет понедельничный выпуск «Итогов недели».
+ * Дни до 15.12 разбираются по старым правилам — без фильтра. */
+const MARKET_REST_SINCE = '2026-12-15'
+
+function isRestingBet(b: Bet & { tipster: { name: string } | null }): boolean {
+  // Морозов в отпуске → весь хоккей (П1/тоталы/ОЗ/форы) считается бумажно
+  if (b.sport === 'hockey') return true
+  // Футбольное «обе забьют» — отдых рынка (−64.1 ед. за 30 дней на 14.12)
+  if (b.sport === 'football' && /обе забьют/i.test(`${b.market} ${b.selection}`)) return true
+  // Страховка: пики Морозова вне хоккея (если появятся) — тоже бумажно
+  if (b.tipster && /Морозов/.test(b.tipster.name)) return true
+  return false
+}
+
 /** Сборка утреннего разбора за день (по умолчанию — вчера по МСК) */
 export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   const { startUtc, endUtc, dateKey } = mskDayWindow(offsetDays)
@@ -304,6 +331,12 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
     })
   ).filter((b) => mskSportDayKey(b.matchDate, b.sport, b.league) === dateKey)
 
+  // «Отдых рынков» с 15.12: отдыхающие сегменты уходят в «бумажный учёт» —
+  // сводка дня и разбор собираются только по активной части карточки
+  const restingOn = dateKey >= MARKET_REST_SINCE
+  const restingBets = restingOn ? dayBets.filter(isRestingBet) : []
+  const cardBets = restingOn ? dayBets.filter((b) => !isRestingBet(b)) : dayBets
+
   const star = await getStarTipster()
 
   // Замороженный состав экспресса (10.11): в разборе — те же ноги, что были
@@ -311,17 +344,17 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   const frozenRow = await db.expressDay.findUnique({ where: { dateKey } })
   const frozenIds = frozenRow ? parseFrozenLegIds(frozenRow.legIds) : null
 
-  const betOfDay = dayBets.filter((b) => b.isBetOfDay).map(toPick)
+  const betOfDay = cardBets.filter((b) => b.isBetOfDay).map(toPick)
   // Пауза «Экспресса дня» (21.11): дни от EXPRESS_PAUSED_SINCE в разборе
   // не содержат блок экспресса — формат «на чердаке», история до даты паузы
   // продолжала разбираться, пока её дни не закончились
-  const express = expressDayActive(dateKey) ? buildExpressOfDay(dayBets, frozenIds) : null
+  const express = expressDayActive(dateKey) ? buildExpressOfDay(cardBets, frozenIds) : null
   // Дедупликация: прогноз «звезды», ставший «Ставкой дня», уже показан в
   // блоке BOD — не дублируем его в секции топ-эксперта.
   const bodIds = new Set(betOfDay.map((p) => p.id))
   const legIds = new Set((express?.legs ?? []).map((l) => l.id))
   const starPicks = star
-    ? dayBets
+    ? cardBets
         .filter((b) => b.tipsterId === star.id && !bodIds.has(b.id))
         .map(toPick)
     : []
@@ -329,13 +362,13 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   // Успешные прогнозы ВСЕХ экспертов (включая звезду): не «Ставка дня»
   // и не нога экспресса — детальный блок сообщения (24.10, просьба
   // «не забывайте присылать также успешные прогнозы от экспертов»)
-  const expertWins = dayBets
+  const expertWins = cardBets
     .filter((b) => b.tipsterId && b.status === 'won' && !bodIds.has(b.id) && !legIds.has(b.id))
     .map(toPick)
 
   // Прочие зашедшие исходы дня (лента БЕЗ эксперта): не СД, не нога
   // экспресса, не прогноз эксперта — попадают в строку «Ещё зашло: …»
-  const otherWins = dayBets
+  const otherWins = cardBets
     .filter(
       (b) => b.status === 'won' && !b.tipsterId && !bodIds.has(b.id) && !legIds.has(b.id),
     )
@@ -344,7 +377,7 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
   // Рассчитанные, но не зашедшие (мимо + возвраты) — краткий блок
   // честной картины дня («разбор поподробнее вчерашних»). Каждой строке —
   // метку типа: [СД] / [экспресс] (просьба 12.11), имя эксперта уже в строке
-  const misses = dayBets
+  const misses = cardBets
     .filter((b) => b.status === 'lost' || b.status === 'void')
     .map((b) => {
       const p = toPick(b)
@@ -352,16 +385,24 @@ export async function buildDigest(offsetDays = 1): Promise<DigestData> {
       return p
     })
 
-  const settled = dayBets.filter((b) => b.status !== 'pending')
+  const settled = cardBets.filter((b) => b.status !== 'pending')
+  const paperSettled = restingBets.filter((b) => b.status !== 'pending')
   const summary: DigestSummary = {
     dateKey,
     dateLabel: mskDateLabelOf(dateKey),
-    total: dayBets.length,
-    won: dayBets.filter((b) => b.status === 'won').length,
-    lost: dayBets.filter((b) => b.status === 'lost').length,
-    void: dayBets.filter((b) => b.status === 'void').length,
-    pending: dayBets.filter((b) => b.status === 'pending').length,
+    total: cardBets.length,
+    won: cardBets.filter((b) => b.status === 'won').length,
+    lost: cardBets.filter((b) => b.status === 'lost').length,
+    void: cardBets.filter((b) => b.status === 'void').length,
+    pending: cardBets.filter((b) => b.status === 'pending').length,
     profit: settled.reduce((acc, b) => acc + betOutcome(b.status, b.stake, b.odds), 0),
+    // «Бумажный учёт» отдыхающих сегментов: в сводку дня не входит
+    paperTotal: restingBets.length,
+    paperWon: restingBets.filter((b) => b.status === 'won').length,
+    paperLost: restingBets.filter((b) => b.status === 'lost').length,
+    paperVoid: restingBets.filter((b) => b.status === 'void').length,
+    paperPending: restingBets.filter((b) => b.status === 'pending').length,
+    paperProfit: paperSettled.reduce((acc, b) => acc + betOutcome(b.status, b.stake, b.odds), 0),
   }
 
   const digest: DigestData = {
@@ -438,6 +479,21 @@ export function buildTelegramHtml(d: DigestData, sendHour = 9): string {
       s.pending > 0 ? `${s.pending} ждёт расчёта` : null,
     ].filter(Boolean)
     parts.push(`📊 <b>За день: ${pieces.join(' · ')}</b>`)
+    parts.push('')
+  }
+
+  // «Отдых рынков» (с 15.12) — одна строка без ежедневных объяснений:
+  // бумажный учёт отдыхающих сегментов, итог приносит понедельничный выпуск
+  if (s.paperTotal && s.paperTotal > 0) {
+    const paperPieces = [
+      s.paperWon ? `${s.paperWon} зашло` : null,
+      s.paperLost ? `${s.paperLost} мимо` : null,
+      s.paperVoid ? `${s.paperVoid} возврат` : null,
+      s.paperPending ? `${s.paperPending} ждёт` : null,
+    ].filter(Boolean)
+    parts.push(
+      `🛋 Отдых рынков, бумажный учёт: ${paperPieces.join(' · ') || 'в игре'} — итог в «Итогах недели» (пн)`,
+    )
     parts.push('')
   }
 
