@@ -4,7 +4,7 @@ import { betOutcome, mskSportDayKey, scoreOf } from '@/lib/format'
 import { EXPRESS_STAKE, expressDayActive, parseFrozenLegIds } from '@/lib/express-history'
 import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { request as httpsRequest } from 'node:https'
 import type { Bet, DigestSettings } from '@prisma/client'
@@ -1057,6 +1057,72 @@ export async function saveDigestSettings(
   return saved
 }
 
+/* ----------------- Стойкие маркеры отправки (16.12) ----------------
+ * Платформенный «сброс окружения» периодически стирает таблицы БД —
+ * включая DigestLog, журнал отправок и одновременно ДЕДУП рассылки.
+ * Из бэкапов он не восстанавливается (восстанавливаются только прогнозы
+ * из вечного архива и токен бота из local-backup), и после каждого сброса
+ * первый же триггер (визит сайта — автодосылка на GET /api/digest, джоба
+ * 12:15, ручная кнопка) отправлял вчерашний разбор ПОВТОРНО. 15.12
+ * владелец получил один и тот же отчёт трижды.
+ *
+ * Решение: маркер-файл на каждую дату разбора в .git/local-backup/digest-sent/
+ * и data/digest-sent/ — обе папки переживают сбросы окружения. Маркер
+ * проверяется наравне с журналом в БД и пишется сразу после успешной
+ * отправки, дубли от стёртого журнала становятся невозможны. */
+const SENT_MARKERS_DIRS = [
+  join(process.cwd(), '.git', 'local-backup', 'digest-sent'),
+  join(process.cwd(), 'data', 'digest-sent'),
+]
+
+function digestSentMarkerExists(dateKey: string): boolean {
+  for (const dir of SENT_MARKERS_DIRS) {
+    try {
+      if (existsSync(join(dir, `${dateKey}.json`))) return true
+    } catch {
+      /* проверка маркера не должна ломать отправку */
+    }
+  }
+  return false
+}
+
+function markDigestSent(dateKey: string, channel: string): void {
+  const marker = JSON.stringify(
+    { digestDate: dateKey, sentAtUtc: new Date().toISOString(), channel },
+    null,
+    2,
+  )
+  for (const dir of SENT_MARKERS_DIRS) {
+    try {
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(join(dir, `${dateKey}.json`), marker, 'utf8')
+    } catch (e) {
+      console.error('[digest] write sent-marker error:', e)
+    }
+  }
+  pruneOldSentMarkers()
+}
+
+/** Маркеры старше 3 недель не нужны ничем — подчищаем. */
+function pruneOldSentMarkers(): void {
+  const cutoff = Date.now() - 21 * 24 * 60 * 60 * 1000
+  for (const dir of SENT_MARKERS_DIRS) {
+    try {
+      for (const f of readdirSync(dir)) {
+        if (!f.endsWith('.json')) continue
+        const p = join(dir, f)
+        try {
+          if (statSync(p).mtimeMs < cutoff) rmSync(p)
+        } catch {
+          /* отдельный файл — не страшно */
+        }
+      }
+    } catch {
+      /* папки нет — ок */
+    }
+  }
+}
+
 /* ------------------------ Отправка + журнал ----------------------- */
 
 export interface DigestSendOutcome {
@@ -1128,6 +1194,11 @@ async function sendDailyDigestInner(auto: boolean): Promise<DigestSendOutcome> {
     if (sent) {
       return { sent: false, reason: 'already-sent', digestDate: dateKey }
     }
+    // 16.12: сброс окружения мог стереть журнал в БД — стойкий файловый
+    // маркер переживает сброс и не даёт отправить тот же разбор повторно
+    if (digestSentMarkerExists(dateKey)) {
+      return { sent: false, reason: 'already-sent', digestDate: dateKey }
+    }
     // автоотправка имеет смысл только при включённой настройке
     if (!settings.telegramEnabled) {
       return { sent: false, reason: 'not-configured', digestDate: dateKey }
@@ -1185,6 +1256,11 @@ async function sendDailyDigestInner(auto: boolean): Promise<DigestSendOutcome> {
       message: html,
     },
   })
+
+  // 16.12: успешная отправка — сразу в стойкий маркер (переживает сброс БД)
+  if (sendOk) {
+    markDigestSent(digest.dateKey, auto ? 'telegram' : 'telegram-manual')
+  }
 
   // Журнал ошибок (Task 54): владелец видит сбой доставки разбора в общем журнале
   if (!sendOk) {
