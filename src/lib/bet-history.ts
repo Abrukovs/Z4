@@ -18,10 +18,12 @@ import { logErrorBg, logInfoBg } from '@/lib/error-log'
  *   .git/local-backup/bet-history.json — зеркало (папка .git выживает всегда)
  *
  * Логика:
- *  - syncBetArchive():     БД → архив (обновление статусов won/lost/void)
+ *  - syncBetArchive():     БД → архив (обновление статусов won/lost/void;
+ *    с 17.12 — ещё и журнал отправок дайджеста, идея №5)
  *  - restoreHistoryFromArchive(): архив → БД после сброса (вставка
  *    утерянных прогнозов; прошедшие «висящие» pending помечаются возвратом
- *    с честной пометкой — на статистику не влияет)
+ *    с честной пометкой — на статистику не влияет; с 17.12 — ещё и возврат
+ *    журнала отправок: дедуп рассылки «уже отправлено» переживает сброс)
  *  - buildBetsCsv():       выгрузка всей истории в CSV (кнопка «Скачать»)
  */
 
@@ -66,6 +68,24 @@ interface ArchivedExpressDay {
   legIds: string[]
 }
 
+/** Запись журнала отправок дайджеста (идея №5, 17.12): живёт в вечном
+ *  архиве вместе со ставками — после сброса окружения восстанавливается
+ *  в БД, и дедуп рассылки («уже отправлено») не обнуляется. Инцидент
+ *  15.12 (тройной отчёт) и сбой 16.12 больше не повторяются даже при
+ *  потере файловых маркеров. */
+export interface ArchivedDigestLog {
+  id: string
+  /** Дата разбора (вчерашний день, YYYY-MM-DD по МСК) */
+  digestDate: string
+  /** Канал: telegram | telegram-manual | telegram-test | welcome */
+  channel: string
+  success: boolean
+  error: string | null
+  /** Отправленный текст (HTML) — история в UI */
+  message: string
+  createdAt: string // ISO
+}
+
 interface ArchiveFile {
   version: 1
   updatedAt: string
@@ -73,6 +93,9 @@ interface ArchiveFile {
   /** Заморозки «Экспресса дня» (с 19.11): ночной сброс стирает таблицу
    *  ExpressDay — без архива история экспрессов «дышит» после ретро-флагов СД */
   expressDays?: ArchivedExpressDay[]
+  /** Журнал отправок дайджеста (с 17.12, идея №5) — дедуп рассылки
+   *  переживает сбросы окружения */
+  digestLogs?: ArchivedDigestLog[]
 }
 
 /* ------------------------------ чтение ------------------------------- */
@@ -131,6 +154,49 @@ async function readExpressDaysArchive(): Promise<Map<string, string[]>> {
   let map = await readExpressDaysFromPath(ARCHIVE_PATH)
   if (map.size === 0) {
     map = await readExpressDaysFromPath(ARCHIVE_MIRROR_PATH)
+  }
+  return map
+}
+
+async function readDigestLogsFromPath(filePath: string): Promise<Map<string, ArchivedDigestLog>> {
+  const map = new Map<string, ArchivedDigestLog>()
+  try {
+    const raw = await fs.readFile(filePath, 'utf8')
+    const parsed = JSON.parse(raw) as ArchiveFile
+    if (parsed && Array.isArray(parsed.digestLogs)) {
+      for (const l of parsed.digestLogs) {
+        if (
+          l &&
+          typeof l.id === 'string' &&
+          typeof l.digestDate === 'string' &&
+          typeof l.channel === 'string' &&
+          typeof l.success === 'boolean' &&
+          typeof l.message === 'string' &&
+          !Number.isNaN(new Date(l.createdAt).getTime())
+        ) {
+          map.set(l.id, {
+            id: l.id,
+            digestDate: l.digestDate,
+            channel: l.channel,
+            success: l.success,
+            error: typeof l.error === 'string' ? l.error : null,
+            message: l.message,
+            createdAt: l.createdAt,
+          })
+        }
+      }
+    }
+  } catch {
+    // нет файла / битый JSON / поля ещё нет (архив до 17.12) — штатно
+  }
+  return map
+}
+
+/** Журнал отправок из архива (data/ → зеркало) */
+async function readDigestLogsArchive(): Promise<Map<string, ArchivedDigestLog>> {
+  let map = await readDigestLogsFromPath(ARCHIVE_PATH)
+  if (map.size === 0) {
+    map = await readDigestLogsFromPath(ARCHIVE_MIRROR_PATH)
   }
   return map
 }
@@ -194,6 +260,7 @@ function toArchived(bet: {
 async function writeArchive(
   map: Map<string, ArchivedBet>,
   expressDays: Map<string, string[]>,
+  digestLogs: Map<string, ArchivedDigestLog>,
 ): Promise<void> {
   const bets = [...map.values()].sort((a, b) => (a.matchDate < b.matchDate ? 1 : -1))
   const payload: ArchiveFile = {
@@ -203,6 +270,7 @@ async function writeArchive(
     expressDays: [...expressDays.entries()]
       .map(([dateKey, legIds]) => ({ dateKey, legIds }))
       .sort((a, b) => (a.dateKey < b.dateKey ? -1 : 1)),
+    digestLogs: [...digestLogs.values()].sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1)),
   }
   const json = JSON.stringify(payload, null, 1)
   // атомарная запись: временный файл + rename. Имя tmp уникально для
@@ -234,11 +302,13 @@ export async function syncBetArchive(force = false): Promise<void> {
   if (!force && ts - lastSyncAt < SYNC_THROTTLE_MS) return
   lastSyncAt = ts
   try {
-    const [dbBets, archive, dbExpress, archExpress] = await Promise.all([
+    const [dbBets, archive, dbExpress, archExpress, dbLogs, archLogs] = await Promise.all([
       db.bet.findMany({ include: { tipster: { select: { name: true } } } }),
       readArchive(),
       db.expressDay.findMany(),
       readExpressDaysArchive(),
+      db.digestLog.findMany(),
+      readDigestLogsArchive(),
     ])
     let changed = false
     for (const bet of dbBets) {
@@ -271,7 +341,22 @@ export async function syncBetArchive(force = false): Promise<void> {
         // битая запись — пропускаем
       }
     }
-    if (changed) await writeArchive(archive, archExpress)
+    // Журнал отправок дайджеста (идея №5, 17.12): строки создаются один
+    // раз и не меняются — переносим в архив всё, чего там ещё нет
+    for (const log of dbLogs) {
+      if (archLogs.has(log.id)) continue
+      archLogs.set(log.id, {
+        id: log.id,
+        digestDate: log.digestDate,
+        channel: log.channel,
+        success: log.success,
+        error: log.error,
+        message: log.message,
+        createdAt: log.createdAt.toISOString(),
+      })
+      changed = true
+    }
+    if (changed) await writeArchive(archive, archExpress, archLogs)
   } catch (e) {
     console.error('[bet-history] sync error:', e)
     logErrorBg('bet-history', 'Не удалось обновить вечный архив прогнозов', e)
@@ -295,7 +380,8 @@ export async function restoreHistoryFromArchive(): Promise<number> {
   restoreDone = true
   try {
     const archive = await readArchive()
-    if (archive.size === 0) return 0
+    const archLogs = await readDigestLogsArchive()
+    if (archive.size === 0 && archLogs.size === 0) return 0
 
     // Индекс текущих ставок по id
     const existing = await db.bet.findMany({ select: { id: true, updatedAt: true } })
@@ -389,6 +475,45 @@ export async function restoreHistoryFromArchive(): Promise<number> {
         } catch {
           // параллельная запись — не критично
         }
+      }
+    }
+
+    // Журнал отправок дайджеста (идея №5, 17.12): сброс окружения стирает
+    // DigestLog вместе с остальной БД — возвращаем его из вечного архива,
+    // чтобы дедуп рассылки («уже отправлено»), анти-спам счётчик неудачных
+    // попыток, welcome-дедуп и история отправок в UI переживали сбой.
+    // Вызывается ДО проверки дедупа в sendDailyDigestInner — повторные
+    // отправки невозможны даже сразу после сброса (инцидент 15.12).
+    if (archLogs.size > 0) {
+      const existingLogIds = new Set(
+        (await db.digestLog.findMany({ select: { id: true } })).map((r) => r.id),
+      )
+      let logsRestored = 0
+      for (const al of archLogs.values()) {
+        if (existingLogIds.has(al.id)) continue
+        try {
+          await db.digestLog.create({
+            data: {
+              id: al.id,
+              digestDate: al.digestDate,
+              channel: al.channel,
+              success: al.success,
+              error: al.error,
+              message: al.message,
+              createdAt: new Date(al.createdAt),
+            },
+          })
+          logsRestored++
+        } catch {
+          // параллельная вставка — строка уже на месте, не критично
+        }
+      }
+      if (logsRestored > 0) {
+        logInfoBg(
+          'bet-history',
+          `Архив восстановил журнал отправок дайджеста: ${logsRestored} записей — дедуп рассылки пережил сброс`,
+          { logsRestored, totalInArchive: archLogs.size },
+        )
       }
     }
 

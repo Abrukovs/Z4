@@ -4,6 +4,7 @@ import { betOutcome, mskSportDayKey, scoreOf } from '@/lib/format'
 import { EXPRESS_STAKE, expressDayActive, parseFrozenLegIds } from '@/lib/express-history'
 import { parseStarLogic } from '@/lib/star-logic'
 import { resolveRealBets } from '@/lib/real-bets'
+import { restoreHistoryFromArchive, syncBetArchive } from '@/lib/bet-history'
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { request as httpsRequest } from 'node:https'
@@ -906,6 +907,10 @@ export async function sendWelcomeOnce(
       message: html,
     },
   })
+  // 17.12 (идея №5): welcome-дедуп («здороваемся строго один раз») тоже
+  // живёт в журнале — сразу уводим строку в вечный архив, иначе после
+  // сброса бот поздоровается повторно
+  void syncBetArchive(true).catch(() => {})
   return r.ok
 }
 
@@ -1184,6 +1189,12 @@ async function sendDailyDigestInner(auto: boolean): Promise<DigestSendOutcome> {
     if (moscowHourNow() < settings.sendHour) {
       return { sent: false, reason: 'too-early', digestDate: dateKey }
     }
+    // 17.12 (идея №5): сброс окружения мог стереть журнал из БД — прежде
+    // чем решать «уже отправлено?», возвращаем журнал из вечного архива
+    // (ставки + журнал едут в data/bet-history.json и его зеркале; первый
+    // вызов за процесс делает работу, дальше — мгновенный no-op).
+    // Файловые маркеры остаются второй линией защиты.
+    await restoreHistoryFromArchive()
     const sent = await db.digestLog.findFirst({
       where: {
         digestDate: dateKey,
@@ -1261,6 +1272,11 @@ async function sendDailyDigestInner(auto: boolean): Promise<DigestSendOutcome> {
   if (sendOk) {
     markDigestSent(digest.dateKey, auto ? 'telegram' : 'telegram-manual')
   }
+
+  // 17.12 (идея №5): строка журнала — сразу в вечный архив, не ждём тика
+  // синхронизации: сброс через минуту после отправки уже не потеряет её,
+  // дедуп останется в силе и в БД, и в архиве
+  void syncBetArchive(true).catch(() => {})
 
   // Журнал ошибок (Task 54): владелец видит сбой доставки разбора в общем журнале
   if (!sendOk) {
